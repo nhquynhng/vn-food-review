@@ -1,0 +1,102 @@
+import heroImage from "../assets/vietnamese-feast.png";
+
+export type Page = "discover" | "detail" | "dashboard" | "ml";
+export type Sentiment = "Tích cực" | "Trung lập" | "Tiêu cực";
+
+export const images = {
+  hero: heroImage,
+  pho: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=85",
+  banhxeo:
+    "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85",
+  bunbo:
+    "https://images.unsplash.com/photo-1576577445504-6af96477db52?auto=format&fit=crop&w=900&q=85",
+  comtam:
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+};
+
+export const places = [
+  {
+    id: 1,
+    name: "Hủ Tiếu Bờ Kè",
+    location: "Ninh Kiều, Cần Thơ",
+    rating: 4.8,
+    reviews: 1248,
+    positive: 92,
+    price: "35.000đ – 75.000đ",
+    hours: "06:00 – 22:00",
+    sentiment: "Tích cực" as Sentiment,
+    image: images.pho,
+    x: 45,
+    y: 79,
+  },
+  {
+    id: 2,
+    name: "Bánh Xèo Cô Út",
+    location: "Cái Răng, Cần Thơ",
+    rating: 4.7,
+    reviews: 876,
+    positive: 89,
+    price: "30.000đ – 90.000đ",
+    hours: "10:00 – 21:30",
+    sentiment: "Tích cực" as Sentiment,
+    image: images.banhxeo,
+    x: 53,
+    y: 84,
+  },
+  {
+    id: 3,
+    name: "Bún Bò Mệ Kéo",
+    location: "Phú Hội, Huế",
+    rating: 4.6,
+    reviews: 2031,
+    positive: 87,
+    price: "35.000đ – 60.000đ",
+    hours: "06:30 – 20:30",
+    sentiment: "Tích cực" as Sentiment,
+    image: images.bunbo,
+    x: 61,
+    y: 43,
+  },
+  {
+    id: 4,
+    name: "Cơm Tấm Sài Gòn Ơi",
+    location: "Quận 3, TP.HCM",
+    rating: 4.3,
+    reviews: 1560,
+    positive: 74,
+    price: "40.000đ – 85.000đ",
+    hours: "07:00 – 22:00",
+    sentiment: "Trung lập" as Sentiment,
+    image: images.comtam,
+    x: 59,
+    y: 72,
+  },
+  {
+    id: 5,
+    name: "Phở Phố Cổ",
+    location: "Hoàn Kiếm, Hà Nội",
+    rating: 4.1,
+    reviews: 986,
+    positive: 68,
+    price: "45.000đ – 80.000đ",
+    hours: "06:00 – 21:00",
+    sentiment: "Trung lập" as Sentiment,
+    image: images.pho,
+    x: 48,
+    y: 17,
+  },
+  {
+    id: 6,
+    name: "Mì Quảng Ven Sông",
+    location: "Hải Châu, Đà Nẵng",
+    rating: 3.8,
+    reviews: 624,
+    positive: 55,
+    price: "30.000đ – 65.000đ",
+    hours: "07:00 – 20:30",
+    sentiment: "Tiêu cực" as Sentiment,
+    image: images.bunbo,
+    x: 66,
+    y: 49,
+  },
+];

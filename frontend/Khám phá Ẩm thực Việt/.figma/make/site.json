@@ -1,0 +1,10 @@
+{
+  "description": "Khám phá quán ăn Việt Nam qua bản đồ, đánh giá cảm xúc và bảng xếp hạng; phân tích xu hướng review và so sánh mô hình phân loại cho người yêu ẩm thực và nhà nghiên cứu.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
