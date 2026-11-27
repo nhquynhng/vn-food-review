@@ -1,0 +1,148 @@
+.icon {
+  flex: none;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e7eff4;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(21, 66, 91, 0.07);
+}
+.page-shell {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.inner-page {
+  padding-top: 36px;
+  padding-bottom: 80px;
+}
+.section-kicker {
+  display: block;
+  color: #0a93cf;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.green {
+  background: #22c55e !important;
+}
+.yellow {
+  background: #ffc928 !important;
+}
+.red {
+  background: #f44336 !important;
+}
+.stars {
+  color: #ffc107;
+  letter-spacing: 1px;
+}
+.primary {
+  background: #f44336;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px #f4433633;
+}
+.primary:hover {
+  background: #dc362c;
+}
+.wide {
+  width: 100%;
+  margin-top: 8px;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #0b94d0;
+  font-size: 9px;
+  font-weight: 700;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.text-button:hover {
+  color: #f44336;
+}
+.card-title h2 {
+  font-size: 17px;
+  margin: 0;
+  color: #1e3b4e;
+}
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-title button {
+  border: 0;
+  background: transparent;
+  color: #0b95d0;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.donut,
+.big-donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#22c55e 0 92%, #ffc928 92% 98%, #f44336 98%);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.donut::after,
+.big-donut::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  background: white;
+  border-radius: 50%;
+}
+.donut > div,
+.big-donut > div {
+  z-index: 2;
+  text-align: center;
+}
+.donut b,
+.big-donut b {
+  display: block;
+  font-size: 19px;
+}
+.donut small,
+.big-donut small {
+  font-size: 8px;
+  color: #778b97;
+}
+.big-donut {
+  width: 180px;
+  height: 180px;
+  margin: 24px auto 16px;
+  background: conic-gradient(#22c55e 0 81.4%, #ffc928 81.4% 94.2%, #f44336 94.2%);
+}
+.big-donut::after {
+  inset: 32px;
+}
+@media (max-width: 760px) {
+  .page-shell {
+    width: calc(100% - 28px);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-title {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,184 @@
+.filters {
+  margin-top: -20px;
+  position: relative;
+  z-index: 5;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 0.9fr auto;
+  gap: 12px;
+}
+.field label {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #8193a0;
+  margin: 0 0 7px 3px;
+  letter-spacing: 0.08em;
+}
+.field button,
+.field > div {
+  height: 42px;
+  width: 100%;
+  border: 1px solid #dce7ec;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 12px;
+  color: #294558;
+}
+.search-field > div {
+  justify-content: flex-start;
+  gap: 8px;
+  color: #7e929f;
+}
+.field input {
+  border: 0;
+  outline: 0;
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+}
+.reset {
+  margin-top: 20px;
+  height: 42px;
+  border: 0;
+  background: #edf8fd;
+  color: #078ac5;
+  border-radius: 10px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.sentiment-filter {
+  grid-column: 1/-1;
+  border-top: 1px solid #edf1f4;
+  padding-top: 15px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sentiment-filter > span {
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 7px;
+  color: #526b7b;
+}
+.sentiment-filter button {
+  border: 1px solid #e2e9ed;
+  border-radius: 999px;
+  background: #fff;
+  color: #617582;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.sentiment-filter button i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.sentiment-filter button:nth-of-type(3) i {
+  background: #ffc928;
+}
+.sentiment-filter button:nth-of-type(4) i {
+  background: #f44336;
+}
+.sentiment-filter button.selected {
+  color: #fff;
+  background: #183f55;
+  border-color: #183f55;
+}
+.sentiment-filter button.selected.Tích.cực {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+.sentiment-filter button.selected.Trung.lập {
+  background: #e9ad00;
+  border-color: #e9ad00;
+}
+.sentiment-filter button.selected.Tiêu.cực {
+  background: #ef4438;
+  border-color: #ef4438;
+}
+@media (max-width: 760px) {
+  .filters {
+    margin-top: 14px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-field {
+    grid-column: 1/-1;
+  }
+  .reset {
+    margin-top: 20px;
+  }
+  .sentiment-filter {
+    overflow-x: auto;
+  }
+  .sentiment-filter > span {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .search-field,
+  .sentiment-filter {
+    grid-column: auto;
+  }
+  .field:nth-child(3),
+  .field:nth-child(4) {
+    display: none;
+  }
+  .reset {
+    margin-top: 0;
+  }
+}
+.field .select-field {
+  position: relative;
+  padding: 0;
+}
+.select-field select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  padding: 0 34px 0 12px;
+  color: #294558;
+  font-size: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.select-field .icon {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .field:nth-child(3),
+  .field:nth-child(4) {
+    display: block;
+  }
+  .filters .reset {
+    margin-top: 0;
+  }
+  .sentiment-filter {
+    grid-column: 1 / -1;
+  }
+  .sentiment-filter button {
+    flex: none;
+  }
+}

@@ -1,0 +1,359 @@
+.map-card {
+  overflow: hidden;
+  min-height: 610px;
+  display: flex;
+  flex-direction: column;
+}
+.map-toolbar {
+  height: 53px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  font-size: 11px;
+  color: #647986;
+  border-bottom: 1px solid #edf2f5;
+}
+.map-toolbar b {
+  color: #213e51;
+}
+.map-toolbar button {
+  border: 1px solid #dce8ed;
+  background: #fff;
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  gap: 6px;
+  color: #098bc5;
+  font-size: 10px;
+  font-weight: 700;
+}
+.map-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: #eaf5ed;
+  background-image:
+    linear-gradient(#dcebe1 1px, transparent 1px),
+    linear-gradient(90deg, #dcebe1 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 8% 9%;
+  background: #f5faf5;
+  clip-path: polygon(
+    44% 0,
+    60% 8%,
+    63% 20%,
+    75% 28%,
+    69% 40%,
+    80% 49%,
+    68% 59%,
+    74% 70%,
+    59% 82%,
+    52% 100%,
+    39% 86%,
+    20% 82%,
+    32% 66%,
+    24% 48%,
+    38% 39%,
+    32% 22%
+  );
+}
+.river-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.river-lines path {
+  fill: none;
+  stroke: #57c5ea;
+  stroke-width: 24;
+  opacity: 0.85;
+}
+.road {
+  position: absolute;
+  height: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #d9e4d6;
+  transform-origin: left;
+  z-index: 1;
+}
+.r1 {
+  width: 70%;
+  left: 15%;
+  top: 37%;
+  transform: rotate(58deg);
+}
+.r2 {
+  width: 54%;
+  left: 32%;
+  top: 58%;
+  transform: rotate(-25deg);
+}
+.r3 {
+  width: 50%;
+  left: 20%;
+  top: 65%;
+  transform: rotate(17deg);
+}
+.marker-spot {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+}
+.map-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid white;
+  box-shadow: 0 4px 14px #17354a35;
+  color: white;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  height: 31px;
+  padding: 0 8px 0 4px;
+  font-size: 10px;
+  font-weight: 800;
+  gap: 2px;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.map-marker.pos {
+  background: #22c55e;
+}
+.map-marker.neu {
+  background: #f2b705;
+}
+.map-marker.neg {
+  background: #f44336;
+}
+.map-marker.active {
+  height: 42px;
+  padding: 0 12px 0 7px;
+  z-index: 8;
+  box-shadow:
+    0 0 0 7px #ffffff99,
+    0 7px 20px #17354a66;
+}
+.marker-spot:hover,
+.marker-spot:focus-within {
+  z-index: 20;
+}
+.marker-popover {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  width: 245px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e3ebef;
+  border-radius: 14px;
+  box-shadow: 0 15px 36px rgba(24, 48, 71, 0.2);
+  color: #183047;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(7px) scale(0.97);
+  transform-origin: left bottom;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s;
+  pointer-events: none;
+}
+.marker-popover::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 12px;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  border-left: 1px solid #e3ebef;
+  border-bottom: 1px solid #e3ebef;
+  transform: rotate(45deg);
+}
+.marker-popover.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.marker-spot.align-right .marker-popover {
+  left: auto;
+  right: 20px;
+  transform-origin: right bottom;
+}
+.marker-spot.align-right .marker-popover::after {
+  left: auto;
+  right: -7px;
+  border: 0;
+  border-top: 1px solid #e3ebef;
+  border-right: 1px solid #e3ebef;
+}
+.popover-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.popover-top img {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.popover-top strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.popover-top small {
+  display: block;
+  max-width: 165px;
+  color: #758995;
+  font-size: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.popover-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #edf2f4;
+}
+.popover-rating b {
+  font-size: 18px;
+  color: #17354a;
+}
+.popover-rating span {
+  color: #ffc107;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.popover-rating small {
+  color: #8b9ca6;
+  font-size: 7px;
+  margin-left: auto;
+}
+.popover-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.popover-meta span {
+  min-width: 0;
+}
+.popover-meta small {
+  display: block;
+  color: #8a9ba5;
+  font-size: 7px;
+  margin-bottom: 3px;
+}
+.popover-meta b {
+  display: block;
+  color: #425d6d;
+  font-size: 8px;
+  white-space: nowrap;
+}
+.popover-meta b i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.map-label {
+  position: absolute;
+  z-index: 2;
+  font-size: 9px;
+  font-weight: 700;
+  color: #789080;
+  letter-spacing: 0.03em;
+}
+.label-hanoi {
+  left: 43%;
+  top: 12%;
+}
+.label-hue {
+  left: 57%;
+  top: 38%;
+}
+.label-danang {
+  left: 68%;
+  top: 46%;
+}
+.label-hcm {
+  left: 61%;
+  top: 66%;
+}
+.label-cantho {
+  left: 39%;
+  top: 84%;
+}
+.map-zoom {
+  position: absolute;
+  z-index: 5;
+  right: 15px;
+  top: 15px;
+  box-shadow: 0 3px 10px #17354a20;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.map-zoom button {
+  display: block;
+  width: 32px;
+  height: 31px;
+  background: white;
+  border: 0;
+  color: #345266;
+  font-size: 18px;
+}
+.map-zoom button + button {
+  border-top: 1px solid #e5edf1;
+}
+.legend {
+  position: absolute;
+  z-index: 5;
+  bottom: 14px;
+  left: 14px;
+  background: #fff;
+  border-radius: 9px;
+  padding: 9px 12px;
+  box-shadow: 0 3px 15px #17354a1f;
+  display: flex;
+  gap: 12px;
+  font-size: 8px;
+  color: #526a78;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+@media (max-width: 760px) {
+  .map-card {
+    min-height: 480px;
+  }
+}
+@media (max-width: 480px) {
+  .map-card {
+    min-height: 400px;
+  }
+}

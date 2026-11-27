@@ -1,0 +1,30 @@
+import { validateReview } from "../../../lib/places";
+
+export type Review = {
+  initials: string;
+  name: string;
+  stars: number;
+  date: string;
+  content: string;
+};
+
+export function readReviews(placeId: number): Review[] {
+  try {
+    const value: unknown = JSON.parse(
+      localStorage.getItem(`foodinsight-reviews-${placeId}`) || "[]",
+    );
+    if (!Array.isArray(value)) return [];
+    return value.filter(
+      (review): review is Review =>
+        review &&
+        typeof review.name === "string" &&
+        typeof review.content === "string" &&
+        typeof review.initials === "string" &&
+        typeof review.date === "string" &&
+        typeof review.stars === "number" &&
+        !validateReview(review.name, review.content, review.stars),
+    );
+  } catch {
+    return [];
+  }
+}

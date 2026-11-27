@@ -1,0 +1,75 @@
+{
+  "model": "knn",
+  "config": {
+    "k": 9
+  },
+  "labels": [
+    0,
+    1,
+    2
+  ],
+  "seed": 42,
+  "python": "3.13.16",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "dataset_rows": {
+    "train": 26170,
+    "validation": 3271,
+    "test": 3272
+  },
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC; null if a class is missing",
+    "mae": "Mean absolute one-hot target/probability error across all samples/classes",
+    "mse": "Mean squared one-hot target/probability error across all samples/classes",
+    "rmse": "Square root of mse",
+    "train_seconds": "Wall time of fit or one partial_fit only, excluding preprocessing/evaluation/export",
+    "cumulative_train_seconds": "Sum of train_seconds up to this checkpoint within the same configuration",
+    "predict_seconds": "Batch predict_proba and argmax wall time for this split",
+    "evaluation_seconds": "Prediction plus aggregate metric computation, excluding file/plot export"
+  },
+  "train_seconds": 0.007463197999982185,
+  "cumulative_train_seconds": 0.007463197999982185,
+  "evaluation_complete": true,
+  "validation_metrics": {
+    "accuracy": 0.7606236624885356,
+    "precision_macro": 0.7495853055365966,
+    "recall_macro": 0.6257875579018836,
+    "f1_macro": 0.6512352901106251,
+    "auc_ovr_macro": 0.8619184264584149,
+    "mae": 0.20744184482073194,
+    "mse": 0.11404187857477144,
+    "rmse": 0.33770087144508737,
+    "train_seconds": 0.007463197999982185,
+    "cumulative_train_seconds": 0.007463197999982185,
+    "predict_seconds": 4.538124402999983,
+    "evaluation_seconds": 4.555696015999956
+  },
+  "test_metrics": {
+    "accuracy": 0.7460268948655256,
+    "precision_macro": 0.7239411332692235,
+    "recall_macro": 0.6080365191264473,
+    "f1_macro": 0.6357893083113665,
+    "auc_ovr_macro": 0.8599535521342734,
+    "mae": 0.21352845134975063,
+    "mse": 0.11643877411965382,
+    "rmse": 0.3412312619319247,
+    "train_seconds": 0.007463197999982185,
+    "cumulative_train_seconds": 0.007463197999982185,
+    "predict_seconds": 5.030543663000003,
+    "evaluation_seconds": 5.055774085999985
+  }
+}

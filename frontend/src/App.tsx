@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Header, Logo } from "./components/Layout";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
 import { places, type Page } from "./data/places";
 import { defaultFilters } from "./lib/places";
-import DiscoverPage from "./pages/DiscoverPage";
-import DetailPage from "./pages/DetailPage";
-import DashboardPage from "./pages/DashboardPage";
-import MLPage from "./pages/MLPage";
+import ExplorePage from "./pages/explore/ExplorePage";
+import DetailPage from "./pages/detail/DetailPage";
+import DashboardPage from "./pages/dashboard/DashboardPage";
+import ExperimentPage from "./pages/experiment/ExperimentPage";
 
 function readRoute() {
   const hash = window.location.hash;
@@ -54,7 +55,7 @@ export default function App() {
         }}
       />
       {route.page === "discover" && (
-        <DiscoverPage
+        <ExplorePage
           filters={filters}
           setFilters={setFilters}
           onDetail={(id) => openDetail(id)}
@@ -70,12 +71,8 @@ export default function App() {
         />
       )}
       {route.page === "dashboard" && <DashboardPage />}
-      {route.page === "ml" && <MLPage />}
-      <footer className="footer">
-        <Logo onClick={() => navigate("discover")} />
-        <p>Prototype nghiên cứu ứng dụng Machine Learning vào khám phá ẩm thực Việt.</p>
-        <span>© 2025 Vị Quê</span>
-      </footer>
+      {route.page === "ml" && <ExperimentPage />}
+      <Footer onHome={() => navigate("discover")} />
     </>
   );
 }

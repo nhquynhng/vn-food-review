@@ -1,0 +1,8 @@
+fastapi==0.137.0
+uvicorn==0.48.0
+pydantic==2.13.4
+numpy==2.4.6
+scipy==1.16.3
+scikit-learn==1.7.2
+joblib==1.6.0
+threadpoolctl==3.7.0

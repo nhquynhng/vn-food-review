@@ -1,0 +1,26 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 99px;
+  padding: 5px 9px;
+  font-size: 8px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.02em;
+}
+.badge span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+}
+.badge.positive {
+  background: #16a34a;
+}
+.badge.neutral {
+  background: #d99f00;
+}
+.badge.negative {
+  background: #f44336;
+}

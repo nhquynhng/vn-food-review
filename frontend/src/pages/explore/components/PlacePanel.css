@@ -1,0 +1,139 @@
+.place-panel {
+  overflow: hidden;
+  min-height: 610px;
+}
+.panel-image {
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+}
+.panel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.35s;
+}
+.panel-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, #17354a70);
+}
+.panel-image .badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+}
+.heart {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffeb;
+  color: #f44336;
+  font-size: 23px;
+  line-height: 1;
+}
+.panel-content {
+  padding: 20px;
+}
+.eyebrow {
+  color: #0d9ad8;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 8px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+.panel-content h2 {
+  font-size: 22px;
+  margin: 0 0 5px;
+  color: #17354a;
+}
+.address {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: #728693;
+  font-size: 10px;
+  margin: 0;
+}
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 0;
+  border-bottom: 1px solid #edf2f4;
+}
+.rating-row > strong {
+  font-size: 31px;
+  color: #17354a;
+}
+.rating-row div {
+  display: flex;
+  flex-direction: column;
+}
+.rating-row small {
+  color: #7c909d;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.positive-meter {
+  padding: 14px 0;
+}
+.positive-meter > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #5c7483;
+}
+.positive-meter b {
+  color: #17a957;
+}
+.meter {
+  height: 6px;
+  background: #e5f4ea;
+  border-radius: 99px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #22c55e;
+  border-radius: 99px;
+}
+.mini-reviews h3 {
+  font-size: 11px;
+  margin: 0 0 9px;
+}
+.mini-reviews blockquote {
+  background: #f8fafb;
+  border-radius: 9px;
+  padding: 9px;
+  margin: 0 0 7px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #4e6573;
+}
+.mini-reviews footer {
+  color: #899aa5;
+  margin-top: 4px;
+  font-size: 8px;
+}
+@media (max-width: 760px) {
+  .place-panel {
+    min-height: auto;
+  }
+}
+@media (max-width: 480px) {
+  .panel-image {
+    height: 180px;
+  }
+}

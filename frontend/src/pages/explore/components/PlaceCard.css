@@ -1,0 +1,82 @@
+.place-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.35s;
+}
+.place-card {
+  overflow: hidden;
+  transition: 0.25s;
+}
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px #17354a1a;
+}
+.place-card:hover img {
+  transform: scale(1.04);
+}
+.place-image {
+  height: 145px;
+  position: relative;
+  overflow: hidden;
+}
+.place-image .badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+.place-body {
+  padding: 15px;
+}
+.place-body h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.place-body > p {
+  font-size: 9px;
+  color: #748995;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+.place-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+  padding: 11px 0;
+  border-block: 1px solid #eef2f4;
+}
+.place-stats span {
+  display: flex;
+  flex-direction: column;
+}
+.place-stats b {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.place-stats b .icon {
+  color: #ffc107;
+  fill: #ffc107;
+}
+.place-stats small {
+  font-size: 8px;
+  color: #8a9ba5;
+  margin-top: 3px;
+}
+.green-text {
+  color: #16a34a;
+}
+.place-body > button {
+  border: 0;
+  background: transparent;
+  color: #0b91cc;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+}

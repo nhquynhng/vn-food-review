@@ -1,0 +1,67 @@
+.map-preview {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: #eaf5ed;
+  background-image:
+    linear-gradient(#dcebe1 1px, transparent 1px),
+    linear-gradient(90deg, #dcebe1 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.mini-map {
+  padding: 23px;
+}
+.location-address {
+  display: flex;
+  gap: 11px;
+  background: #f6fafb;
+  border-radius: 11px;
+  padding: 12px;
+  margin-top: 16px;
+}
+.location-address > span {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: #e3f5fc;
+  color: #0a94cf;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.location-address b {
+  font-size: 10px;
+}
+.location-address p {
+  font-size: 8px;
+  color: #657b88;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+.map-preview {
+  height: 210px;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+.map-preview .map-marker {
+  left: 52%;
+  top: 50%;
+}
+.expanded-map {
+  width: min(900px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+}
+.expanded-map::backdrop {
+  background: #102d3d80;
+  backdrop-filter: blur(4px);
+}
+.expanded-map > .card-title {
+  margin-bottom: 16px;
+}
+.expanded-map .map-card {
+  min-height: min(610px, 70dvh);
+}

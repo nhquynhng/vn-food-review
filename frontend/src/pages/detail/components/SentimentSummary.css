@@ -1,0 +1,52 @@
+.sentiment-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.sentiment-card {
+  padding: 23px;
+}
+.sentiment-card .sentiment-visual {
+  gap: 28px;
+}
+.sentiment-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 20px;
+}
+.sentiment-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.sentiment-legend span {
+  display: grid;
+  grid-template-columns: 8px 65px 40px;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #637a88;
+}
+.sentiment-legend b {
+  color: #18384b;
+}
+@media (max-width: 760px) {
+  .sentiment-visual {
+    gap: 25px;
+  }
+}
+@media (max-width: 480px) {
+  .sentiment-visual {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .sentiment-visual {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

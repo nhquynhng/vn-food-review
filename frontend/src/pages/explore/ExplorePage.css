@@ -1,0 +1,127 @@
+.section-heading {
+  padding: 48px 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.section-heading h2 {
+  font-size: 27px;
+  margin: 0 0 6px;
+  color: #17354a;
+  letter-spacing: -0.03em;
+}
+.section-heading p {
+  color: #758996;
+  margin: 0;
+  font-size: 12px;
+}
+.live-pill {
+  border: 1px solid #ccebdd;
+  background: #f4fdf8;
+  color: #278457;
+  border-radius: 99px;
+  padding: 7px 11px;
+  font-size: 9px;
+  font-weight: 700;
+}
+.live-pill i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 0.88fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.favorite-section {
+  padding: 10px 0 70px;
+}
+.section-heading.compact {
+  padding-top: 38px;
+}
+.sort {
+  font-size: 10px;
+  color: #718694;
+}
+.sort select {
+  border: 1px solid #dae6eb;
+  border-radius: 9px;
+  padding: 9px 28px 9px 10px;
+  background: white;
+  color: #274557;
+  font-size: 10px;
+  font-weight: 600;
+}
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.empty {
+  text-align: center;
+  padding: 50px;
+  color: #78909e;
+}
+.empty .icon {
+  margin: auto;
+  color: #0ea5e9;
+}
+.empty h3 {
+  color: #29485a;
+}
+
+@media (max-width: 1050px) {
+  .map-layout {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .place-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .section-heading {
+    align-items: start;
+    gap: 10px;
+  }
+  .section-heading h2 {
+    font-size: 22px;
+  }
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+  .place-grid {
+    grid-template-columns: 1fr;
+  }
+  .sort {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .section-heading {
+    padding-top: 36px;
+  }
+  .live-pill {
+    display: none;
+  }
+}
+.sort {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .section-heading.compact {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sort {
+    display: block;
+  }
+  .place-grid {
+    grid-template-columns: 1fr;
+  }
+}
