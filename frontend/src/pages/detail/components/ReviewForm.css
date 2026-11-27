@@ -12,7 +12,7 @@
 }
 .review-form label {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #5e7482;
   margin: 14px 0;
@@ -26,7 +26,7 @@
   margin-top: 6px;
   padding: 10px;
   outline: 0;
-  font-size: 10px;
+  font-size: 12px;
 }
 .review-form textarea {
   height: 90px;
@@ -47,18 +47,18 @@
 }
 .review-rating-label {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: #657c89;
   margin-top: 14px;
 }
 .review-form .form-error {
-  font-size: 11px;
+  font-size: 13px;
   color: #c53026;
   margin: 12px 0;
   line-height: 1.6;
 }
 .review-form .form-success {
-  font-size: 11px;
+  font-size: 13px;
   color: #168349;
   margin: 12px 0;
   line-height: 1.6;

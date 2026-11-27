@@ -47,7 +47,7 @@
   color: #0d9ad8;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
   margin: 0 0 5px;
 }
@@ -61,7 +61,7 @@
   gap: 5px;
   align-items: center;
   color: #728693;
-  font-size: 10px;
+  font-size: 12px;
   margin: 0;
 }
 .rating-row {
@@ -81,7 +81,7 @@
 }
 .rating-row small {
   color: #7c909d;
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 3px;
 }
 .positive-meter {
@@ -90,7 +90,7 @@
 .positive-meter > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 12px;
   color: #5c7483;
 }
 .positive-meter b {
@@ -110,7 +110,7 @@
   border-radius: 99px;
 }
 .mini-reviews h3 {
-  font-size: 11px;
+  font-size: 13px;
   margin: 0 0 9px;
 }
 .mini-reviews blockquote {
@@ -118,14 +118,14 @@
   border-radius: 9px;
   padding: 9px;
   margin: 0 0 7px;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
   color: #4e6573;
 }
 .mini-reviews footer {
   color: #899aa5;
   margin-top: 4px;
-  font-size: 8px;
+  font-size: 11px;
 }
 @media (max-width: 760px) {
   .place-panel {

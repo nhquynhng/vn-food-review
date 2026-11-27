@@ -6,3 +6,4 @@ __pycache__/
 backend/data/*.db
 
 CLAUDE.md
+.pytest_cache/

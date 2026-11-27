@@ -21,6 +21,18 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
   const [reload, setReload] = useState(0);
   const [switching, setSwitching] = useState(false);
   const [switchStatus, setSwitchStatus] = useState("");
+  const [switchCounts, setSwitchCounts] = useState<Record<string, number> | null>(null);
+  const [showSwitchDetails, setShowSwitchDetails] = useState(true);
+  const [switchItems, setSwitchItems] = useState<
+    { id: number; place_name: string; stars: number; content: string; raw_label: number; sentiment: string; confidence: number }[]
+  >([]);
+  const [switchFilter, setSwitchFilter] = useState("Tất cả");
+
+  useEffect(() => {
+    if (!switchStatus) return;
+    const timer = setTimeout(() => setSwitchStatus(""), 6000);
+    return () => clearTimeout(timer);
+  }, [switchStatus]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -37,6 +49,12 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
       });
     return () => controller.abort();
   }, [reload]);
+
+  useEffect(() => {
+    if (!switchStatus) return;
+    const timer = setTimeout(() => setSwitchStatus(""), 6000);
+    return () => clearTimeout(timer);
+  }, [switchStatus]);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -69,15 +87,22 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
     setSwitching(true);
     setSwitchStatus("");
     try {
-      const res = await api<{ active_model: string; updated_reviews: number; elapsed_seconds: number }>(
-        "/models/switch",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model_id: selectedId }),
-        },
-      );
+      const res = await api<{
+        active_model: string;
+        updated_reviews: number;
+        elapsed_seconds: number;
+        sentiment_counts?: Record<string, number>;
+        items?: { id: number; place_name: string; stars: number; content: string; raw_label: number; sentiment: string; confidence: number }[];
+      }>("/models/switch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model_id: selectedId }),
+      });
       setCatalog((prev) => (prev ? { ...prev, active_model: res.active_model } : prev));
+      setSwitchItems(res.items ?? []);
+      setSwitchCounts(res.sentiment_counts ?? null);
+      setShowSwitchDetails(true);
+      setSwitchFilter("Tất cả");
       setSwitchStatus(
         `Đã chuyển sang ${res.active_model.toUpperCase()} và phân tích lại ${res.updated_reviews} bình luận (${res.elapsed_seconds}s).`,
       );
@@ -141,12 +166,126 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
             >
               {switching ? "Đang phân tích lại…" : `Áp dụng ${selected.id.toUpperCase()} & chạy lại phân tích`}
             </button>
+            {switchItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowSwitchDetails((v) => !v)}
+                style={{ border: "1px solid #dce7eb", background: "#fff", borderRadius: 9, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+              >
+                {showSwitchDetails ? "Ẩn chi tiết phân tích" : "Xem chi tiết phân tích"}
+              </button>
+            )}
           </div>
           {switchStatus && (
-            <p role="status" className="prediction-result">
-              {switchStatus}
-            </p>
+            <div
+              role="status"
+              style={{
+                position: "fixed",
+                bottom: 24,
+                right: 24,
+                zIndex: 999,
+                background: "#0f172a",
+                color: "#fff",
+                padding: "12px 16px",
+                borderRadius: 12,
+                boxShadow: "0 12px 30px rgba(15,23,42,.25)",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                fontSize: 13,
+                maxWidth: 420,
+              }}
+            >
+              <span>{switchStatus}</span>
+              <button
+                type="button"
+                aria-label="Đóng thông báo"
+                onClick={() => setSwitchStatus("")}
+                style={{ border: 0, background: "transparent", color: "#94a3b8", fontSize: 18, fontWeight: 700, cursor: "pointer", lineHeight: 1 }}
+              >
+                ×
+              </button>
+            </div>
           )}
+          {showSwitchDetails && switchItems.length > 0 && (() => {
+            const total = switchItems.length;
+            const pos = switchCounts?.["Tích cực"] ?? 0;
+            const neu = switchCounts?.["Trung lập"] ?? 0;
+            const neg = switchCounts?.["Tiêu cực"] ?? 0;
+            const posPct = Math.round((100 * pos) / total);
+            const neuPct = Math.round((100 * neu) / total);
+            const negPct = Math.max(0, 100 - posPct - neuPct);
+            const filtered = switchItems.filter((i) => switchFilter === "Tất cả" || i.sentiment === switchFilter);
+            return (
+              <section className="card" style={{ marginTop: 14, padding: 20 }}>
+                <div className="card-title" style={{ marginBottom: 14 }}>
+                  <div>
+                    <span className="section-kicker">THỐNG KÊ & CHI TIẾT PHÂN TÍCH LẠI</span>
+                    <h2>{total} bình luận ({filtered.length} đang hiển thị)</h2>
+                  </div>
+                  <select
+                    aria-label="Lọc kết quả phân tích lại"
+                    value={switchFilter}
+                    onChange={(e) => setSwitchFilter(e.target.value)}
+                    style={{ padding: "6px 10px", border: "1px solid #dce7eb", borderRadius: 8 }}
+                  >
+                    <option value="Tất cả">Tất cả</option>
+                    <option value="Tích cực">Tích cực</option>
+                    <option value="Trung lập">Trung lập</option>
+                    <option value="Tiêu cực">Tiêu cực</option>
+                  </select>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24, marginBottom: 16 }}>
+                  <div
+                    style={{
+                      width: 112,
+                      height: 112,
+                      borderRadius: "50%",
+                      background: `conic-gradient(#22c55e 0 ${posPct}%, #ffc928 ${posPct}% ${posPct + neuPct}%, #f44336 0)`,
+                      display: "grid",
+                      placeItems: "center",
+                      flex: "none",
+                    }}
+                  >
+                    <div style={{ width: 68, height: 68, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>
+                      {total}
+                    </div>
+                  </div>
+                  <div style={{ display: "grid", gap: 6, fontSize: 13 }}>
+                    <span><b style={{ color: "#16a34a" }}>● Tích cực:</b> {pos} ({posPct}%)</span>
+                    <span><b style={{ color: "#ca8a04" }}>● Trung lập:</b> {neu} ({neuPct}%)</span>
+                    <span><b style={{ color: "#dc2626" }}>● Tiêu cực:</b> {neg} ({negPct}%)</span>
+                  </div>
+                </div>
+                <div className="table-wrap" style={{ maxHeight: 300, overflowY: "auto" }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Quán</th>
+                        <th>Nội dung bình luận</th>
+                        <th>Sao</th>
+                        <th>Nhãn dự đoán</th>
+                        <th>Độ tin cậy</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filtered.map((item) => (
+                        <tr key={item.id}>
+                          <td>{item.place_name}</td>
+                          <td>{item.content}</td>
+                          <td>{item.stars}★</td>
+                          <td>
+                            <b>{item.sentiment}</b> ({item.raw_label})
+                          </td>
+                          <td>{Math.round(item.confidence * 100)}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            );
+          })()}
           {catalog?.issues.map((issue) => (
             <p role="status" className="model-caption" key={issue}>
               {issue}

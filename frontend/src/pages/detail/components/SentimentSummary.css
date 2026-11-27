@@ -27,7 +27,7 @@
   grid-template-columns: 8px 65px 40px;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 12px;
   color: #637a88;
 }
 .sentiment-legend b {

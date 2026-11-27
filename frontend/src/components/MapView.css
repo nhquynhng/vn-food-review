@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  font-size: 11px;
+  font-size: 13px;
   color: #647986;
   border-bottom: 1px solid #edf2f5;
 }
@@ -26,7 +26,7 @@
   display: flex;
   gap: 6px;
   color: #098bc5;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .map-canvas {
@@ -122,7 +122,7 @@
   align-items: center;
   height: 31px;
   padding: 0 8px 0 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   gap: 2px;
   transition: 0.2s;
@@ -212,14 +212,14 @@
 }
 .popover-top strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 3px;
 }
 .popover-top small {
   display: block;
   max-width: 165px;
   color: #758995;
-  font-size: 8px;
+  font-size: 11px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -238,7 +238,7 @@
 }
 .popover-rating span {
   color: #ffc107;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 1px;
 }
 .popover-rating small {
@@ -263,7 +263,7 @@
 .popover-meta b {
   display: block;
   color: #425d6d;
-  font-size: 8px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .popover-meta b i {
@@ -276,7 +276,7 @@
 .map-label {
   position: absolute;
   z-index: 2;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #789080;
   letter-spacing: 0.03em;
@@ -333,7 +333,7 @@
   box-shadow: 0 3px 15px #17354a1f;
   display: flex;
   gap: 12px;
-  font-size: 8px;
+  font-size: 11px;
   color: #526a78;
 }
 .legend span {

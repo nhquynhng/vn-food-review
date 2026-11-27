@@ -29,7 +29,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 14px;
   margin: 0 0 12px;
 }
 .detail-overlay > div {
@@ -41,7 +41,7 @@
   font-size: 24px;
 }
 .detail-overlay small {
-  font-size: 10px;
+  font-size: 12px;
   color: #d9e4e9;
 }
 @media (max-width: 760px) {

@@ -161,15 +161,35 @@ def switch_model(req: SwitchModelRequest):
     if req.model_id not in ml_service.models:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy model '{req.model_id}'")
     t0 = time.perf_counter()
+    counts = {"Tích cực": 0, "Trung lập": 0, "Tiêu cực": 0}
+    items = []
     conn = get_conn()
     try:
-        rows = conn.execute("SELECT id, content FROM reviews").fetchall()
+        rows = conn.execute(
+            """
+            SELECT r.id, r.content, r.stars, p.name AS place_name
+            FROM reviews r
+            JOIN places p ON p.id = r.place_id
+            ORDER BY r.id DESC
+            """
+        ).fetchall()
         if rows:
             preds = ml_service.predict(req.model_id, [r["content"] for r in rows])
-            updates = [
-                (pred["label"], pred["sentiment"], req.model_id, r["id"])
-                for r, pred in zip(rows, preds)
-            ]
+            updates = []
+            for r, pred in zip(rows, preds):
+                counts[pred["sentiment"]] = counts.get(pred["sentiment"], 0) + 1
+                updates.append((pred["label"], pred["sentiment"], req.model_id, r["id"]))
+                items.append(
+                    {
+                        "id": r["id"],
+                        "place_name": r["place_name"],
+                        "stars": r["stars"],
+                        "content": r["content"],
+                        "raw_label": pred["label"],
+                        "sentiment": pred["sentiment"],
+                        "confidence": round(pred["confidence"], 4),
+                    }
+                )
             conn.executemany(
                 "UPDATE reviews SET raw_label = ?, sentiment = ?, model_key = ? WHERE id = ?",
                 updates,
@@ -185,6 +205,8 @@ def switch_model(req: SwitchModelRequest):
         "active_model": req.model_id,
         "updated_reviews": len(rows),
         "elapsed_seconds": round(time.perf_counter() - t0, 3),
+        "sentiment_counts": counts,
+        "items": items,
     }
 
 

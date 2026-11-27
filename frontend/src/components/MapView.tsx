@@ -29,6 +29,7 @@ export default function MapView({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
+  const userMarkerRef = useRef<maplibregl.Marker | null>(null);
   const lastIdsRef = useRef<string>("");
 
   useEffect(() => {
@@ -83,7 +84,10 @@ export default function MapView({
         "white-space:nowrap",
       ].join(";");
       el.textContent = `★ ${p.rating}`;
-      el.onclick = () => setSelected(p.id);
+      el.onclick = () => {
+        setSelected(p.id);
+        map.flyTo({ center: lngLat, zoom: Math.max(map.getZoom(), 14), duration: 600 });
+      };
 
       const popup = new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(
         `<div style="min-width:190px;font-family:inherit;line-height:1.45">
@@ -123,6 +127,29 @@ export default function MapView({
     setSelected(visiblePlaces[0].id);
   }
 
+  function locateMe() {
+    const map = mapRef.current;
+    if (!map) return;
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lngLat: [number, number] = [pos.coords.longitude, pos.coords.latitude];
+          userMarkerRef.current?.remove();
+          userMarkerRef.current = new maplibregl.Marker({ color: "#0284c7" }).setLngLat(lngLat).addTo(map);
+          map.flyTo({ center: lngLat, zoom: 14, duration: 700 });
+        },
+        () => {
+          const target = visiblePlaces.find((p) => p.id === selected) ?? visiblePlaces[0];
+          if (target) map.flyTo({ center: getLngLat(target), zoom: 14, duration: 700 });
+        },
+        { enableHighAccuracy: true, timeout: 6000 },
+      );
+    } else {
+      const target = visiblePlaces.find((p) => p.id === selected) ?? visiblePlaces[0];
+      if (target) map.flyTo({ center: getLngLat(target), zoom: 14, duration: 700 });
+    }
+  }
+
   return (
     <div className="map-card card">
       <div className="map-toolbar">
@@ -137,6 +164,9 @@ export default function MapView({
       <div className="map-canvas">
         <div ref={containerRef} style={{ width: "100%", height: "100%", minHeight: 420 }} />
         <div className="map-zoom" style={{ zIndex: 10 }}>
+          <button type="button" aria-label="Định vị vị trí hiện tại" title="Định vị" onClick={locateMe} style={{ display: "grid", placeItems: "center" }}>
+            <Icon name="pin" size={15} />
+          </button>
           <button type="button" aria-label="Phóng to bản đồ" onClick={() => mapRef.current?.zoomIn()}>
             +
           </button>

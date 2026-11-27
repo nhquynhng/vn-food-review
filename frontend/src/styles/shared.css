@@ -18,7 +18,7 @@
 .section-kicker {
   display: block;
   color: #0a93cf;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.16em;
   font-weight: 800;
   margin-bottom: 8px;
@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   box-shadow: 0 6px 14px #f4433633;
 }
@@ -61,7 +61,7 @@
   border: 0;
   background: transparent;
   color: #0b94d0;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   width: 100%;
   padding: 10px;
@@ -87,7 +87,7 @@
   border: 0;
   background: transparent;
   color: #0b95d0;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -123,7 +123,7 @@
 }
 .donut small,
 .big-donut small {
-  font-size: 8px;
+  font-size: 11px;
   color: #778b97;
 }
 .big-donut {

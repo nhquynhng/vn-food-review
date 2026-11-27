@@ -34,7 +34,7 @@
   margin: 0 0 6px;
 }
 .place-body > p {
-  font-size: 9px;
+  font-size: 12px;
   color: #748995;
   display: flex;
   gap: 4px;
@@ -52,7 +52,7 @@
   flex-direction: column;
 }
 .place-stats b {
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -62,7 +62,7 @@
   fill: #ffc107;
 }
 .place-stats small {
-  font-size: 8px;
+  font-size: 11px;
   color: #8a9ba5;
   margin-top: 3px;
 }
@@ -73,7 +73,7 @@
   border: 0;
   background: transparent;
   color: #0b91cc;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   display: flex;
   align-items: center;

@@ -38,7 +38,7 @@
   margin: 11px 0;
 }
 .ml-hero p {
-  font-size: 11px;
+  font-size: 13px;
   color: #647d8b;
 }
 .ml-illustration {
@@ -75,13 +75,13 @@
   right: -18px;
   top: 5px;
   color: #22c55e;
-  font-size: 9px;
+  font-size: 12px;
 }
 .ml-illustration .n3 {
   right: -30px;
   bottom: 10px;
   color: #e8ad00;
-  font-size: 9px;
+  font-size: 12px;
 }
 .dataset-strip {
   margin-top: -22px;
@@ -118,7 +118,7 @@
 }
 .dataset-strip small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: #7a8e99;
 }
 .dataset-strip b {
@@ -142,7 +142,7 @@
   width: 100%;
 }
 .class-count span {
-  font-size: 8px;
+  font-size: 11px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -160,7 +160,7 @@
   padding: 23px;
 }
 .sim-badge {
-  font-size: 8px;
+  font-size: 11px;
   color: #a57300;
   background: #fff6d4;
   border-radius: 99px;
@@ -173,12 +173,12 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 9px;
+  font-size: 12px;
 }
 th {
   text-align: left;
   color: #7b8f9b;
-  font-size: 8px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 10px;
@@ -253,7 +253,7 @@ td small {
   background: #f44336;
 }
 .grouped-bars span {
-  font-size: 8px;
+  font-size: 11px;
   margin: 7px;
 }
 .bar-legend {
@@ -263,7 +263,7 @@ td small {
   margin-top: 18px;
 }
 .bar-legend span {
-  font-size: 8px;
+  font-size: 11px;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -281,7 +281,7 @@ td small {
   grid-column: 1/-1;
 }
 .matrix-card select {
-  font-size: 9px;
+  font-size: 12px;
   border: 1px solid #dce7eb;
   border-radius: 8px;
   padding: 8px 25px 8px 10px;
@@ -302,7 +302,7 @@ td small {
   align-items: center;
 }
 .matrix b {
-  font-size: 8px;
+  font-size: 11px;
   color: #657c89;
 }
 .matrix i {
@@ -313,7 +313,7 @@ td small {
   border-radius: 6px;
   color: #72201a;
   font-style: normal;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 .matrix i.diag {
@@ -326,12 +326,12 @@ td small {
   transform: rotate(180deg);
   left: 0;
   top: 48%;
-  font-size: 8px;
+  font-size: 11px;
   color: #8296a1;
 }
 .axis-x {
   text-align: center;
-  font-size: 8px;
+  font-size: 11px;
   color: #8296a1;
   margin-top: 10px;
 }
@@ -413,9 +413,9 @@ td small {
 .model-select-button { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font: inherit; text-align: left; }
 .model-select-button:hover { text-decoration: underline; }
 .actual-results { color: #176d45; background: #e5f8eb; }
-.model-caption { font-size: 11px; line-height: 1.7; color: #617985; overflow-wrap: anywhere; margin: 12px 0 0; }
+.model-caption { font-size: 13px; line-height: 1.7; color: #617985; overflow-wrap: anywhere; margin: 12px 0 0; }
 .model-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
-.model-toolbar label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #405e6d; }
+.model-toolbar label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #405e6d; }
 .model-toolbar select { padding: 8px 12px; border: 1px solid #dce7eb; border-radius: 8px; background: white; }
 .primary-button { padding: 9px 16px; background: #0284c7; border: 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
 .primary-button:hover:not(:disabled) { background: #0369a1; }
@@ -424,12 +424,12 @@ td small {
 .model-state button { padding: 8px 14px; border: 1px solid #dce7eb; border-radius: 8px; cursor: pointer; }
 .grouped-bars { justify-content: flex-start; gap: 16px; overflow-x: auto; }
 .grouped-bars > div { flex: 0 0 60px; }
-.artifact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 11px; }
+.artifact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; }
 .artifact-links a { color: #0284c7; text-decoration: underline; }
-.training-history svg { width: 100%; margin-top: 12px; font-size: 11px; fill: #617985; }
+.training-history svg { width: 100%; margin-top: 12px; font-size: 13px; fill: #617985; }
 .prediction-card { grid-column: 1 / -1; padding: 23px; }
 .prediction-card form { display: grid; gap: 10px; margin-top: 16px; }
-.prediction-card label { font-size: 12px; color: #405e6d; }
+.prediction-card label { font-size: 14px; color: #405e6d; }
 .prediction-card textarea { width: 100%; resize: vertical; padding: 12px; font: inherit; border: 1px solid #dce7eb; border-radius: 10px; }
 .prediction-card button { justify-self: start; padding: 10px 18px; background: #0284c7; border: 0; border-radius: 9px; color: #fff; cursor: pointer; }
 .prediction-card button:disabled { opacity: 0.5; cursor: not-allowed; }
