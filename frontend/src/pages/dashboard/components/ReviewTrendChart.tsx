@@ -1,4 +1,18 @@
-export default function ReviewTrendChart() {
+import type { DashboardData } from "../../../lib/models";
+
+export default function ReviewTrendChart({ timeline }: { timeline?: DashboardData["timeline"] }) {
+  const points = timeline ?? [];
+  const max = Math.max(1, ...points.map((p) => p.count));
+  const coords = points.map((p, i) => ({
+    x: points.length > 1 ? (i * 700) / (points.length - 1) : 350,
+    y: 210 - (p.count / max) * 180,
+    label: p.month.slice(5),
+  }));
+  const linePath = coords.length
+    ? coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ")
+    : "M0 190 L700 190";
+  const areaPath = coords.length ? `${linePath} L${coords[coords.length - 1].x.toFixed(1)} 230 L${coords[0].x.toFixed(1)} 230 Z` : "";
+
   return (
     <section className="card chart-card line-card">
       <div className="card-title">
@@ -13,10 +27,10 @@ export default function ReviewTrendChart() {
       </div>
       <div className="line-chart">
         <div className="y-labels">
-          <span>4K</span>
-          <span>3K</span>
-          <span>2K</span>
-          <span>1K</span>
+          <span>{max}</span>
+          <span>{Math.round(max * 0.75)}</span>
+          <span>{Math.round(max * 0.5)}</span>
+          <span>{Math.round(max * 0.25)}</span>
           <span>0</span>
         </div>
         <svg viewBox="0 0 700 230" preserveAspectRatio="none">
@@ -26,23 +40,13 @@ export default function ReviewTrendChart() {
               <stop offset="1" stopColor="#0EA5E9" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path
-            className="area"
-            d="M0 190C80 175 95 140 160 150S245 90 315 110 390 60 460 80 540 25 600 55 660 25 700 22V230H0Z"
-          />
-          <path
-            className="line"
-            d="M0 190C80 175 95 140 160 150S245 90 315 110 390 60 460 80 540 25 600 55 660 25 700 22"
-          />
+          {areaPath && <path className="area" d={areaPath} />}
+          <path className="line" d={linePath} />
         </svg>
         <div className="x-labels">
-          <span>T1</span>
-          <span>T3</span>
-          <span>T5</span>
-          <span>T7</span>
-          <span>T9</span>
-          <span>T11</span>
-          <span>T12</span>
+          {coords.map((c, i) => (
+            <span key={i}>T{c.label}</span>
+          ))}
         </div>
       </div>
     </section>

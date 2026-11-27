@@ -337,29 +337,15 @@ td small {
 }
 .conclusion {
   grid-column: 1/-1;
-  display: flex;
-  gap: 17px;
-  border-left: 4px solid #22c55e;
-  background: #f7fdf9;
-}
-.conclusion-icon {
-  width: 42px;
-  height: 42px;
-  flex: none;
-  border-radius: 13px;
-  background: #22c55e;
-  color: white;
-  display: grid;
-  place-items: center;
 }
 .conclusion h2 {
-  font-size: 15px;
-  margin: 0 0 6px;
+  font-size: 16px;
+  margin: 0 0 8px;
 }
 .conclusion p {
-  font-size: 10px;
+  font-size: 13px;
   color: #617985;
-  line-height: 1.7;
+  line-height: 1.6;
   margin: 0;
 }
 @media (max-width: 760px) {
@@ -428,9 +414,12 @@ td small {
 .model-select-button:hover { text-decoration: underline; }
 .actual-results { color: #176d45; background: #e5f8eb; }
 .model-caption { font-size: 11px; line-height: 1.7; color: #617985; overflow-wrap: anywhere; margin: 12px 0 0; }
-.model-toolbar { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; }
+.model-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
 .model-toolbar label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #405e6d; }
 .model-toolbar select { padding: 8px 12px; border: 1px solid #dce7eb; border-radius: 8px; background: white; }
+.primary-button { padding: 9px 16px; background: #0284c7; border: 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.primary-button:hover:not(:disabled) { background: #0369a1; }
+.primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
 .model-state { padding: 24px; margin-top: 20px; border: 1px solid #dce7eb; border-radius: 12px; background: #fff; }
 .model-state button { padding: 8px 14px; border: 1px solid #dce7eb; border-radius: 8px; cursor: pointer; }
 .grouped-bars { justify-content: flex-start; gap: 16px; overflow-x: auto; }

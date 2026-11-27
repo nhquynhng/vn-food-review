@@ -1,6 +1,8 @@
-import { places } from "../../../data/places";
+import type { PlaceItem } from "../../../lib/models";
 
-export default function SentimentSummary({ place }: { place: (typeof places)[number] }) {
+export default function SentimentSummary({ place }: { place: PlaceItem }) {
+  const neutral = place.neutral ?? Math.round((100 - place.positive) * 0.75);
+  const negative = place.negative ?? Math.max(0, 100 - place.positive - neutral);
   return (
     <section className="card sentiment-card">
       <div className="card-title">
@@ -13,7 +15,7 @@ export default function SentimentSummary({ place }: { place: (typeof places)[num
         <div
           className="donut"
           style={{
-            background: `conic-gradient(#22c55e 0 ${place.positive}%, #ffc928 ${place.positive}% ${place.positive + Math.round((100 - place.positive) * 0.75)}%, #f44336 0)`,
+            background: `conic-gradient(#22c55e 0 ${place.positive}%, #ffc928 ${place.positive}% ${place.positive + neutral}%, #f44336 0)`,
           }}
         >
           <div>
@@ -28,11 +30,11 @@ export default function SentimentSummary({ place }: { place: (typeof places)[num
           </span>
           <span>
             <i className="yellow" />
-            Trung lập <b>{Math.round((100 - place.positive) * 0.75)}%</b>
+            Trung lập <b>{neutral}%</b>
           </span>
           <span>
             <i className="red" />
-            Tiêu cực <b>{100 - place.positive - Math.round((100 - place.positive) * 0.75)}%</b>
+            Tiêu cực <b>{negative}%</b>
           </span>
         </div>
       </div>

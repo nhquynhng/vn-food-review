@@ -64,7 +64,7 @@ class ModelRegistry:
     def _inference_note(folder: Path, info: dict) -> str | None:
         if info.get("format", "sklearn_joblib") not in PREDICTORS:
             return "Format model chưa có adapter dự đoán."
-        if not (folder / "model.joblib").is_file():
+        if not (folder / info.get("model_file", "model.joblib")).is_file():
             return "Checkpoint chưa có file model.joblib."
         mismatches = []
         for package, expected in info.get("dependencies", {}).items():
@@ -147,7 +147,7 @@ class ModelRegistry:
                 self._cache.move_to_end(model_id)
                 return self._cache[model_id]
             try:
-                predictor = PREDICTORS[info.get("format", "sklearn_joblib")](folder)
+                predictor = PREDICTORS[info.get("format", "sklearn_joblib")](folder, info.get("model_file", "model.joblib"))
             except Exception as error:
                 logger.exception("Cannot load model %s", model_id)
                 raise RuntimeError("Không nạp được model. Kiểm tra requirements.txt và log backend.") from error

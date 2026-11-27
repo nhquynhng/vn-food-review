@@ -23,7 +23,35 @@ export interface ModelDetail extends ModelSummary {
   evaluations: Record<Split, Evaluation>;
   history: { model_id: string; epoch: number; train_loss: number | null; val_loss: number | null; validation_f1: number | null }[];
 }
-export interface Catalog { models: ModelSummary[]; families: string[]; issues: string[] }
+export interface Catalog { models: ModelSummary[]; families: string[]; issues: string[]; active_model?: string }
+export interface PlaceItem {
+  id: number;
+  name: string;
+  location: string;
+  rating: number;
+  reviews: number;
+  positive: number;
+  neutral?: number;
+  negative?: number;
+  popularity_score?: number;
+  popularity_level?: string;
+  price: string;
+  hours: string;
+  sentiment: "Tích cực" | "Trung lập" | "Tiêu cực";
+  image: string;
+  x: number;
+  y: number;
+  latitude: number;
+  longitude: number;
+}
+export interface DashboardData {
+  active_model: string;
+  kpis: { total_places: number; total_reviews: number; positive_rate: number; province_count: number };
+  sentiment: { positive: number; neutral: number; negative: number; positive_pct: number; neutral_pct: number; negative_pct: number };
+  top_places: PlaceItem[];
+  timeline: { month: string; count: number }[];
+  provinces: { name: string; avg_rating: number }[];
+}
 export interface PredictionResult {
   model_id: string;
   predictions: { label: number; confidence: number | null; probabilities: Record<string, number> }[];

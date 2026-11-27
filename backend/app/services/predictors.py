@@ -7,8 +7,8 @@ from app.schemas import Prediction
 
 
 class SklearnPredictor:
-    def __init__(self, folder: Path):
-        self.pipeline = joblib.load(folder / "model.joblib")
+    def __init__(self, folder: Path, model_file: str = "model.joblib"):
+        self.pipeline = joblib.load(folder / model_file)
 
     def predict(self, texts: list[str]) -> list[Prediction]:
         if not hasattr(self.pipeline, "predict_proba"):

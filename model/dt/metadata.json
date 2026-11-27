@@ -1,0 +1,52 @@
+{
+  "model": "dt",
+  "config": {
+    "max_depth": 40,
+    "min_samples_split": 10,
+    "criterion": "gini"
+  },
+  "labels": [0, 1, 2],
+  "model_file": "dt_pipeline.joblib",
+  "seed": 42,
+  "python": "3.13.16",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "tfidf": {
+    "ngram_range": [1, 2],
+    "max_features": 50000,
+    "min_df": 2,
+    "sublinear_tf": false
+  },
+  "dataset_rows": {
+    "train": 26170,
+    "validation": 3271,
+    "test": 3272
+  },
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC",
+    "mae": "Mean absolute error",
+    "mse": "Mean squared error",
+    "rmse": "Square root of mse",
+    "train_seconds": "Wall time of fit",
+    "predict_seconds": "Batch predict wall time"
+  },
+  "train_seconds": 26.753,
+  "evaluation_complete": true,
+  "test_metrics": {
+    "accuracy": 0.7094,
+    "precision_macro": 0.6497,
+    "recall_macro": 0.6738,
+    "f1_macro": 0.6586,
+    "auc_ovr_macro": 0.7511,
+    "mae": 0.3609,
+    "mse": 0.5015,
+    "rmse": 0.7082,
+    "train_seconds": 26.753,
+    "predict_seconds": 0.63
+  }
+}

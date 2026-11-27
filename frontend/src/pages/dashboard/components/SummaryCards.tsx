@@ -1,16 +1,23 @@
 import Icon from "../../../components/Icon";
+import type { DashboardData } from "../../../lib/models";
 
-const kpis = [
-  ["store", "2.486", "Tổng số quán ăn", "+12%", "blue"],
-  ["users", "34.820", "Tổng số đánh giá", "+18%", "red"],
-  ["check", "81,4%", "Bình luận tích cực", "+3,2%", "green"],
-  ["map", "42", "Tỉnh / thành có dữ liệu", "+5", "yellow"],
-];
+export default function SummaryCards({
+  kpis,
+  activeModel,
+}: {
+  kpis?: DashboardData["kpis"];
+  activeModel?: string;
+}) {
+  const cards = [
+    ["store", String(kpis?.total_places ?? 6), "Tổng số quán ăn", "Dữ liệu demo", "blue"],
+    ["users", (kpis?.total_reviews ?? 36).toLocaleString("vi-VN"), "Tổng số đánh giá", `Model ${(activeModel || "svm").toUpperCase()}`, "red"],
+    ["check", `${(kpis?.positive_rate ?? 0).toLocaleString("vi-VN")}%`, "Bình luận tích cực", "Theo ML active", "green"],
+    ["map", String(kpis?.province_count ?? 5), "Tỉnh / thành có dữ liệu", "Việt Nam", "yellow"],
+  ];
 
-export default function SummaryCards() {
   return (
     <div className="kpi-grid">
-      {kpis.map((k) => (
+      {cards.map((k) => (
         <article className="card kpi" key={k[2]}>
           <span className={`kpi-icon ${k[4]}`}>
             <Icon name={k[0]} />
@@ -19,7 +26,7 @@ export default function SummaryCards() {
             <small>{k[2]}</small>
             <strong>{k[1]}</strong>
             <p>
-              <b>{k[3]}</b> so với kỳ trước
+              <b>{k[3]}</b>
             </p>
           </div>
         </article>

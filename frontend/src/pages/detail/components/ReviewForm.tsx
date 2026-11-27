@@ -8,20 +8,21 @@ export default function ReviewForm({
   onSubmit,
 }: {
   focusReview: boolean;
-  onSubmit: (review: Review) => string;
+  onSubmit: (payload: { name: string; stars: number; content: string; fallback: Review }) => Promise<string> | string;
 }) {
   const [stars, setStars] = useState(5);
   const [reviewName, setReviewName] = useState("");
   const [reviewContent, setReviewContent] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  function submitReview(event: React.FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+  async function submitReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const validation = validateReview(reviewName, reviewContent, stars);
     setError(validation);
     setMessage("");
     if (validation) return;
-    const review: Review = {
+    const fallback: Review = {
       name: reviewName.trim(),
       content: reviewContent.trim(),
       stars,
@@ -34,8 +35,14 @@ export default function ReviewForm({
         .toUpperCase(),
       date: new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()),
     };
-    setMessage(onSubmit(review));
-    setReviewContent("");
+    setSubmitting(true);
+    try {
+      const msg = await onSubmit({ name: reviewName.trim(), stars, content: reviewContent.trim(), fallback });
+      setMessage(msg);
+      setReviewContent("");
+    } finally {
+      setSubmitting(false);
+    }
   }
   useEffect(() => {
     if (focusReview)
@@ -98,8 +105,8 @@ export default function ReviewForm({
           {message}
         </p>
       )}
-      <button type="submit" className="primary">
-        Gửi đánh giá <Icon name="arrow" size={17} />
+      <button type="submit" className="primary" disabled={submitting}>
+        {submitting ? "Đang phân tích…" : "Gửi đánh giá"} <Icon name="arrow" size={17} />
       </button>
     </form>
   );

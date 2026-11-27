@@ -1,4 +1,17 @@
-export default function SentimentChart() {
+import type { DashboardData } from "../../../lib/models";
+
+export default function SentimentChart({
+  sentiment,
+  totalReviews,
+}: {
+  sentiment?: DashboardData["sentiment"];
+  totalReviews?: number;
+}) {
+  const pos = sentiment?.positive_pct ?? 55;
+  const neu = sentiment?.neutral_pct ?? 25;
+  const neg = sentiment?.negative_pct ?? 20;
+  const total = totalReviews ?? (sentiment ? sentiment.positive + sentiment.neutral + sentiment.negative : 0);
+
   return (
     <section className="card chart-card donut-chart-card">
       <div className="card-title">
@@ -6,26 +19,30 @@ export default function SentimentChart() {
           <span className="section-kicker">CẢM XÚC</span>
           <h2>Phân bố đánh giá</h2>
         </div>
-        <button>•••</button>
       </div>
-      <div className="big-donut">
+      <div
+        className="big-donut"
+        style={{
+          background: `conic-gradient(#22c55e 0 ${pos}%, #ffc928 ${pos}% ${pos + neu}%, #f44336 0)`,
+        }}
+      >
         <div>
-          <b>34.820</b>
+          <b>{total.toLocaleString("vi-VN")}</b>
           <small>Tổng đánh giá</small>
         </div>
       </div>
       <div className="chart-legend">
         <span>
           <i className="green" />
-          Tích cực <b>81,4%</b>
+          Tích cực <b>{pos}%</b>
         </span>
         <span>
           <i className="yellow" />
-          Trung lập <b>12,8%</b>
+          Trung lập <b>{neu}%</b>
         </span>
         <span>
           <i className="red" />
-          Tiêu cực <b>5,8%</b>
+          Tiêu cực <b>{neg}%</b>
         </span>
       </div>
     </section>

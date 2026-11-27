@@ -1,11 +1,14 @@
 import { validateReview } from "../../../lib/places";
 
 export type Review = {
+  id?: number;
   initials: string;
   name: string;
   stars: number;
   date: string;
   content: string;
+  sentiment?: string;
+  model_key?: string;
 };
 
 export function readReviews(placeId: number): Review[] {

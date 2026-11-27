@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { places } from "../../data/places";
+import { useEffect, useState } from "react";
+import { api, type PlaceItem } from "../../lib/models";
+import { demoReviews } from "./data/reviews";
 import { readReviews, type Review } from "./lib/reviews";
 import PlaceHero from "./components/PlaceHero";
 import PlaceInfo from "./components/PlaceInfo";
@@ -11,26 +12,66 @@ import ReviewForm from "./components/ReviewForm";
 export default function DetailPage({
   back,
   focusReview,
-  place,
+  place: initialPlace,
+  onReviewCreated,
 }: {
   back: () => void;
   focusReview: boolean;
-  place: (typeof places)[number];
+  place: PlaceItem;
+  onReviewCreated?: () => void;
 }) {
-  const [submittedReviews, setSubmittedReviews] = useState(() => readReviews(place.id));
+  const [place, setPlace] = useState<PlaceItem>(initialPlace);
+  const [reviews, setReviews] = useState<Review[]>(() => [...readReviews(initialPlace.id), ...demoReviews]);
   const [reviewFilter, setReviewFilter] = useState(0);
 
-  function addReview(review: Review): string {
-    const next = [review, ...submittedReviews];
-    setSubmittedReviews(next);
-    setReviewFilter(0);
+  useEffect(() => {
+    setPlace(initialPlace);
+  }, [initialPlace]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ place: PlaceItem; reviews: Review[] }>(`/places/${initialPlace.id}`, {
+      signal: controller.signal,
+    })
+      .then((data) => {
+        setPlace(data.place);
+        setReviews(data.reviews);
+      })
+      .catch(() => {
+        // Giữ fallback nếu backend chưa chạy
+      });
+    return () => controller.abort();
+  }, [initialPlace.id]);
+
+  async function addReview(payload: { name: string; stars: number; content: string; fallback: Review }): Promise<string> {
     try {
-      localStorage.setItem(`foodinsight-reviews-${place.id}`, JSON.stringify(next));
-      return "Đã gửi đánh giá demo. Cảm ơn bạn đã chia sẻ!";
+      const res = await api<{
+        review: Review;
+        place: PlaceItem;
+        prediction: { sentiment: string; confidence: number };
+      }>(`/places/${place.id}/reviews`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: payload.name, stars: payload.stars, content: payload.content }),
+      });
+      setReviews((prev) => [res.review, ...prev]);
+      setPlace(res.place);
+      setReviewFilter(0);
+      onReviewCreated?.();
+      return `Đã lưu đánh giá! Cảm xúc dự đoán: ${res.prediction.sentiment} (${Math.round(res.prediction.confidence * 100)}%).`;
     } catch {
-      return "Đã gửi đánh giá cho phiên hiện tại. Trình duyệt không cho phép lưu trên thiết bị.";
+      const next = [payload.fallback, ...reviews];
+      setReviews(next);
+      setReviewFilter(0);
+      try {
+        localStorage.setItem(`foodinsight-reviews-${place.id}`, JSON.stringify(next));
+      } catch {
+        // ignore storage error
+      }
+      return "Đã gửi đánh giá demo (offline).";
     }
   }
+
   return (
     <main className="page-shell inner-page">
       <button className="detail-back" onClick={back} aria-label="Trở về trang khám phá">
@@ -39,7 +80,7 @@ export default function DetailPage({
           <small>Trở về</small>Trang khám phá
         </span>
       </button>
-      <PlaceHero place={place} reviewCount={place.reviews + submittedReviews.length} />
+      <PlaceHero place={place} reviewCount={place.reviews} />
       <div className="detail-grid">
         <div className="detail-main">
           <PlaceInfo place={place} />
@@ -48,7 +89,7 @@ export default function DetailPage({
         </div>
         <div className="detail-side">
           <ReviewsSection
-            submittedReviews={submittedReviews}
+            submittedReviews={reviews}
             reviewFilter={reviewFilter}
             setReviewFilter={setReviewFilter}
           />

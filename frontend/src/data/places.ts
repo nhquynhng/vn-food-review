@@ -28,6 +28,8 @@ export const places = [
     image: images.pho,
     x: 45,
     y: 79,
+    latitude: 10.0342,
+    longitude: 105.7876,
   },
   {
     id: 2,
@@ -42,6 +44,8 @@ export const places = [
     image: images.banhxeo,
     x: 53,
     y: 84,
+    latitude: 10.0028,
+    longitude: 105.7478,
   },
   {
     id: 3,
@@ -56,6 +60,8 @@ export const places = [
     image: images.bunbo,
     x: 61,
     y: 43,
+    latitude: 16.4637,
+    longitude: 107.5909,
   },
   {
     id: 4,
@@ -70,6 +76,8 @@ export const places = [
     image: images.comtam,
     x: 59,
     y: 72,
+    latitude: 10.7844,
+    longitude: 106.6845,
   },
   {
     id: 5,
@@ -84,6 +92,8 @@ export const places = [
     image: images.pho,
     x: 48,
     y: 17,
+    latitude: 21.0285,
+    longitude: 105.8542,
   },
   {
     id: 6,
@@ -98,5 +108,7 @@ export const places = [
     image: images.bunbo,
     x: 66,
     y: 49,
+    latitude: 16.0678,
+    longitude: 108.2208,
   },
 ];

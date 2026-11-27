@@ -1,0 +1,51 @@
+{
+  "model": "svm",
+  "config": {
+    "C": 0.5,
+    "max_features": 50000
+  },
+  "labels": [0, 1, 2],
+  "model_file": "sentiment_pipeline.joblib",
+  "seed": 42,
+  "python": "3.13.16",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "tfidf": {
+    "ngram_range": [1, 2],
+    "max_features": 50000,
+    "min_df": 2,
+    "sublinear_tf": false
+  },
+  "dataset_rows": {
+    "train": 26170,
+    "validation": 3271,
+    "test": 3272
+  },
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC",
+    "mae": "Mean absolute error",
+    "mse": "Mean squared error",
+    "rmse": "Square root of mse",
+    "train_seconds": "Wall time of fit",
+    "predict_seconds": "Batch predict wall time"
+  },
+  "train_seconds": 5.091,
+  "evaluation_complete": true,
+  "test_metrics": {
+    "accuracy": 0.8536,
+    "precision_macro": 0.8245,
+    "recall_macro": 0.7994,
+    "f1_macro": 0.8102,
+    "auc_ovr_macro": 0.9438,
+    "mae": 0.1809,
+    "mse": 0.25,
+    "rmse": 0.5,
+    "train_seconds": 5.091,
+    "predict_seconds": 0.754
+  }
+}

@@ -1,3 +1,5 @@
+import { normalizeCityName } from "./vietnam-address";
+
 export type PlaceSummary = {
   name: string;
   location: string;
@@ -34,14 +36,23 @@ function normalize(value: string) {
 
 export function filterPlaces<T extends PlaceSummary>(places: T[], filters: Filters): T[] {
   const query = normalize(filters.query);
-  return places.filter(
-    (place) =>
+  const targetCity = normalizeCityName(filters.city);
+  const targetArea = normalize(filters.area).replace(/^(phuong|xa|thi tran)\s+/i, "");
+  return places.filter((place) => {
+    const cityPart = place.location.split(",").pop() || "";
+    const areaPart = place.location.split(",")[0] || "";
+    const cityMatch =
+      filters.city === defaultFilters.city || normalizeCityName(cityPart) === targetCity;
+    const areaMatch =
+      filters.area === defaultFilters.area || normalize(areaPart).includes(targetArea);
+    return (
       normalize(`${place.name} ${place.location}`).includes(query) &&
-      (filters.city === defaultFilters.city || place.location.endsWith(filters.city)) &&
-      (filters.area === defaultFilters.area || place.location.startsWith(`${filters.area},`)) &&
+      cityMatch &&
+      areaMatch &&
       place.rating >= filters.rating &&
-      (filters.sentiment === defaultFilters.sentiment || place.sentiment === filters.sentiment),
-  );
+      (filters.sentiment === defaultFilters.sentiment || place.sentiment === filters.sentiment)
+    );
+  });
 }
 
 export function sortPlaces<T extends PlaceSummary>(places: T[], sort: string): T[] {

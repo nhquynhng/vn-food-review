@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Icon from "../../../components/Icon";
-import { demoReviews } from "../data/reviews";
 import type { Review } from "../lib/reviews";
 
 export default function ReviewsSection({
@@ -13,10 +12,13 @@ export default function ReviewsSection({
   setReviewFilter: (value: number) => void;
 }) {
   const [showMoreReviews, setShowMoreReviews] = useState(false);
-  const allReviews = [...submittedReviews, ...demoReviews];
-  const filteredReviews = reviewFilter
-    ? allReviews.filter((review) => review.stars === reviewFilter)
-    : allReviews;
+  const [sentimentFilter, setSentimentFilter] = useState("Tất cả");
+  const allReviews = submittedReviews;
+  const filteredReviews = allReviews.filter(
+    (review) =>
+      (!reviewFilter || review.stars === reviewFilter) &&
+      (sentimentFilter === "Tất cả" || review.sentiment === sentimentFilter),
+  );
   const visibleReviews = filteredReviews.slice(0, showMoreReviews ? filteredReviews.length : 5);
   return (
     <section className="card reviews-card">
@@ -29,6 +31,7 @@ export default function ReviewsSection({
           className={reviewFilter === 0 ? "active" : ""}
           onClick={() => {
             setReviewFilter(0);
+            setSentimentFilter("Tất cả");
             setShowMoreReviews(false);
           }}
         >
@@ -46,6 +49,18 @@ export default function ReviewsSection({
             {value} <span>★</span>
           </button>
         ))}
+        {["Tích cực", "Trung lập", "Tiêu cực"].map((label) => (
+          <button
+            key={label}
+            className={sentimentFilter === label ? "active" : ""}
+            onClick={() => {
+              setSentimentFilter((prev) => (prev === label ? "Tất cả" : label));
+              setShowMoreReviews(false);
+            }}
+          >
+            {label}
+          </button>
+        ))}
       </div>
       {visibleReviews.map((review, index) => (
         <article className="review" key={`${review.name}-${index}`}>
@@ -53,7 +68,10 @@ export default function ReviewsSection({
           <div>
             <header>
               <b>{review.name}</b>
-              <span>★ {review.stars}.0</span>
+              <span>
+                ★ {review.stars}.0
+                {review.sentiment ? ` · ${review.sentiment}` : ""}
+              </span>
             </header>
             <small>{review.date}</small>
             <p>{review.content}</p>

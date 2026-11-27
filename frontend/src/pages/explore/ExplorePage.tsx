@@ -12,12 +12,15 @@ import SearchFilters from "./components/SearchFilters";
 import ExploreHero from "./components/ExploreHero";
 import PlacePanel from "./components/PlacePanel";
 import PlaceCard from "./components/PlaceCard";
+import type { PlaceItem } from "../../lib/models";
 export default function ExplorePage({
+  placesList = places,
   onDetail,
   onWriteReview,
   filters,
   setFilters,
 }: {
+  placesList?: PlaceItem[];
   onDetail: (id: number) => void;
   onWriteReview: (id: number) => void;
   filters: PlaceFilters;
@@ -25,14 +28,14 @@ export default function ExplorePage({
 }) {
   const [selected, setSelected] = useState(1);
   const [sort, setSort] = useState("Điểm cao nhất");
-  const matching = useMemo(() => filterPlaces(places, filters), [filters]);
+  const matching = useMemo(() => filterPlaces(placesList, filters), [placesList, filters]);
   const place = matching.find((p) => p.id === selected) || matching[0];
   const visible = useMemo(() => sortPlaces(matching, sort).slice(0, 4), [matching, sort]);
   return (
     <main>
       <ExploreHero />
       <div className="page-shell">
-        <SearchFilters filters={filters} onChange={setFilters} />
+        <SearchFilters placesList={placesList} filters={filters} onChange={setFilters} />
         <section className="section-heading">
           <div>
             <span className="section-kicker">BẢN ĐỒ ẨM THỰC</span>

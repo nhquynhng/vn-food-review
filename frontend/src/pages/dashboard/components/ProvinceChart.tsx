@@ -1,5 +1,7 @@
-export default function ProvinceChart() {
-  const bars = [88, 82, 78, 74, 68, 64, 59, 53];
+import type { DashboardData } from "../../../lib/models";
+
+export default function ProvinceChart({ provinces }: { provinces?: DashboardData["provinces"] }) {
+  const list = provinces ?? [];
   return (
     <section className="card chart-card province-card">
       <div className="card-title">
@@ -9,15 +11,13 @@ export default function ProvinceChart() {
         </div>
       </div>
       <div className="vertical-chart">
-        {["Huế", "Cần Thơ", "Hà Nội", "Đà Nẵng", "TP.HCM", "Đà Lạt", "Hải Phòng", "Nha Trang"].map(
-          (n, i) => (
-            <div key={n}>
-              <b>{(4.9 - i * 0.11).toFixed(1)}</b>
-              <i style={{ height: `${bars[i]}%` }} />
-              <span>{n}</span>
-            </div>
-          ),
-        )}
+        {list.map((prov) => (
+          <div key={prov.name}>
+            <b>{prov.avg_rating.toFixed(1)}</b>
+            <i style={{ height: `${Math.min(100, Math.round((prov.avg_rating / 5) * 100))}%` }} />
+            <span>{prov.name}</span>
+          </div>
+        ))}
       </div>
     </section>
   );

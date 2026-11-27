@@ -1,24 +1,23 @@
 import Icon from "../../../components/Icon";
-import { places } from "../../../data/places";
+import { places as fallbackPlaces } from "../../../data/places";
+import type { PlaceItem } from "../../../lib/models";
 import { defaultFilters, type Filters as PlaceFilters } from "../../../lib/places";
+import { getWardsByProvinceName, provinces } from "../../../lib/vietnam-address";
 
 export default function SearchFilters({
+  placesList = fallbackPlaces,
   filters,
   onChange,
 }: {
+  placesList?: PlaceItem[];
   filters: PlaceFilters;
   onChange: (filters: PlaceFilters) => void;
 }) {
-  const cities = [...new Set(places.map((place) => place.location.split(", ").pop()!))];
-  const areas = [
-    ...new Set(
-      places
-        .filter(
-          (place) => filters.city === defaultFilters.city || place.location.endsWith(filters.city),
-        )
-        .map((place) => place.location.split(", ")[0]),
-    ),
-  ];
+  const cities = provinces.map((p) => p.name);
+  const areas =
+    filters.city === defaultFilters.city
+      ? [...new Set(placesList.map((place) => place.location.split(", ")[0]))]
+      : getWardsByProvinceName(filters.city).map((w) => w.name);
   return (
     <section className="filters card">
       <div className="field search-field">
