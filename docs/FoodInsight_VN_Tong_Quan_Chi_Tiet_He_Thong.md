@@ -207,9 +207,9 @@ foodinsight-vn/
 │   │   ├── services/sentiment.py
 │   │   └── services/scoring.py
 │   ├── ml_artifacts/
-│   │   ├── sentiment_pipeline.joblib
+│   │   ├── models/            # <model_key>.joblib (svm, dt, knn, ann, lr...)
 │   │   ├── label_mapping.json
-│   │   └── experiments.json
+│   │   └── experiments.json   # metrics + confusion matrix của từng mô hình
 │   ├── scripts/seed_demo.py
 │   └── requirements.txt
 ├── ml/
@@ -345,9 +345,16 @@ User chọn quán → Nhập bình luận + rating
     → Frontend cập nhật chi tiết quán, map, chart
 ```
 
-**Không train lại khi user gửi bình luận.** Backend chỉ nạp model một lần lúc khởi động và gọi `predict()`.
+**Không train lại khi user gửi bình luận.** Backend nạp sẵn các pipeline đã train vào bộ nhớ lúc khởi động và gọi `predict()` bằng mô hình đang active.
 
-### 6.5. Giới hạn của ML
+### 6.5. Đổi mô hình và chạy lại phân tích (Re-analyze)
+
+1. Người dùng/Developer chọn mô hình khác trên trang Thực nghiệm ML (ví dụ chuyển từ `svm` sang `dt`, `knn`, `ann`, `lr`).
+2. Gọi `POST /api/models/switch` với `model_key`.
+3. Backend chuyển mô hình active trong bộ nhớ, chạy lại `predict()` trên toàn bộ bình luận `status='visible'` trong SQLite, cập nhật `raw_label`, `sentiment`, `model_version`.
+4. Map và Dashboard tự động phản ánh `popularity_score` và phân bố cảm xúc mới theo mô hình vừa chọn.
+
+### 6.6. Giới hạn của ML
 
 - Kết quả là **cảm xúc tổng thể**, không phân biệt tự động từng khía cạnh đồ ăn, phục vụ, giá và không gian.
 - Văn bản pha trộn tích cực/tiêu cực có thể gây nhầm lẫn; biểu diễn nhãn thứ ba phải đúng với quy tắc dữ liệu.
@@ -453,12 +460,13 @@ Ví dụ **giả định**: `P=6`, `M=2`, `N=10` → `Score = 100 × (6+1+2.5)/1
 
 ### 8.5. Trang 4: Thực nghiệm ML (`/experiments`)
 
-- Mô tả dataset, cách chia train/validation/test.
-- Bảng ba mô hình với Accuracy, Macro F1, Precision/Recall (nếu có).
-- Bar chart so sánh Macro F1.
-- Hình Confusion Matrix từ notebook (ảnh tĩnh PNG).
-- Tên pipeline được chọn, tiền xử lý và giới hạn.
-- **Đây là trang minh họa kết quả học thuật, không phải bảng số liệu vận hành của các quán.**
+- Mô tả dataset (`train`/`validation`/`test`), định nghĩa 3 nhãn (`0 = Negative`, `1 = Positive`, `2 = Neutral`).
+- Bảng so sánh các mô hình với đầy đủ chỉ số: **Precision, Recall, Accuracy, Macro F1, AUC, MAE, RMSE, MSE, Time** (train & test inference).
+- Bộ chọn mô hình (SVM, DT, KNN, ANN, LR...) để xem **Confusion Matrix** và chỉ số chi tiết của từng mô hình (dữ liệu từ `experiments.json` / API).
+- Nút **“Áp dụng mô hình & chạy lại phân tích”**: gọi `POST /api/models/switch` để đổi mô hình active và re-predict toàn bộ bình luận trong DB; hiển thị trạng thái loading/kết quả cập nhật.
+- Ô **“Thử dự đoán nhanh”**: nhập câu bất kỳ hoặc chọn 1 review mẫu để gọi `POST /api/predict` (không lưu DB), xem nhãn và xác suất từng lớp theo model đang chọn.
+- Tên mô hình đang active, tiền xử lý và giới hạn.
+- **Đây là trang minh họa kết quả học thuật và chuyển đổi mô hình thử nghiệm, không phải bảng số liệu vận hành của các quán.**
 
 ### 8.6. UI state bắt buộc
 
@@ -484,7 +492,10 @@ Tiền tố gợi ý `/api`. JSON dùng `snake_case` nhất quán.
 | GET | `/api/analytics/summary` | KPI và phân bố cảm xúc toàn hệ thống |
 | GET | `/api/analytics/restaurants` | So sánh score các quán |
 | GET | `/api/analytics/timeline` | Thống kê theo ngày/tuần |
-| GET | `/api/experiments` | Kết quả các mô hình từ `experiments.json` |
+| GET | `/api/experiments` | Kết quả các mô hình (`Precision, Recall, Acc, F1, AUC, MAE, RMSE, MSE, Time` + `confusion_matrix`) từ `experiments.json` |
+| GET | `/api/models` | Danh sách các mô hình đã nạp và `active_model` hiện tại |
+| POST | `/api/models/switch` | Đổi `active_model`, chạy lại `predict()` cho toàn bộ review trong SQLite và trả số lượng bản ghi đã cập nhật |
+| POST | `/api/predict` | Dự đoán thử 1 `content` bất kỳ (tùy chọn `model_key`), trả `raw_label`, `sentiment`, `probabilities` và **không lưu DB** |
 
 ### 9.1. Ví dụ response `GET /api/restaurants`
 
