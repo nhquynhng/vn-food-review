@@ -28,6 +28,8 @@ export interface PlaceItem {
   id: number;
   name: string;
   location: string;
+  address?: string | null;
+  description?: string | null;
   rating: number;
   reviews: number;
   positive: number;
@@ -43,6 +45,14 @@ export interface PlaceItem {
   y: number;
   latitude: number;
   longitude: number;
+}
+export interface MenuItem {
+  id: number;
+  name: string;
+  description: string | null;
+  price_vnd: number;
+  image: string | null;
+  sort_order: number;
 }
 export interface DashboardData {
   active_model: string;

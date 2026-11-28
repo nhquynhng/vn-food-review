@@ -6,13 +6,9 @@ import Logo from "./Logo";
 export default function Header({
   page,
   setPage,
-  query,
-  onSearch,
 }: {
   page: Page;
   setPage: (p: Page) => void;
-  query: string;
-  onSearch: (query: string) => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
@@ -56,18 +52,6 @@ export default function Header({
           </button>
         </nav>
         <div className="header-actions">
-          <label className="quick-search">
-            <Icon name="search" size={18} />
-            <input
-              aria-label="Tìm nhanh quán ăn"
-              value={query}
-              onChange={(e) => onSearch(e.target.value)}
-              placeholder="Tìm nhanh quán ăn..."
-            />
-          </label>
-          <span className="avatar grid place-items-center" aria-label="Người dùng demo AN">
-            AN
-          </span>
           <button
             className="menu-button"
             onClick={() => setMobileOpen(!mobileOpen)}

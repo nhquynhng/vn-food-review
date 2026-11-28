@@ -150,6 +150,8 @@ def init_db(ml_service) -> None:
                 y REAL NOT NULL,
                 latitude REAL NOT NULL DEFAULT 10.0342,
                 longitude REAL NOT NULL DEFAULT 105.7876,
+                address TEXT,
+                description TEXT,
                 is_demo INTEGER NOT NULL DEFAULT 1
             );
 
@@ -170,17 +172,34 @@ def init_db(ml_service) -> None:
             CREATE INDEX IF NOT EXISTS idx_reviews_place ON reviews(place_id, created_at);
             CREATE INDEX IF NOT EXISTS idx_reviews_sentiment ON reviews(sentiment);
 
-            CREATE TABLE IF NOT EXISTS app_state (
-                key TEXT PRIMARY KEY,
-                value TEXT NOT NULL
+            CREATE TABLE IF NOT EXISTS menu_items (
+                id INTEGER PRIMARY KEY,
+                place_id INTEGER NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+                name TEXT NOT NULL,
+                description TEXT,
+                price_vnd INTEGER NOT NULL CHECK (price_vnd > 0),
+                image TEXT,
+                sort_order INTEGER NOT NULL,
+                UNIQUE (place_id, sort_order)
             );
+
             """
         )
 
-        active = conn.execute("SELECT value FROM app_state WHERE key = 'active_model'").fetchone()
+        conn.execute("BEGIN IMMEDIATE")
+        config_tables = {
+            row[0] for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('app_state', 'settings')"
+            )
+        }
+        if "settings" not in config_tables and "app_state" in config_tables:
+            conn.execute("ALTER TABLE app_state RENAME TO settings")
+        conn.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)")
+
+        active = conn.execute("SELECT value FROM settings WHERE key = 'active_model'").fetchone()
         default_model = "svm" if "svm" in ml_service.models else next(iter(ml_service.models))
         if not active:
-            conn.execute("INSERT INTO app_state (key, value) VALUES ('active_model', ?)", (default_model,))
+            conn.execute("INSERT INTO settings (key, value) VALUES ('active_model', ?)", (default_model,))
             active_model = default_model
         else:
             active_model = active["value"] if active["value"] in ml_service.models else default_model
@@ -188,10 +207,16 @@ def init_db(ml_service) -> None:
         cols = {row[1] for row in conn.execute("PRAGMA table_info(places)").fetchall()}
         if "latitude" not in cols:
             conn.execute("ALTER TABLE places ADD COLUMN latitude REAL NOT NULL DEFAULT 10.0342")
+            conn.executemany("UPDATE places SET latitude = ? WHERE id = ?", [(p[-2], p[0]) for p in SEED_PLACES])
         if "longitude" not in cols:
             conn.execute("ALTER TABLE places ADD COLUMN longitude REAL NOT NULL DEFAULT 105.7876")
-        for pid, *_rest, lat, lng in SEED_PLACES:
-            conn.execute("UPDATE places SET latitude = ?, longitude = ? WHERE id = ?", (lat, lng, pid))
+            conn.executemany("UPDATE places SET longitude = ? WHERE id = ?", [(p[-1], p[0]) for p in SEED_PLACES])
+        if "address" not in cols:
+            conn.execute("ALTER TABLE places ADD COLUMN address TEXT")
+        if "description" not in cols:
+            conn.execute("ALTER TABLE places ADD COLUMN description TEXT")
+        if "image" not in {row[1] for row in conn.execute("PRAGMA table_info(menu_items)")}:
+            conn.execute("ALTER TABLE menu_items ADD COLUMN image TEXT")
 
         place_count = conn.execute("SELECT COUNT(*) FROM places").fetchone()[0]
         if place_count == 0:

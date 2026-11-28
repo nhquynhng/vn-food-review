@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, type PlaceItem } from "../../lib/models";
+import { api, type MenuItem, type PlaceItem } from "../../lib/models";
 import { demoReviews } from "./data/reviews";
 import { readReviews, type Review } from "./lib/reviews";
 import PlaceHero from "./components/PlaceHero";
@@ -21,6 +21,7 @@ export default function DetailPage({
   onReviewCreated?: () => void;
 }) {
   const [place, setPlace] = useState<PlaceItem>(initialPlace);
+  const [menu, setMenu] = useState<MenuItem[] | null>(null);
   const [reviews, setReviews] = useState<Review[]>(() => [...readReviews(initialPlace.id), ...demoReviews]);
   const [reviewFilter, setReviewFilter] = useState(0);
 
@@ -30,12 +31,13 @@ export default function DetailPage({
 
   useEffect(() => {
     const controller = new AbortController();
-    api<{ place: PlaceItem; reviews: Review[] }>(`/places/${initialPlace.id}`, {
+    api<{ place: PlaceItem; reviews: Review[]; menu: MenuItem[] }>(`/places/${initialPlace.id}`, {
       signal: controller.signal,
     })
       .then((data) => {
         setPlace(data.place);
         setReviews(data.reviews);
+        setMenu(data.menu);
       })
       .catch(() => {
         // Giữ fallback nếu backend chưa chạy
@@ -83,7 +85,7 @@ export default function DetailPage({
       <PlaceHero place={place} reviewCount={place.reviews} />
       <div className="detail-grid">
         <div className="detail-main">
-          <PlaceInfo place={place} />
+          <PlaceInfo place={place} menu={menu} />
           <LocationMap place={place} />
           <SentimentSummary place={place} />
         </div>

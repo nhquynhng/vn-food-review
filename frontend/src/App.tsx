@@ -67,11 +67,6 @@ export default function App() {
       <Header
         page={route.page}
         setPage={navigate}
-        query={filters.query}
-        onSearch={(query) => {
-          setFilters({ ...defaultFilters, query });
-          if (route.page !== "discover") navigate("discover");
-        }}
       />
       {route.page === "discover" && (
         <ExplorePage

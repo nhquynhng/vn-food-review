@@ -357,3 +357,30 @@
     min-height: 400px;
   }
 }
+.map-place-preview {
+  min-width: 170px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.map-place-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.map-place-preview-header img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.map-place-preview-header strong {
+  font-size: 13px;
+  color: #0f172a;
+}
+.map-place-preview-header small {
+  display: block;
+  color: #64748b;
+}

@@ -3,11 +3,9 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import Icon from "../../../components/Icon";
 import MapView from "../../../components/MapView";
-import { placeDetails } from "../../../data/place-details";
 import type { PlaceItem } from "../../../lib/models";
 
 export default function LocationMap({ place }: { place: PlaceItem }) {
-  const details = placeDetails[place.id];
   const miniRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -41,7 +39,7 @@ export default function LocationMap({ place }: { place: PlaceItem }) {
         </span>
         <div>
           <b>{place.name}</b>
-          <p>{details?.address || place.location}</p>
+          <p>{place.address || place.location}</p>
         </div>
       </div>
       <div className="map-preview" ref={miniRef} style={{ minHeight: 160 }} />

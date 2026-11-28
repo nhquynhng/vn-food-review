@@ -89,17 +89,43 @@ export default function MapView({
         map.flyTo({ center: lngLat, zoom: Math.max(map.getZoom(), 14), duration: 600 });
       };
 
-      const popup = new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(
-        `<div style="min-width:190px;font-family:inherit;line-height:1.45">
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
-            <img src="${p.image}" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover"/>
-            <div><strong style="font-size:13px">${p.name}</strong><br/><small style="color:#64748b">${p.location}</small></div>
-          </div>
-          <div style="font-size:12px;color:#334155">★ <b>${p.rating}</b> · ${p.reviews} đánh giá · <b style="color:${color}">${p.sentiment}</b></div>
-        </div>`,
-      );
+      const preview = document.createElement("div");
+      preview.className = "map-place-preview";
+      const header = document.createElement("div");
+      header.className = "map-place-preview-header";
+      const image = document.createElement("img");
+      image.src = p.image;
+      image.alt = "";
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = p.name;
+      const location = document.createElement("small");
+      location.textContent = p.location;
+      const rating = document.createElement("div");
+      rating.textContent = `★ ${p.rating.toLocaleString("vi-VN")} · ${p.reviews.toLocaleString("vi-VN")} đánh giá`;
+      const price = document.createElement("div");
+      price.textContent = p.price ? `Khoảng giá ${p.price}` : "Chưa có thông tin giá";
+      info.append(name, location);
+      header.append(image, info);
+      preview.append(header, rating, price);
+
+      const popup = new maplibregl.Popup({ offset: 22, closeButton: false, focusAfterOpen: false })
+        .setLngLat(lngLat)
+        .setDOMContent(preview);
 
       const marker = new maplibregl.Marker({ element: el }).setLngLat(lngLat).setPopup(popup).addTo(map);
+      el.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "touch" && !popup.isOpen()) popup.addTo(map);
+      });
+      el.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "touch" && !el.matches(":focus-visible")) popup.remove();
+      });
+      el.addEventListener("focus", () => {
+        if (el.matches(":focus-visible") && !popup.isOpen()) popup.addTo(map);
+      });
+      el.addEventListener("blur", () => {
+        if (!el.matches(":hover")) popup.remove();
+      });
       markersRef.current.push(marker);
     }
 

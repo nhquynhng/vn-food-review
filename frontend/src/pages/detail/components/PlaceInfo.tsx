@@ -2,17 +2,23 @@ import { useState } from "react";
 import Badge from "../../../components/Badge";
 import { places } from "../../../data/places";
 import { placeDetails } from "../../../data/place-details";
+import type { MenuItem, PlaceItem } from "../../../lib/models";
 
-export default function PlaceInfo({ place }: { place: (typeof places)[number] }) {
+export default function PlaceInfo({ place, menu }: { place: PlaceItem; menu: MenuItem[] | null }) {
   const [showMore, setShowMore] = useState(false);
-  const details = placeDetails[place.id];
+  const fallback = places.some((item) => item.id === place.id && item.name === place.name)
+    ? placeDetails[place.id]
+    : undefined;
+  const rows = menu === null
+    ? fallback?.menu.map(([name, description, price], index) => ({ id: index, name, description, price, image: null })) ?? []
+    : menu.map((item) => ({ ...item, price: item.price_vnd.toLocaleString("vi-VN") + "đ" }));
   return (
     <section className={`card info-card ${showMore ? "expanded" : ""}`}>
       <div className="card-title">
         <h2 className="detail-section-title">Thông tin quán</h2>
         <Badge sentiment={place.sentiment} />
       </div>
-      <p>{details.description}</p>
+      {(place.description || fallback?.description) && <p>{place.description || fallback?.description}</p>}
       <div className="info-list">
         <span>
           <b>Giờ mở cửa</b>
@@ -32,34 +38,28 @@ export default function PlaceInfo({ place }: { place: (typeof places)[number] })
           <h3 className="detail-section-title">Thực đơn</h3>
           {showMore && <small>Giá có thể thay đổi tại quán</small>}
         </div>
-        {!showMore && (
+        {rows.length === 0 && <p>Chưa có món trong thực đơn.</p>}
+        {rows.length > 0 && !showMore && (
           <button className="show-more menu-collapsed" onClick={() => setShowMore(true)}>
             Xem thêm thực đơn <span>↓</span>
           </button>
         )}
-        {showMore && (
+        {rows.length > 0 && showMore && (
           <div className="menu-expanded">
-            {details.menu.map((x) => (
-              <div className="menu-row" key={x[0]}>
-                <span>
-                  <b>{x[0]}</b>
-                  <small>{x[1]}</small>
-                </span>
-                <strong>{x[2]}</strong>
+            {rows.map((item) => (
+              <div className="menu-row" key={item.id}>
+                <div className="menu-row-details">
+                  {item.image && (
+                    <img className="menu-item-image" src={item.image} alt={`Ảnh minh họa ${item.name}`} loading="lazy" width={72} height={56} />
+                  )}
+                  <span>
+                    <b>{item.name}</b>
+                    <small>{item.description}</small>
+                  </span>
+                </div>
+                <strong>{item.price}</strong>
               </div>
             ))}
-            <div className="shop-description">
-              <h4>Mô tả thêm</h4>
-              <p>
-                Quán có khu vực ngồi trong nhà và ven sông, nhận phục vụ nhóm đông. Món có thể điều
-                chỉnh độ cay; vui lòng báo trước với nhân viên khi gọi món.
-              </p>
-              <div>
-                <span>Phục vụ tại chỗ</span>
-                <span>Có chỗ đậu xe</span>
-                <span>Phù hợp trẻ em</span>
-              </div>
-            </div>
             <button className="show-more" onClick={() => setShowMore(false)}>
               Thu gọn thực đơn <span>↑</span>
             </button>

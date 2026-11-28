@@ -25,6 +25,28 @@ def test_full_api_flow(tmp_path: Path, monkeypatch):
     assert len(places) == 6
     assert "latitude" in places[0] and "longitude" in places[0]
 
+    assert client.get("/api/v1/places/1").json()["menu"] == []
+    conn = db.get_conn()
+    try:
+        with conn:
+            conn.execute(
+                "UPDATE places SET address = ?, description = ?, latitude = ? WHERE id = 1",
+                ("Địa chỉ mẫu", "Mô tả mẫu", 21.0336),
+            )
+            conn.executemany(
+                "INSERT INTO menu_items (place_id, name, price_vnd, sort_order, image) VALUES (1, ?, ?, ?, ?)",
+                [("Trà đá", 5000, 2, None), ("Phở bò", 45000, 1, "/images/food/pho/1.jpg")],
+            )
+    finally:
+        conn.close()
+    db.init_db(main.ml_service)
+    detail = client.get("/api/v1/places/1").json()
+    assert detail["place"]["address"] == "Địa chỉ mẫu"
+    assert detail["place"]["description"] == "Mô tả mẫu"
+    assert detail["place"]["latitude"] == 21.0336
+    assert [item["name"] for item in detail["menu"]] == ["Phở bò", "Trà đá"]
+    assert [item["image"] for item in detail["menu"]] == ["/images/food/pho/1.jpg", None]
+
     filtered_places = client.get("/api/v1/places", params={"city": "Cần Thơ"}).json()
     assert len(filtered_places) == 2
 

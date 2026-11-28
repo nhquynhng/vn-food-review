@@ -2,6 +2,7 @@
   height: 405px;
   position: relative;
   overflow: hidden;
+  background: #102d3d;
 }
 .detail-hero > img {
   width: 100%;
@@ -13,6 +14,16 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, transparent 25%, #102d3d 100%);
+}
+.detail-hero-thumbnail > img {
+  display: block;
+  width: 58%;
+  margin-left: auto;
+  object-fit: scale-down;
+}
+.detail-hero-thumbnail::after {
+  background: linear-gradient(90deg, #102d3d 25%, transparent 78%),
+    linear-gradient(0deg, #102d3d 0%, transparent 45%);
 }
 .detail-overlay {
   position: absolute;

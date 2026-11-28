@@ -1,0 +1,1163 @@
+place_id,name,description,price_vnd,sort_order
+1,Phở bò tái,"Thịt bò thái mỏng, hành hoa và nước dùng trong",55000,1
+1,Phở bò chín,"Thịt nạm chín mềm, bánh phở và rau thơm",60000,2
+1,Phở tái nạm,"Kết hợp bò tái và nạm, thêm hành chẻ",70000,3
+1,Phở gà xé,"Gà xé sợi, lá chanh và nước dùng gà",50000,4
+1,Quẩy giòn,Quẩy chiên vàng dùng kèm phở,10000,5
+1,Trà đá,Trà xanh ướp lạnh,5000,6
+1,Phở nạm gầu,Phở bò nạm và gầu,78000,7
+1,Trứng chần,Trứng chần trong nước dùng,12000,8
+2,Bún chả truyền thống,"Chả miếng và chả viên nướng, bún tươi",50000,1
+2,Bún chả nem,Bún chả kèm hai nem rán nhỏ,65000,2
+2,Bún chả thịt ba chỉ,Ba chỉ nướng thơm và nước chấm chua ngọt,60000,3
+2,Nem cua bể nhỏ,Nem giòn nhân thịt cua và miến,35000,4
+2,Bún thêm,Một đĩa bún tươi,10000,5
+2,Nước mơ,Nước mơ ngâm pha đá,20000,6
+2,Nem rán,Nem thịt và mộc nhĩ chiên giòn,30000,7
+2,Bún chả chấm,Bún với chả viên nướng và nước chấm,46000,8
+3,Xôi xéo hành phi,"Xôi nếp vàng, đậu xanh và hành phi",25000,1
+3,Xôi gà xé,Xôi trắng ăn cùng gà xé,40000,2
+3,Xôi thịt kho,Xôi nếp kèm thịt kho và trứng,45000,3
+3,Xôi pate chả,"Pate, chả lụa và hành khô",35000,4
+3,Xôi đỗ đen,"Nếp trộn đỗ đen, rắc muối vừng",20000,5
+3,Sữa đậu nành,Sữa đậu nành nấu trong ngày,15000,6
+3,Xôi trứng kho,Xôi với trứng kho,35000,7
+3,Xôi lạc,Xôi nếp trộn lạc,22000,8
+3,Xôi đậu xanh,Xôi nếp với đậu xanh,23000,9
+4,Chả cá thì là,Cá ướp nghệ áp chảo với thì là,145000,1
+4,Chả cá suất nhỏ,Phần cá và bún cho một người ăn nhẹ,85000,2
+4,Lòng cá xào hành,Lòng cá xào hành lá và rau thơm,95000,3
+4,Cá nướng nghệ,Cá nướng nghệ ăn kèm rau,160000,4
+4,Bún và rau thêm,Bún tươi cùng rau thơm,20000,5
+4,Nước sấu,Sấu ngâm đường pha lạnh,25000,6
+4,Cá tẩm riềng nướng,Cá ướp riềng nướng than,161000,7
+4,Chả cá suất lớn,Suất chả cá áp chảo với bún và rau,192000,8
+5,Cà phê trứng,Cà phê đen phủ kem trứng đánh bông,55000,1
+5,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",40000,2
+5,Cà phê nâu đá,Cà phê phin pha sữa đặc,35000,3
+5,Trà sen,Trà hương sen dùng nóng hoặc lạnh,45000,4
+5,Bánh chuối nướng,"Bánh chuối mềm, thơm bơ",38000,5
+5,Cacao nóng,"Cacao pha sữa, ít ngọt",48000,6
+5,Cà phê sữa đá,Cà phê phin với sữa đặc và đá,32000,7
+5,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,29000,8
+5,Matcha latte,Bột trà xanh pha cùng sữa tươi,53000,9
+5,Trà đào cam sả,"Trà đen, đào ngâm, cam và sả",41000,10
+5,Cà phê muối,Cà phê phủ kem muối béo nhẹ,41000,11
+5,Soda chanh dây,Soda với chanh dây và đá,45000,12
+5,Bánh tiramisu,Bánh kem mascarpone vị cà phê,60000,13
+5,Croissant bơ,Bánh sừng bò nướng nhiều lớp,42000,14
+5,Trà chanh mật ong,Chanh tươi pha mật ong,39000,15
+6,Bánh đa cua,"Bánh đa đỏ, riêu cua và rau muống",45000,1
+6,Bánh đa cua đặc biệt,"Thêm chả lá lốt, tôm và chả cá",65000,2
+6,Bánh đa trộn,Bánh đa đỏ trộn sốt và hành phi,50000,3
+6,Chả lá lốt,Chả thịt cuốn lá lốt chiên thơm,30000,4
+6,Bánh đa tôm,Bánh đa đỏ với tôm bóc vỏ,60000,5
+6,Trà tắc,Trà pha quất và đá,15000,6
+6,Bánh đa cua thịt bò,Bánh đa cua với bò thái mỏng,60000,7
+6,Trà đá,Trà dùng lạnh,5000,8
+6,Nem cua bể nhỏ,Nem cua chiên giòn,38000,9
+7,Bánh mì que pate,Bánh mì nhỏ giòn với pate,12000,1
+7,Bánh mì que cay đôi,Hai bánh mì que cùng chí chương,24000,2
+7,Bánh mì que trứng,Bánh mì nhỏ nhân trứng,18000,3
+7,Bánh mì que ruốc,Bánh mì giòn thêm ruốc thịt,15000,4
+7,Chè dừa dầm,"Thạch dừa, dừa non và sữa dừa",35000,5
+7,Sữa ngô,Sữa ngô lạnh,20000,6
+7,Bánh mì que pate chà bông,Bánh que kẹp pate và chà bông,17000,7
+7,Trà tắc,Trà pha tắc tươi,14000,8
+7,Bánh mì que phô mai,Bánh que kẹp pate và phô mai,19000,9
+8,Ốc hương xào bơ,Ốc hương xào bơ tỏi,135000,1
+8,Ốc mít luộc,"Ốc luộc sả, chấm mắm gừng",55000,2
+8,Ngao hấp sả,Ngao hấp với sả và ớt,65000,3
+8,Sò huyết rang me,Sò huyết áo sốt me,110000,4
+8,Bánh mì chấm sốt,Bánh mì nướng dùng kèm sốt ốc,15000,5
+8,Trà chanh,Trà chanh mát,20000,6
+8,Hàu nướng mỡ hành,Hàu nướng hành lá và đậu phộng,85000,7
+8,Mực nướng sa tế,Mực ướp sa tế nướng than,128000,8
+8,Tôm hấp sả,Tôm hấp sả dùng với muối tiêu,155000,9
+8,Cơm chiên hải sản,Cơm chiên tôm mực và trứng,68000,10
+8,Lẩu hải sản,Nồi lẩu chua cay với tôm mực và rau,269000,11
+8,Cá hấp cuốn rau,Cá hấp dùng với bánh tráng và rau,174000,12
+8,Mực hấp gừng,Mực hấp gừng và hành,139000,13
+8,Cá nướng muối ớt,Cá nướng ăn với rau và muối ớt,172000,14
+8,Nước ngọt lon,Một lon nước ngọt,21000,15
+8,Bạch tuộc nướng sa tế,Bạch tuộc nướng sa tế,139000,16
+8,Rau muống xào tỏi,Rau muống xào tỏi,41000,17
+8,Sò điệp nướng mỡ hành,Sò điệp nướng hành và đậu phộng,105000,18
+8,Lẩu Thái hải sản,Lẩu vị sả riềng chua cay,259000,19
+8,Hàu nướng phô mai,Hàu nướng phủ phô mai,113000,20
+8,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,87000,21
+8,Đậu hũ chiên sả,Đậu hũ chiên với sả băm,49000,22
+9,Bún cá cay,"Cá rán, dọc mùng và nước dùng cay",50000,1
+9,Bún cá không cay,"Bún cá nước dùng thanh, không thêm ớt",45000,2
+9,Bún cá chả cá,Cá rán kèm chả cá,60000,3
+9,Bún cá lòng cá,Bún cá thêm lòng cá,65000,4
+9,Chả cá chiên,Chả cá cắt miếng chiên,30000,5
+9,Nước vối,Nước lá vối dùng lạnh,10000,6
+9,Bún cá đặc biệt,"Bún cá rán, chả và lòng cá",73000,7
+9,Trà đá,Trà dùng lạnh,5000,8
+9,Cá rán thêm,Phần cá rán gọi thêm,28000,9
+9,Bún cá rô,Bún với cá rô chiên và rau,51000,10
+10,Dừa dầm truyền thống,"Dừa non, thạch dừa và sữa dừa",35000,1
+10,Dừa dầm cacao,Dừa dầm thêm cacao,40000,2
+10,Chè khoai dẻo,"Khoai dẻo, thạch và nước cốt dừa",38000,3
+10,Sữa chua mít,"Mít chín, sữa chua và thạch",30000,4
+10,Thạch dừa lá dứa,Thạch dừa hương lá dứa,22000,5
+10,Trà đào,Trà pha đào ngâm,35000,6
+10,Trà tắc,Trà pha tắc tươi,16000,7
+10,Sữa chua nếp cẩm,Sữa chua ăn cùng nếp cẩm,32000,8
+10,Trà sen đá,Trà sen dùng lạnh,26000,9
+10,Chè hạt sen,Hạt sen nấu với nước đường phèn,38000,10
+10,Chè bắp,Bắp non nấu chè cùng nước cốt dừa,23000,11
+10,Dừa dầm sầu riêng,Dừa dầm thêm sầu riêng,45000,12
+11,Bún bò giò heo,"Bún sợi to, giò heo và nước dùng sả",55000,1
+11,Bún bò tái,Thịt bò tái và hành lá,50000,2
+11,Bún bò chả cua,Bún bò thêm chả cua,60000,3
+11,Bún bò đặc biệt,"Bò, giò heo và chả cua",75000,4
+11,Chả cua thêm,Chả cua hấp dùng kèm,25000,5
+11,Trà gừng,Trà gừng ấm,15000,6
+11,Bún bò huyết,Bún bò với huyết và rau,45000,7
+11,Bún bò tái chả,Bún bò tái và chả cua,70000,8
+12,Bánh bèo chén,Bánh gạo hấp chén với tôm chấy,30000,1
+12,Bánh nậm,Bánh bột gạo nhân tôm thịt gói lá,28000,2
+12,Bánh lọc,Bánh bột lọc nhân tôm thịt,35000,3
+12,Bánh ram ít,Bánh ít mềm trên đế ram giòn,38000,4
+12,Mẹt bánh Huế,Bốn loại bánh truyền thống,60000,5
+12,Trà cung đình,Trà thảo mộc pha nóng,25000,6
+12,Bánh khoái,Bánh chiên nhân tôm thịt và giá,49000,7
+12,Nem lụi nướng,Nem thịt nướng cuốn rau,54000,8
+13,Cơm hến,Cơm nguội trộn hến và rau,28000,1
+13,Bún hến,"Bún tươi trộn hến, đậu phộng",30000,2
+13,Mì hến,Mì trộn hến và rau thơm,32000,3
+13,Cơm hến đặc biệt,Cơm hến thêm hến và tóp mỡ,42000,4
+13,Canh hến thêm,Nước luộc hến nóng,10000,5
+13,Chè bắp,Chè bắp nấu sánh nhẹ,18000,6
+13,Trà đá,Trà dùng lạnh,5000,7
+13,Hến xào xúc bánh tráng,Hến xào dùng với bánh tráng nướng,47000,8
+13,Bún hến đặc biệt,Bún hến thêm hến xào và đậu phộng,45000,9
+14,Chè hạt sen,Hạt sen nấu đường phèn,35000,1
+14,Chè bắp,Bắp ngọt nấu cùng bột năng,22000,2
+14,Chè bột lọc heo quay,"Bột lọc bọc heo quay, nước đường gừng",35000,3
+14,Chè đậu ngự,Đậu ngự nấu mềm,28000,4
+14,Chè thập cẩm,"Các loại đậu, thạch và nước cốt dừa",40000,5
+14,Trà sen đá,Trà sen pha lạnh,25000,6
+14,Sữa chua mít,Sữa chua với mít và thạch,32000,7
+14,Chè khúc bạch,Thạch sữa với nhãn và hạnh nhân,41000,8
+14,Sữa chua nếp cẩm,Sữa chua ăn cùng nếp cẩm,29000,9
+14,Chè đậu đỏ,Đậu đỏ nấu mềm với nước cốt dừa,29000,10
+14,Chè khoai dẻo,"Khoai dẻo, thạch và nước cốt dừa",36000,11
+14,Chè đậu xanh,Đậu xanh nấu mềm cùng nước đường,25000,12
+15,Cơm cá bống kho,"Cơm trắng, cá bống kho tiêu và rau",65000,1
+15,Cơm thịt kho sả,Thịt heo kho sả ăn cùng cơm,60000,2
+15,Canh chua cá,Canh cá với rau và vị chua dịu,55000,3
+15,Cà tím nướng mỡ hành,"Cà tím nướng mềm, mỡ hành",40000,4
+15,Mâm cơm hai người,"Cơm, món kho, rau và canh",120000,5
+15,Trà gạo rang,Trà gạo rang thơm nhẹ,15000,6
+15,Cá kho tộ,Cá kho nước mắm và tiêu trong tộ,85000,7
+15,Thịt kho trứng,Thịt heo kho cùng trứng,70000,8
+15,Canh khổ qua nhồi thịt,Canh khổ qua nhồi thịt bằm,59000,9
+15,Cơm chiên hải sản,Cơm chiên cùng tôm mực,65000,10
+15,Canh rau ngót thịt bằm,Canh rau ngót nấu thịt bằm,45000,11
+15,Cá bống kho tiêu,Cá bống kho tiêu và nước mắm,60000,12
+15,Rau muống xào tỏi,Rau muống xào tỏi,34000,13
+15,Gà kho gừng,Gà kho với gừng thái sợi,78000,14
+15,Sườn ram mặn,Sườn heo ram nước mắm,72000,15
+16,Mì Quảng gà,"Mì sợi rộng, gà và nước nhân",50000,1
+16,Mì Quảng tôm thịt,"Tôm, thịt heo và đậu phộng",55000,2
+16,Mì Quảng sườn,Sườn heo rim cùng mì Quảng,60000,3
+16,Mì Quảng trứng,Mì Quảng với trứng cút và thịt,40000,4
+16,Bánh tráng nướng,Bánh tráng mè nướng giòn,10000,5
+16,Nước chanh sả,Nước chanh pha sả,20000,6
+16,Mì Quảng đặc biệt,Mì Quảng gà tôm thịt và trứng,76000,7
+16,Mì Quảng bò,Mì Quảng với bò và rau sống,65000,8
+16,Trà tắc,Trà pha tắc tươi,16000,9
+16,Mì Quảng cá lóc,Mì Quảng với cá lóc kho,55000,10
+17,Bánh tráng cuốn ba chỉ,"Ba chỉ luộc, bánh tráng và rau",75000,1
+17,Bánh tráng cuốn thịt nạc,Thịt nạc luộc ăn với mắm nêm,65000,2
+17,Bánh tráng cuốn cá nướng,Cá nướng và rau cuốn,95000,3
+17,Cuốn rau đậu hũ,"Đậu hũ và rau, nước chấm riêng",50000,4
+17,Rau và bánh tráng thêm,Đĩa rau cuốn và bánh tráng,20000,5
+17,Nước ép dứa,Dứa ép tươi,30000,6
+17,Trà tắc,Trà pha tắc tươi,14000,7
+17,Bánh tráng cuốn thịt heo quay,Thịt heo quay cuốn bánh tráng,91000,8
+17,Bánh tráng cuốn tôm,Bánh tráng cuốn tôm và rau,85000,9
+17,Nem lụi nướng,Nem thịt nướng cuốn rau,46000,10
+18,Bún chả cá chiên,Chả cá chiên vàng và bún,45000,1
+18,Bún chả cá hấp,Chả cá hấp mềm trong nước dùng,45000,2
+18,Bún cá thu,Cá thu lát cùng bún và rau,60000,3
+18,Bún chả cá thập cẩm,"Chả hấp, chả chiên và cá",65000,4
+18,Chả cá thêm,Đĩa chả cá thái miếng,25000,5
+18,Trà đá,Trà xanh lạnh,5000,6
+18,Bánh mì chả cá,Bánh mì kẹp chả cá chiên,32000,7
+18,Bún cá ngừ,Bún với cá ngừ và nước dùng rau củ,53000,8
+18,Bún chả cá đặc biệt,"Bún với chả cá, cá thu và rau",70000,9
+19,Mực nướng sa tế,Mực ướp sa tế nướng,165000,1
+19,Tôm hấp sả,Tôm hấp cùng sả và gừng,185000,2
+19,Hàu nướng mỡ hành,Hàu nướng theo phần,110000,3
+19,Cá hấp cuốn rau,"Cá hấp gừng, bánh tráng và rau",220000,4
+19,Cơm chiên hải sản,Cơm chiên tôm mực và trứng,85000,5
+19,Nước dừa,Dừa tươi nguyên trái,35000,6
+19,Lẩu hải sản,Nồi lẩu chua cay với tôm mực và rau,259000,7
+19,Mì xào hải sản,Mì xào tôm mực với rau cải,73000,8
+19,Gỏi xoài tôm,Xoài xanh trộn tôm và rau thơm,93000,9
+19,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,91000,10
+19,Mực hấp gừng,Mực hấp gừng và hành,139000,11
+19,Tôm nướng muối ớt,Tôm nướng muối ớt,159000,12
+19,Nghêu hấp sả,Nghêu hấp sả và ớt,69000,13
+19,Đậu hũ chiên sả,Đậu hũ chiên với sả băm,47000,14
+19,Hàu nướng phô mai,Hàu nướng phủ phô mai,105000,15
+19,Nước ngọt lon,Một lon nước ngọt,19000,16
+19,Rau muống xào tỏi,Rau muống xào tỏi,39000,17
+19,Lẩu Thái hải sản,Lẩu vị sả riềng chua cay,249000,18
+19,Sò huyết rang me,Sò huyết áo sốt me chua ngọt,113000,19
+20,Bánh xèo tôm thịt,"Bánh giòn nhân tôm, thịt và giá",55000,1
+20,Bánh xèo bò,Bánh xèo nhân thịt bò,60000,2
+20,Nem lụi nướng,Nem thịt nướng que,50000,3
+20,Mẹt bánh xèo nem lụi,Phần kết hợp bánh xèo và nem lụi,80000,4
+20,Bánh xèo nấm,Bánh xèo nhân nấm và giá,40000,5
+20,Trà tắc,Trà quất lạnh,15000,6
+20,Bánh xèo hải sản,Bánh xèo nhân tôm và mực,63000,7
+20,Nước dừa,Dừa tươi dùng lạnh,27000,8
+20,Bánh khọt,Bánh nhỏ nhân tôm dùng với rau sống,43000,9
+20,Nước mía,Nước mía ép tươi,18000,10
+21,Cơm tấm sườn,Sườn nướng và cơm tấm,55000,1
+21,Cơm tấm sườn bì chả,"Sườn, bì heo và chả trứng",75000,2
+21,Cơm tấm gà nướng,Đùi gà nướng với cơm tấm,60000,3
+21,Cơm tấm chả trứng,"Chả trứng, dưa leo và cơm",40000,4
+21,Trứng ốp la,Trứng chiên dùng kèm,12000,5
+21,Canh rong biển,Canh rong biển thanh,15000,6
+21,Cơm tấm bì chả,Cơm tấm với bì và chả trứng,57000,7
+21,Sườn nướng thêm,Phần sườn nướng gọi thêm,36000,8
+22,Hủ tiếu Nam Vang nước,"Hủ tiếu với tôm, thịt băm và nước dùng",60000,1
+22,Hủ tiếu Nam Vang khô,"Hủ tiếu trộn sốt, canh riêng",65000,2
+22,Hủ tiếu xương,Hủ tiếu với xương heo hầm,55000,3
+22,Hủ tiếu bò viên,Hủ tiếu và bò viên,50000,4
+22,Hoành thánh súp,Hoành thánh nhân thịt trong nước dùng,45000,5
+22,Trà sâm,Nước sâm pha lạnh,18000,6
+22,Hủ tiếu thịt bằm,Hủ tiếu với thịt bằm và nước xương,41000,7
+22,Trà tắc,Trà pha tắc tươi,16000,8
+22,Hủ tiếu hải sản,Hủ tiếu với tôm và mực,78000,9
+23,Bánh mì thịt nguội,"Thịt nguội, pate và đồ chua",35000,1
+23,Bánh mì xíu mại,Xíu mại sốt cà kèm dưa leo,38000,2
+23,Bánh mì gà xé,Gà xé trộn sốt và rau,35000,3
+23,Bánh mì trứng pate,Trứng chiên và pate,28000,4
+23,Bánh mì đặc biệt,"Thịt nguội, chả, pate và rau",50000,5
+23,Cà phê sữa đá,Cà phê pha sữa đặc,25000,6
+23,Bánh mì gà nướng,Bánh mì kẹp gà nướng và đồ chua,43000,7
+23,Sữa đậu nành,Sữa đậu nành dùng lạnh,15000,8
+23,Bánh mì heo quay,Bánh mì thịt heo quay giòn bì,43000,9
+24,Lẩu nấm hai người,Nước lẩu rau củ và các loại nấm,210000,1
+24,Lẩu nấm chua cay,Lẩu nấm vị chua cay,225000,2
+24,Đậu hũ sốt nấm,Đậu hũ mềm với sốt nấm,65000,3
+24,Cơm chiên nấm,Cơm chiên nấm và rau củ,60000,4
+24,Bún nấm,Bún nước dùng rau củ và nấm,55000,5
+24,Trà hoa cúc,Trà hoa cúc nóng,30000,6
+24,Bánh xèo nấm,"Bánh xèo nhân nấm và giá, nước chấm chay",45000,7
+24,Hủ tiếu chay,Hủ tiếu với nấm và đậu hũ,51000,8
+24,Rau muống xào tỏi,Rau muống xào tỏi với gia vị chay,35000,9
+24,Gỏi ngó sen chay,Ngó sen trộn rau và đậu phộng,53000,10
+24,Đậu hũ sốt cà chua,Đậu hũ với sốt cà chua,49000,11
+24,Phở chay,Phở nước dùng rau củ và nấm,53000,12
+24,Rau lẩu tổng hợp,Rau theo mùa gọi thêm,32000,13
+24,Gỏi cuốn chay,"Bánh tráng cuốn rau, bún và đậu hũ",41000,14
+25,Trà sữa ô long,Trà ô long pha sữa,45000,1
+25,Trà sữa trân châu,Trà sữa kèm trân châu đen,42000,2
+25,Trà đào cam sả,Trà đào với cam và sả,48000,3
+25,Trà vải hoa nhài,Trà hoa nhài pha vải,45000,4
+25,Sữa tươi đường đen,Sữa tươi và trân châu đường đen,55000,5
+25,Bánh flan,Bánh caramel mềm,25000,6
+25,Trà sữa Thái xanh,Trà Thái xanh pha sữa,39000,7
+25,Trà sữa matcha,Trà xanh pha sữa và đá,51000,8
+25,Trân châu đen,Topping trân châu đường nâu,8000,9
+25,Soda việt quất,Soda với siro việt quất,37000,10
+25,Trà dâu tằm,Trà trái cây với dâu tằm,43000,11
+25,Trà tắc,Trà pha tắc tươi,19000,12
+25,Trà sữa socola,Trà sữa vị cacao,45000,13
+25,Matcha latte,Matcha và sữa tươi,52000,14
+25,Cacao đá,Cacao pha sữa dùng lạnh,44000,15
+25,Trà sữa kem cheese,Trà sữa phủ kem phô mai mặn nhẹ,52000,16
+25,Thạch dừa,Topping thạch dừa giòn,8000,17
+25,Trà sữa khoai môn,Trà sữa vị khoai môn bùi,42000,18
+26,Bún mắm cá,"Cá, cà tím và nước dùng mắm",55000,1
+26,Bún mắm tôm mực,"Tôm, mực và bún",65000,2
+26,Bún mắm đặc biệt,"Cá, tôm, mực và heo quay",80000,3
+26,Bún mắm heo quay,Heo quay da giòn và rau,60000,4
+26,Rau sống thêm,Rau miền Tây ăn kèm,10000,5
+26,Nước sâm,Nước sâm lạnh,15000,6
+26,Bún mắm hải sản,Bún mắm tôm cá và mực,72000,7
+26,Cá thêm,Phần cá gọi thêm,38000,8
+26,Bún mắm chả cá,Bún mắm với chả cá và rau,59000,9
+26,Trà tắc,Trà pha tắc tươi,14000,10
+27,Lẩu mắm hai người,"Lẩu mắm với cá, thịt và rau",220000,1
+27,Lẩu mắm hải sản,"Lẩu mắm với tôm, mực và cá",255000,2
+27,Cá kèo kho tộ,Cá kèo kho tiêu,95000,3
+27,Rau đồng tổng hợp,Rau đồng theo mùa,35000,4
+27,Bún thêm,Bún tươi ăn với lẩu,15000,5
+27,Nước mía,Nước mía ép lạnh,20000,6
+27,Lẩu mắm đặc biệt,Lẩu mắm tôm cá và thịt,259000,7
+27,Cơm chiên hải sản,Cơm chiên tôm mực,60000,8
+27,Trà tắc,Trà pha tắc tươi,19000,9
+27,Cá lóc nướng trui,Cá lóc nướng ăn với bánh tráng,161000,10
+27,Rau muống xào tỏi,Rau muống xào tỏi,32000,11
+27,Gỏi ngó sen tôm thịt,Ngó sen trộn tôm và thịt,82000,12
+27,Cá linh chiên giòn,Cá linh chiên giòn ăn với rau,87000,13
+27,Lẩu mắm cá kèo,Lẩu mắm với cá kèo và rau đồng,235000,14
+28,Bánh xèo tôm thịt,"Bánh lớn nhân tôm, thịt và giá",65000,1
+28,Bánh xèo củ hủ dừa,Bánh xèo nhân củ hủ dừa,60000,2
+28,Bánh khọt,Bánh khọt tôm nhỏ,45000,3
+28,Bánh xèo nấm,Bánh xèo nhân nấm,50000,4
+28,Rau vườn thêm,Rau sống và cải xanh,15000,5
+28,Nước dừa,Dừa tươi nguyên trái,25000,6
+28,Bánh xèo hải sản,Bánh xèo nhân tôm và mực,63000,7
+28,Nem lụi nướng,Nem thịt nướng cuốn rau,53000,8
+28,Trà tắc,Trà pha tắc tươi,16000,9
+28,Gỏi cuốn tôm thịt,"Bánh tráng cuốn bún, tôm và thịt",32000,10
+28,Nước mía,Nước mía ép tươi,21000,11
+29,Hủ tiếu thịt bằm,Hủ tiếu nước cùng thịt bằm,40000,1
+29,Hủ tiếu xương,Hủ tiếu và xương heo hầm,50000,2
+29,Hủ tiếu khô,"Hủ tiếu trộn sốt, nước dùng riêng",45000,3
+29,Hủ tiếu tôm,Hủ tiếu với tôm và rau,60000,4
+29,Bò viên thêm,Bò viên dùng kèm,25000,5
+29,Sữa đậu nành,Sữa đậu nành lạnh,15000,6
+29,Hủ tiếu bò viên,Hủ tiếu với bò viên,48000,7
+29,Trà tắc,Trà pha tắc tươi,16000,8
+29,Hủ tiếu Nam Vang khô,Hủ tiếu trộn sốt với nước dùng riêng,62000,9
+30,Sinh tố xoài,Xoài xay cùng sữa và đá,40000,1
+30,Sinh tố mãng cầu,Mãng cầu xay sánh,45000,2
+30,Sinh tố bơ,Bơ xay cùng sữa,50000,3
+30,Nước ép ổi,Ổi ép tươi,35000,4
+30,Nước ép thơm,Thơm ép lạnh,35000,5
+30,Trái cây tô,Trái cây theo mùa và sữa chua,60000,6
+30,Nước dừa,Dừa tươi dùng lạnh,27000,7
+30,Nước ép dưa hấu,Dưa hấu ép lạnh,35000,8
+30,Nước ép cam,Cam ép tươi,36000,9
+30,Sinh tố dừa,Cơm dừa xay cùng sữa,40000,10
+30,Nước ép táo,Táo ép theo ly,43000,11
+30,Sữa chua trái cây,Sữa chua ăn cùng trái cây tươi,41000,12
+30,Sinh tố sapoche,Sapoche xay với sữa,40000,13
+30,Nước ép cà rốt,Cà rốt ép theo ly,32000,14
+31,Mực nướng sa tế,"Mực ướp sa tế, nướng than",145000,1
+31,Tôm hấp sả,Tôm hấp sả và gừng,135000,2
+31,Hàu nướng mỡ hành,Hàu nướng với hành lá và đậu phộng,80000,3
+31,Cơm chiên hải sản,"Cơm chiên tôm, mực và trứng",60000,4
+31,Nghêu hấp sả,"Nghêu hấp sả, ớt và lá chanh",80000,5
+31,Ốc hương xào bơ,Ốc hương xào bơ tỏi,135000,6
+31,Lẩu hải sản,Nồi lẩu chua cay với tôm mực và rau,229000,7
+31,Đậu hũ chiên sả,Đậu hũ chiên với sả băm,43000,8
+31,Rau muống xào tỏi,Rau muống xào tỏi,37000,9
+31,Cá nướng muối ớt,Cá nướng ăn với rau và muối ớt,146000,10
+31,Trà tắc,Trà pha tắc tươi,21000,11
+31,Mực hấp gừng,Mực hấp gừng và hành,139000,12
+31,Sò điệp nướng mỡ hành,Sò điệp nướng hành và đậu phộng,100000,13
+31,Cá hấp cuốn rau,Cá hấp dùng với bánh tráng và rau,189000,14
+31,Ghẹ hấp sả,Phần ghẹ hấp sả,201000,15
+31,Sò huyết rang me,Sò huyết áo sốt me chua ngọt,113000,16
+31,Tôm nướng muối ớt,Tôm nướng muối ớt,153000,17
+31,Hàu nướng phô mai,Hàu nướng phủ phô mai,118000,18
+31,Lẩu Thái hải sản,Lẩu vị sả riềng chua cay,238000,19
+31,Bạch tuộc nướng sa tế,Bạch tuộc nướng sa tế,133000,20
+31,Mì xào hải sản,Mì xào tôm mực với rau cải,85000,21
+31,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,91000,22
+31,Gỏi xoài tôm,Xoài xanh trộn tôm và rau thơm,82000,23
+32,Bò bít tết sốt tiêu,"Bò áp chảo, sốt tiêu và khoai nghiền",295000,1
+32,Cá hồi áp chảo,Cá hồi với rau củ và sốt chanh bơ,279000,2
+32,Mì Ý sốt kem nấm,"Mì Ý, nấm và sốt kem",159000,3
+32,Salad tôm bơ,"Tôm, bơ, xà lách và sốt chanh",159000,4
+32,Tôm nướng bơ tỏi,Tôm nướng kèm rau củ,319000,5
+32,Súp bí đỏ,"Súp bí đỏ xay mịn, bánh mì nướng",94000,6
+32,Súp kem nấm,Súp nấm với kem sữa,95000,7
+32,Kem vani,Kem vani dùng cùng bánh giòn,72000,8
+32,Mì Ý hải sản,Mì Ý với tôm mực và sốt cà chua,181000,9
+32,Panna cotta,Kem sữa đông mềm với sốt trái cây,82000,10
+32,Rau củ nướng,Rau củ nướng dầu ô liu,82000,11
+32,Risotto nấm,Cơm Ý nấu kem với nấm,186000,12
+32,Salad cá hồi,Cá hồi dùng với rau và dầu giấm,169000,13
+32,Trà đào cam sả,"Trà đào, cam tươi và sả",54000,14
+32,Bánh tiramisu,Bánh mascarpone vị cà phê,96000,15
+32,Nước ép cam,Cam tươi ép theo ly,66000,16
+32,Salad Caesar,"Xà lách, bánh mì giòn và sốt Caesar",119000,17
+32,Ức vịt sốt cam,Ức vịt áp chảo dùng với sốt cam,269000,18
+32,Mì Ý sốt bò bằm,Mì Ý với bò bằm và cà chua,161000,19
+33,Cà phê sữa đá,Cà phê phin pha sữa đặc,39000,1
+33,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",50000,2
+33,Matcha latte,Matcha đánh với sữa tươi,50000,3
+33,Trà đào cam sả,"Trà đào, cam tươi và sả",44000,4
+33,Cold brew cam,Cà phê ủ lạnh và cam,59000,5
+33,Bánh tiramisu,Bánh kem mascarpone hương cà phê,65000,6
+33,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,31000,7
+33,Cà phê muối,Cà phê phủ kem muối béo nhẹ,43000,8
+33,Cà phê trứng,Cà phê với lớp kem trứng đánh bông,59000,9
+33,Bánh cheesecake chanh dây,Bánh phô mai phủ sốt chanh dây,57000,10
+33,Bánh mì trứng,Bánh mì kẹp trứng và rau,32000,11
+33,Cacao nóng,Cacao pha sữa dùng nóng,46000,12
+33,Latte nóng,Espresso và sữa tươi đánh bọt,50000,13
+33,Bánh brownie,Bánh chocolate nướng mềm ẩm,47000,14
+33,Sinh tố xoài,Xoài xay cùng sữa chua,51000,15
+33,Americano đá,Espresso pha nước lạnh,42000,16
+33,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,30000,17
+33,Trà gừng,Gừng tươi hãm nóng,38000,18
+34,Thắng cố bò,Thắng cố bò nấu gia vị vùng cao,159000,1
+34,Lợn bản nướng,Thịt lợn nướng với mắc khén,129000,2
+34,Xôi ngũ sắc,Xôi nếp nhiều màu từ nguyên liệu tự nhiên,44000,3
+34,Gà nướng muối ớt,Gà nướng muối ớt theo nửa con,149000,4
+34,Cải mèo xào tỏi,Rau cải mèo xào tỏi,50000,5
+34,Lẩu gà đen,"Nồi lẩu gà đen, rau và nấm",259000,6
+34,Cá suối nướng,Cá suối nướng với gia vị,139000,7
+34,Gà đen hấp gừng,Gà đen hấp gừng và lá chanh,162000,8
+34,Lợn bản hấp,Thịt lợn bản hấp ăn với rau,150000,9
+34,Cơm lam,Cơm nếp nướng trong ống tre,36000,10
+34,Trà gừng,Gừng tươi hãm nóng,26000,11
+34,Rau rừng xào tỏi,Rau rừng theo mùa xào tỏi,57000,12
+35,Cà phê sữa đá,Cà phê phin pha sữa đặc,39000,1
+35,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",45000,2
+35,Matcha latte,Matcha đánh với sữa tươi,55000,3
+35,Bánh tiramisu,Bánh kem mascarpone hương cà phê,60000,4
+35,Cà phê muối,Cà phê với kem muối béo nhẹ,54000,5
+35,Croissant bơ,Bánh sừng bò nhiều lớp,44000,6
+35,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,31000,7
+35,Trà đào cam sả,"Trà đen, đào ngâm, cam và sả",41000,8
+35,Trà chanh mật ong,Chanh tươi pha mật ong,41000,9
+35,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,53000,10
+35,Cappuccino,Espresso với lớp bọt sữa dày,53000,11
+35,Nước ép ổi,Ổi tươi ép theo ly,40000,12
+35,Americano đá,Espresso pha nước lạnh,42000,13
+35,Latte nóng,Espresso và sữa tươi đánh bọt,54000,14
+35,Trà sen đá,"Trà sen ủ lạnh, ngọt nhẹ",39000,15
+35,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,30000,16
+36,Cà phê sữa đá,Cà phê phin pha sữa đặc,35000,1
+36,Bạc xỉu,Sữa và cà phê phin,34000,2
+36,Matcha latte,Matcha với sữa tươi,49000,3
+36,Trà đào cam sả,"Trà đào, cam và sả",45000,4
+36,Americano đá,Espresso pha nước lạnh,32000,5
+36,Bánh mì trứng,Bánh mì kẹp trứng và rau,30000,6
+36,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,29000,7
+36,Cà phê muối,Cà phê phủ kem muối béo nhẹ,47000,8
+36,Latte nóng,Espresso và sữa tươi đánh bọt,48000,9
+36,Bánh tiramisu,Bánh kem mascarpone vị cà phê,60000,10
+36,Cappuccino,Espresso với lớp bọt sữa dày,51000,11
+36,Cold brew cam,Cà phê ủ lạnh kết hợp cam tươi,57000,12
+36,Trà chanh mật ong,Chanh tươi pha mật ong,41000,13
+36,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,53000,14
+36,Sinh tố xoài,Xoài xay cùng sữa chua,53000,15
+36,Croissant bơ,Bánh sừng bò nướng nhiều lớp,41000,16
+36,Hojicha latte,Trà xanh rang pha sữa,57000,17
+37,Bánh tráng trộn,"Bánh tráng, xoài xanh, khô bò và trứng cút",25000,1
+37,Cá viên chiên,Cá viên chiên ăn cùng tương ớt,35000,2
+37,Trà tắc,Trà pha tắc và đá,15000,3
+37,Khoai tây chiên,"Khoai tây chiên giòn, sốt chấm",29000,4
+37,Bánh tráng nướng,Bánh tráng nướng trứng và hành,20000,5
+37,Xúc xích nướng,"Xúc xích nướng, tương cà",20000,6
+37,Chân gà sả tắc,"Chân gà trộn sả, tắc và ớt",55000,7
+37,Bánh gạo lắc phô mai,Bánh gạo chiên lắc bột phô mai,38000,8
+37,Trà sữa trân châu,Trà sữa thêm trân châu đen,32000,9
+37,Bánh flan,Bánh trứng sữa caramel,19000,10
+37,Trà đào cam sả,Trà đào với cam và sả,32000,11
+37,Phô mai que,Phô mai tẩm bột chiên giòn,35000,12
+37,Gà viên chiên,Viên gà tẩm bột chiên,36000,13
+38,Trà sữa trân châu,"Trà đen pha sữa, trân châu đen",34000,1
+38,Trà đào cam sả,Trà đào với cam và sả,37000,2
+38,Trà sữa ô long,Trà ô long pha sữa,50000,3
+38,Sữa tươi đường đen,Sữa tươi và trân châu đường đen,44000,4
+38,Trà vải hoa nhài,Trà nhài và vải,34000,5
+38,Matcha latte,Matcha pha sữa tươi,49000,6
+38,Trà sữa Thái xanh,Trà Thái xanh pha sữa,41000,7
+38,Trà sữa matcha,Trà xanh pha sữa và đá,53000,8
+38,Trà sữa kem cheese,Trà sữa phủ kem phô mai mặn nhẹ,48000,9
+38,Bánh flan,Bánh trứng sữa hấp với caramel,18000,10
+38,Soda việt quất,Soda với siro việt quất,37000,11
+38,Trà sữa socola,Trà sữa vị cacao,43000,12
+38,Thạch phô mai,Topping thạch có nhân phô mai,10000,13
+38,Pudding trứng,Phần pudding mềm thêm vào ly,12000,14
+38,Thạch dừa,Topping thạch dừa giòn,8000,15
+38,Trà chanh dây,Trà thanh với chanh dây,36000,16
+38,Trà dâu tằm,Trà trái cây với dâu tằm,47000,17
+38,Trân châu đen,Topping trân châu đường nâu,8000,18
+38,Trà tắc,Trà pha tắc tươi,19000,19
+39,Gà rán giòn,Hai miếng gà tẩm bột chiên giòn,54000,1
+39,Burger gà,Bánh burger kẹp gà giòn và rau,45000,2
+39,Khoai tây chiên,Khoai chiên ăn kèm sốt,34000,3
+39,Combo gà rán,"Gà rán, khoai và nước ngọt",89000,4
+39,Cơm gà sốt cay,"Cơm trắng, gà chiên và sốt cay",59000,5
+39,Gà viên chiên,Gà viên tẩm bột chiên,39000,6
+39,Gà rán sốt cay,Gà chiên phủ sốt cay ngọt,61000,7
+39,Salad bắp cải,Bắp cải và cà rốt trộn sốt,27000,8
+39,Burger bò,Bánh burger kẹp thịt bò và rau,68000,9
+39,Gà rán sốt mật ong,Gà chiên áo sốt mật ong,64000,10
+39,Trà chanh,Trà chanh dùng lạnh,23000,11
+39,Khoai tây lắc phô mai,Khoai chiên lắc bột phô mai,42000,12
+40,Tokbokki,Bánh gạo sốt cay kiểu Hàn,64000,1
+40,Kimbap,"Cơm cuộn rong biển, trứng và rau",49000,2
+40,Gà rán sốt cay,Gà chiên phủ sốt cay ngọt,89000,3
+40,Mì cay hải sản,"Mì nước cay, tôm và mực",69000,4
+40,Cơm trộn Hàn Quốc,"Cơm, rau, trứng và sốt gochujang",70000,5
+40,Tokbokki phô mai,Bánh gạo cay phủ phô mai,79000,6
+40,Bánh xèo kim chi,Bánh bột chiên với kim chi,68000,7
+40,Gà rán giòn,Gà chiên giòn dùng với sốt,63000,8
+40,Mandu hấp,Há cảo kiểu Hàn hấp nóng,57000,9
+40,Miến trộn Hàn Quốc,Miến xào rau củ và bò,69000,10
+40,Kimbap chiên,Cơm cuộn rong biển tẩm bột chiên,61000,11
+40,Mì tương đen,Mì trộn sốt đậu đen,62000,12
+40,Canh kim chi,Canh kim chi nấu đậu hũ và thịt,65000,13
+40,Nước ngọt lon,Một lon nước ngọt,21000,14
+40,Trà tắc,Trà pha tắc tươi,21000,15
+40,Lẩu kim chi,Nồi lẩu kim chi cho hai người,237000,16
+41,Buffet nướng tiêu chuẩn,"Vé một người, thịt heo, gà và rau",199000,1
+41,Buffet nướng hải sản,"Vé một người có thêm tôm, mực và hàu",309000,2
+41,Buffet nướng cao cấp,"Vé một người, thêm bò và hải sản chọn lọc",399000,3
+41,Ba chỉ bò nướng,Phần thịt bò gọi thêm ngoài vé,109000,4
+41,Hàu nướng mỡ hành,Phần hàu nướng gọi riêng; gọi thêm ngoài vé.,84000,5
+41,Cơm trộn Hàn Quốc,Cơm rau trộn sốt gọi thêm; gọi thêm ngoài vé.,65000,6
+41,Ba chỉ heo nướng,Khay ba chỉ heo gọi thêm ngoài vé,85000,7
+41,Nấm nướng bơ,Khay nấm gọi thêm ngoài vé,53000,8
+41,Sườn heo sốt mật ong,Khay sườn heo gọi thêm ngoài vé,96000,9
+41,Bánh flan,Bánh caramel gọi riêng ngoài vé,23000,10
+41,Canh kim chi,Canh kim chi gọi thêm ngoài vé,57000,11
+41,Bạch tuộc nướng sa tế,Khay bạch tuộc gọi thêm ngoài vé,118000,12
+41,Gà nướng sốt cay,Khay gà ướp sốt gọi thêm ngoài vé,72000,13
+41,Mực nướng sa tế,Khay mực gọi thêm ngoài vé,103000,14
+41,Tôm nướng muối ớt,Khay tôm gọi thêm ngoài vé,118000,15
+41,Salad bắp cải,Salad gọi thêm ngoài vé,29000,16
+41,Nước ngọt lon,Nước ngọt gọi riêng ngoài vé,18000,17
+41,Trà đào cam sả,Ly trà đào gọi riêng ngoài vé,37000,18
+41,Nạc vai bò nướng,Khay nạc vai bò gọi thêm ngoài vé,124000,19
+41,Xúc xích nướng,Phần xúc xích gọi thêm ngoài vé,42000,20
+41,Kem vani,Kem tráng miệng gọi riêng ngoài vé,29000,21
+41,Kimbap,Cơm cuộn gọi thêm ngoài vé,47000,22
+42,Dê tái chanh,Thịt dê thái mỏng trộn chanh và rau thơm,129000,1
+42,Dê nướng tảng,"Thịt dê nướng, rau ăn kèm",179000,2
+42,Cơm cháy sốt dê,Cơm cháy giòn chấm sốt dê,74000,3
+42,Dê hấp sả,Dê hấp với sả và gừng,159000,4
+42,Lẩu dê,Nồi lẩu dê và rau cho hai đến ba người,289000,5
+42,Trà tắc,Trà tắc pha lạnh,19000,6
+42,Dê hầm thuốc bắc,Thịt dê hầm gia vị thảo mộc,181000,7
+42,Dê xào lăn,Thịt dê xào sả và gia vị,149000,8
+42,Dê xào sả ớt,Thịt dê xào với sả và ớt,155000,9
+42,Cơm cháy,Cơm cháy giòn gọi thêm,34000,10
+42,Rau muống xào tỏi,Rau muống xào tỏi,42000,11
+42,Dê nướng sa tế,Thịt dê ướp sa tế nướng,169000,12
+43,Cà phê sữa đá,Cà phê phin pha sữa đặc,39000,1
+43,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",40000,2
+43,Matcha latte,Matcha đánh với sữa tươi,55000,3
+43,Croissant bơ,Bánh sừng bò nhiều lớp,39000,4
+43,Trà đào cam sả,"Trà đào, cam tươi và sả",44000,5
+43,Cold brew cam,Cà phê ủ lạnh và cam,59000,6
+43,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,30000,7
+43,Cà phê muối,Cà phê phủ kem muối béo nhẹ,45000,8
+43,Soda chanh dây,Soda với chanh dây và đá,47000,9
+43,Cappuccino,Espresso với lớp bọt sữa dày,53000,10
+43,Trà chanh mật ong,Chanh tươi pha mật ong,36000,11
+43,Trà vải hoa nhài,Trà nhài thanh nhẹ với trái vải,49000,12
+43,Cà phê trứng,Cà phê với lớp kem trứng đánh bông,51000,13
+43,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,29000,14
+43,Sinh tố xoài,Xoài xay cùng sữa chua,47000,15
+43,Bánh chuối nướng,Bánh chuối nướng thơm bơ,36000,16
+43,Trà gừng,Gừng tươi hãm nóng,35000,17
+43,Trà sen đá,"Trà sen ủ lạnh, ngọt nhẹ",39000,18
+43,Nước ép ổi,Ổi tươi ép theo ly,39000,19
+44,Nem chua Thanh Hóa,Phần năm chiếc nem chua,50000,1
+44,Nem nướng,Nem nướng cuốn rau và bánh tráng,54000,2
+44,Bánh cuốn,Bánh cuốn nhân thịt và mộc nhĩ,30000,3
+44,Chân gà sả tắc,Chân gà trộn sả và tắc,55000,4
+44,Bánh tráng trộn,"Bánh tráng, xoài và trứng cút",30000,5
+44,Trà tắc,Trà tắc pha lạnh,15000,6
+44,Cá viên chiên,Phần cá viên chiên dùng với tương,29000,7
+44,Bánh tráng nướng,Bánh tráng nướng trứng và hành,23000,8
+44,Bánh gạo lắc phô mai,Bánh gạo chiên lắc bột phô mai,34000,9
+44,Nem chua rán,Nem chiên giòn ăn cùng tương ớt,36000,10
+44,Sữa chua mít,Sữa chua ăn với mít và thạch,32000,11
+44,Bánh flan,Bánh trứng sữa caramel,18000,12
+44,Tokbokki,Bánh gạo Hàn Quốc sốt cay,49000,13
+44,Trà đào cam sả,Trà đào với cam và sả,36000,14
+45,Mực nướng sa tế,"Mực ướp sa tế, nướng than",135000,1
+45,Tôm hấp sả,Tôm hấp sả và gừng,145000,2
+45,Hàu nướng mỡ hành,Hàu nướng với hành lá và đậu phộng,85000,3
+45,Ốc hương xào bơ,Ốc hương xào bơ tỏi,135000,4
+45,Lẩu hải sản,Nồi lẩu chua cay cho hai đến ba người,249000,5
+45,Cá nướng muối ớt,"Cá nướng nguyên con cỡ nhỏ, rau ăn kèm",159000,6
+45,Cơm chiên hải sản,Cơm chiên tôm mực và trứng,65000,7
+45,Mì xào hải sản,Mì xào tôm mực với rau cải,73000,8
+45,Đậu hũ chiên sả,Đậu hũ chiên với sả băm,41000,9
+45,Nước ngọt lon,Một lon nước ngọt,21000,10
+45,Gỏi xoài tôm,Xoài xanh trộn tôm và rau thơm,85000,11
+45,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,95000,12
+45,Trà tắc,Trà pha tắc tươi,20000,13
+45,Mực hấp gừng,Mực hấp gừng và hành,139000,14
+45,Nước dừa,Dừa tươi dùng lạnh,32000,15
+45,Sò huyết rang me,Sò huyết áo sốt me chua ngọt,109000,16
+45,Sò điệp nướng mỡ hành,Sò điệp nướng hành và đậu phộng,105000,17
+45,Hàu nướng phô mai,Hàu nướng phủ phô mai,118000,18
+45,Bạch tuộc nướng sa tế,Bạch tuộc nướng sa tế,150000,19
+45,Ghẹ hấp sả,Phần ghẹ hấp sả,219000,20
+46,Lẩu Thái hải sản,"Nồi lẩu chua cay, tôm, mực và rau cho hai người",239000,1
+46,Lẩu bò,"Nồi lẩu bò, đậu hũ và rau cho hai người",259000,2
+46,Lẩu gà lá é,Nồi lẩu gà với lá é và nấm cho hai người,229000,3
+46,Ba chỉ bò nhúng lẩu,Đĩa bò thái mỏng,85000,4
+46,Khay nấm tổng hợp,"Nấm kim châm, nấm đùi gà và nấm hương",49000,5
+46,Cơm chiên hải sản,Cơm chiên tôm và mực,60000,6
+46,Bún thêm,Phần bún tươi ăn cùng lẩu,14000,7
+46,Lẩu kim chi,"Nồi lẩu kim chi, thịt và đậu hũ",220000,8
+46,Mì tươi,Phần mì gọi thêm,21000,9
+46,Viên thả lẩu,Khay cá viên và bò viên,57000,10
+46,Mực nhúng lẩu,Khay mực cắt miếng,96000,11
+46,Tôm nhúng lẩu,Khay tôm tươi dùng nhúng lẩu,93000,12
+46,Lẩu nấm,Nồi lẩu với nấm và rau củ,219000,13
+46,Rau lẩu tổng hợp,Khay rau theo mùa nhúng lẩu,36000,14
+46,Trà tắc,Trà pha tắc tươi,21000,15
+47,Súp lươn,"Lươn nấu nước súp cay, hành và rau răm",55000,1
+47,Cháo lươn,Cháo gạo nấu cùng lươn xào,44000,2
+47,Miến lươn,Miến nước dùng lươn và rau,50000,3
+47,Miến lươn trộn,Miến trộn lươn và hành phi,64000,4
+47,Bánh mì,Bánh mì giòn ăn cùng súp,10000,5
+47,Trà tắc,Trà tắc pha lạnh,15000,6
+47,Trà đá,Trà dùng lạnh,5000,7
+47,Súp lươn bánh mì,Súp lươn ăn kèm bánh mì,65000,8
+47,Cháo lươn đặc biệt,Cháo nấu lươn thêm thịt lươn,59000,9
+48,Bánh tráng trộn,"Bánh tráng, xoài xanh, khô bò và trứng cút",25000,1
+48,Cá viên chiên,Cá viên chiên ăn cùng tương ớt,30000,2
+48,Trà tắc,Trà pha tắc và đá,15000,3
+48,Xúc xích nướng,"Xúc xích nướng, tương cà",20000,4
+48,Chân gà sả tắc,"Chân gà trộn sả, tắc và ớt",60000,5
+48,Bắp xào,Bắp xào bơ và tép khô,25000,6
+48,Bánh tráng nướng,Bánh tráng nướng trứng và hành,23000,7
+48,Bánh tráng cuốn bơ,Bánh tráng cuộn bơ và khô bò,29000,8
+48,Sữa chua mít,Sữa chua ăn với mít và thạch,28000,9
+48,Phô mai que,Phô mai tẩm bột chiên giòn,38000,10
+48,Khoai tây chiên,Khoai tây cắt que chiên giòn,28000,11
+48,Nước ngọt lon,Một lon nước ngọt dùng lạnh,14000,12
+49,Gà rán giòn,Hai miếng gà tẩm bột chiên giòn,54000,1
+49,Burger gà,Bánh burger kẹp gà giòn và rau,45000,2
+49,Khoai tây chiên,Khoai chiên ăn kèm sốt,34000,3
+49,Gà viên chiên,Gà viên tẩm bột chiên,39000,4
+49,Burger bò,Burger bò áp chảo và rau,65000,5
+49,Trà chanh,Trà chanh pha đá,25000,6
+49,Combo gà rán,"Gà rán, khoai chiên và nước ngọt",89000,7
+49,Gà rán sốt cay,Gà chiên phủ sốt cay ngọt,54000,8
+49,Khoai tây lắc phô mai,Khoai chiên lắc bột phô mai,36000,9
+49,Nước ngọt lon,Một lon nước ngọt,17000,10
+49,Cơm gà sốt cay,Cơm trắng với gà sốt cay,61000,11
+49,Burger cá,Bánh burger kẹp phi lê cá chiên,57000,12
+49,Cánh gà chiên,Cánh gà tẩm bột chiên,59000,13
+49,Kem vani,Kem vani một viên,17000,14
+50,Cơm tấm sườn,Cơm tấm với sườn nướng và dưa leo,49000,1
+50,Cá kho tộ,"Cá kho tiêu, ăn với cơm trắng",79000,2
+50,Thịt kho trứng,Thịt kho mềm và trứng,65000,3
+50,Canh chua cá,"Canh chua cá, thơm và rau",69000,4
+50,Rau muống xào tỏi,Rau muống xào tỏi,35000,5
+50,Gà kho gừng,Gà kho gừng và tiêu,75000,6
+50,Bò xào hành tây,Bò xào hành tây và tiêu,89000,7
+50,Cơm trắng,Chén cơm trắng gọi thêm,11000,8
+50,Đậu hũ sốt cà chua,Đậu hũ nấu sốt cà chua,43000,9
+50,Cơm gà kho gừng,Cơm với gà kho gừng và rau,53000,10
+50,Cá bống kho tiêu,Cá bống kho tiêu và nước mắm,65000,11
+50,Canh rau ngót thịt bằm,Canh rau ngót nấu thịt bằm,41000,12
+50,Cá chiên sả ớt,Cá chiên với sả và ớt,73000,13
+50,Canh khổ qua nhồi thịt,Canh khổ qua nhồi thịt bằm,53000,14
+50,Sườn ram mặn,Sườn heo ram nước mắm,78000,15
+50,Cơm chiên hải sản,Cơm chiên cùng tôm mực,68000,16
+50,Đậu hũ chiên sả,Đậu hũ chiên với sả,37000,17
+50,Trà tắc,Trà pha tắc tươi,17000,18
+51,Trà sữa trân châu,"Trà đen pha sữa, trân châu đen",39000,1
+51,Trà đào cam sả,Trà đào với cam và sả,42000,2
+51,Trà sữa ô long,Trà ô long pha sữa,40000,3
+51,Matcha latte,Matcha pha sữa tươi,49000,4
+51,Bánh flan,Bánh trứng sữa caramel,17000,5
+51,Trà tắc,Trà tắc pha lạnh,19000,6
+51,Trà sữa Thái xanh,Trà Thái xanh pha sữa,41000,7
+51,Trà sữa matcha,Trà xanh pha sữa và đá,49000,8
+51,Sữa tươi đường đen,Sữa tươi với trân châu nấu đường đen,51000,9
+51,Soda việt quất,Soda với siro việt quất,37000,10
+51,Trà chanh dây,Trà thanh với chanh dây,36000,11
+51,Trà vải hoa nhài,Trà nhài lạnh thêm vải,40000,12
+51,Thạch phô mai,Topping thạch có nhân phô mai,10000,13
+51,Trân châu đen,Topping trân châu đường nâu,7000,14
+51,Thạch dừa,Topping thạch dừa giòn,8000,15
+51,Trà dâu tằm,Trà trái cây với dâu tằm,49000,16
+51,Trà sữa khoai môn,Trà sữa vị khoai môn bùi,40000,17
+51,Trà sữa kem cheese,Trà sữa phủ kem phô mai mặn nhẹ,52000,18
+51,Kem cheese,Lớp kem phô mai gọi thêm,13000,19
+51,Pudding trứng,Phần pudding mềm thêm vào ly,12000,20
+52,Bánh xèo tôm thịt,"Bánh xèo nhân tôm, thịt và giá",55000,1
+52,Bánh xèo nấm,Bánh xèo nhân nấm và rau,45000,2
+52,Bánh khọt,Bánh khọt nhân tôm,50000,3
+52,Nem lụi nướng,Nem thịt nướng cuốn rau,44000,4
+52,Gỏi cuốn tôm thịt,"Gỏi cuốn tôm, thịt, bún và rau",35000,5
+52,Trà tắc,Trà tắc pha đá,15000,6
+52,Bánh xèo hải sản,Bánh xèo nhân tôm và mực,66000,7
+52,Bánh xèo bò,Bánh xèo nhân bò và hành,57000,8
+52,Nước mía,Nước mía ép tươi,21000,9
+52,Nước dừa,Dừa tươi dùng lạnh,24000,10
+52,Bì cuốn,"Bánh tráng cuốn bì, bún và rau",34000,11
+53,Lẩu Thái hải sản,"Nồi lẩu chua cay, tôm, mực và rau cho hai người",239000,1
+53,Lẩu bò,"Nồi lẩu bò, đậu hũ và rau cho hai người",259000,2
+53,Lẩu gà lá é,Nồi lẩu gà với lá é và nấm cho hai người,229000,3
+53,Cơm chiên hải sản,Cơm chiên tôm và mực,60000,4
+53,Lẩu hải sản,Nồi lẩu hải sản cho nhóm nhỏ,259000,5
+53,Trà tắc,Trà pha tắc lạnh,19000,6
+53,Viên thả lẩu,Khay cá viên và bò viên,53000,7
+53,Bắp bò nhúng lẩu,Khay bắp bò thái lát,87000,8
+53,Lẩu nấm,Nồi lẩu với nấm và rau củ,219000,9
+53,Lẩu kim chi,"Nồi lẩu kim chi, thịt và đậu hũ",229000,10
+53,Mực nhúng lẩu,Khay mực cắt miếng,89000,11
+53,Mì tươi,Phần mì gọi thêm,17000,12
+53,Đậu hũ non,Phần đậu hũ non nhúng lẩu,27000,13
+53,Ba chỉ bò nhúng lẩu,Khay ba chỉ bò thái mỏng,82000,14
+53,Khay nấm tổng hợp,"Nấm kim châm, đùi gà và nấm hương",49000,15
+54,Don bánh tráng,"Don nấu nước thanh, bánh tráng nướng",35000,1
+54,Don đặc biệt,Tô don thêm phần thịt don,44000,2
+54,Mì Quảng gà,"Mì Quảng với gà, rau và bánh tráng",49000,3
+54,Bánh xèo tôm thịt,Bánh xèo nhân tôm và thịt,49000,4
+54,Gỏi cuốn tôm thịt,"Cuốn tôm, thịt và rau",35000,5
+54,Trà tắc,Trà tắc pha lạnh,15000,6
+54,Don bánh tráng đặc biệt,Don thêm thịt và bánh tráng nướng,47000,7
+54,Bánh tráng nướng,Bánh tráng nướng giòn,20000,8
+54,Don trứng cút,Don nấu nước dùng với trứng cút,37000,9
+55,Cà phê sữa đá,Cà phê phin pha sữa đặc,40000,1
+55,Bạc xỉu,Sữa và cà phê phin,44000,2
+55,Matcha latte,Matcha với sữa tươi,49000,3
+55,Bánh mì trứng,Bánh mì kẹp trứng và rau,30000,4
+55,Croissant bơ,Bánh sừng bò thơm bơ,35000,5
+55,Cacao nóng,Cacao pha sữa nóng,47000,6
+55,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,29000,7
+55,Trà đào cam sả,"Trà đen, đào ngâm, cam và sả",47000,8
+55,Cà phê muối,Cà phê phủ kem muối béo nhẹ,45000,9
+55,Bánh brownie,Bánh chocolate nướng mềm ẩm,43000,10
+55,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,30000,11
+55,Nước ép ổi,Ổi tươi ép theo ly,45000,12
+55,Americano đá,Espresso pha nước lạnh,37000,13
+55,Trà gừng,Gừng tươi hãm nóng,38000,14
+55,Bánh chuối nướng,Bánh chuối nướng thơm bơ,35000,15
+55,Hojicha latte,Trà xanh rang pha sữa,53000,16
+55,Sinh tố xoài,Xoài xay cùng sữa chua,45000,17
+55,Cappuccino,Espresso với lớp bọt sữa dày,55000,18
+56,Phở khô Gia Lai,"Phở trộn thịt bằm, nước dùng riêng",49000,1
+56,Phở khô bò tái,Phở khô kèm tô nước dùng bò tái,59000,2
+56,Phở bò tái,"Bánh phở nước, bò tái và hành",60000,3
+56,Phở gà xé,Phở gà xé và lá chanh,54000,4
+56,Bò viên thêm,Bò viên ăn kèm,25000,5
+56,Trà đá,Trà xanh pha lạnh,5000,6
+56,Phở khô đặc biệt,Phở khô bò tái nạm và thịt bằm,66000,7
+56,Phở khô bò viên,Phở khô hai tô với bò viên,51000,8
+56,Phở khô gà,Phở khô với gà xé và nước dùng riêng,51000,9
+57,Mực nướng sa tế,Mực nướng sa tế cay nhẹ,119000,1
+57,Gà nướng muối ớt,Nửa con gà nướng muối ớt,179000,2
+57,Bò lúc lắc,Bò áp chảo với hành tây và ớt chuông,105000,3
+57,Hàu nướng mỡ hành,Hàu nướng rắc đậu phộng,90000,4
+57,Đậu hũ chiên sả,Đậu hũ chiên sả và ớt,45000,5
+57,Lẩu Thái hải sản,Nồi lẩu chua cay cho nhóm nhỏ,239000,6
+57,Bò nướng lá lốt,Bò cuốn lá lốt nướng,113000,7
+57,Trà tắc,Trà pha tắc tươi,20000,8
+57,Sườn nướng mật ong,Sườn heo nướng mật ong,145000,9
+57,Lẩu bò,Nồi lẩu bò và rau,280000,10
+57,Mì xào bò,Mì xào bò và rau cải,79000,11
+57,Nghêu hấp sả,Nghêu hấp sả và ớt,81000,12
+57,Rau muống xào tỏi,Rau muống xào tỏi,39000,13
+57,Cơm chiên hải sản,Cơm chiên tôm mực,65000,14
+57,Gỏi gà bắp cải,Gà xé trộn bắp cải và rau thơm,96000,15
+57,Khoai tây chiên,Khoai tây chiên giòn,41000,16
+57,Gà chiên nước mắm,Gà chiên áo nước mắm tỏi,103000,17
+57,Ba chỉ nướng sa tế,Ba chỉ heo ướp sa tế,103000,18
+57,Nước ngọt lon,Một lon nước ngọt,19000,19
+57,Dồi sụn nướng,Dồi sụn nướng than,89000,20
+57,Lẩu gà lá é,Nồi lẩu gà nấu lá é,211000,21
+57,Gà hấp hành,Gà hấp hành và gừng,155000,22
+57,Ếch xào sả ớt,Ếch xào sả và ớt,91000,23
+58,Cà phê sữa đá,Cà phê phin pha sữa đặc,34000,1
+58,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",45000,2
+58,Matcha latte,Matcha đánh với sữa tươi,55000,3
+58,Cold brew cam,Cà phê ủ lạnh và cam,54000,4
+58,Bánh tiramisu,Bánh kem mascarpone hương cà phê,65000,5
+58,Cà phê muối,Cà phê với kem muối béo nhẹ,49000,6
+58,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,31000,7
+58,Trà đào cam sả,"Trà đen, đào ngâm, cam và sả",47000,8
+58,Latte nóng,Espresso và sữa tươi đánh bọt,48000,9
+58,Bánh brownie,Bánh chocolate nướng mềm ẩm,49000,10
+58,Trà chanh mật ong,Chanh tươi pha mật ong,36000,11
+58,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,57000,12
+58,Hojicha latte,Trà xanh rang pha sữa,51000,13
+58,Trà gừng,Gừng tươi hãm nóng,32000,14
+58,Bánh mì trứng,Bánh mì kẹp trứng và rau,35000,15
+58,Americano đá,Espresso pha nước lạnh,41000,16
+59,Cà phê sữa đá,Cà phê phin pha sữa đặc,30000,1
+59,Bạc xỉu,Sữa và cà phê phin,39000,2
+59,Matcha latte,Matcha với sữa tươi,44000,3
+59,Cacao nóng,Cacao pha sữa nóng,47000,4
+59,Trà đào cam sả,"Trà đào, cam và sả",40000,5
+59,Americano đá,Espresso pha nước lạnh,32000,6
+59,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,32000,7
+59,Cà phê muối,Cà phê phủ kem muối béo nhẹ,43000,8
+59,Bánh brownie,Bánh chocolate nướng mềm ẩm,45000,9
+59,Hojicha latte,Trà xanh rang pha sữa,51000,10
+59,Cappuccino,Espresso với lớp bọt sữa dày,57000,11
+59,Cà phê trứng,Cà phê với lớp kem trứng đánh bông,53000,12
+59,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,29000,13
+59,Sinh tố xoài,Xoài xay cùng sữa chua,53000,14
+59,Cold brew cam,Cà phê ủ lạnh kết hợp cam tươi,57000,15
+59,Nước ép ổi,Ổi tươi ép theo ly,44000,16
+59,Trà gừng,Gừng tươi hãm nóng,38000,17
+59,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,57000,18
+59,Bánh mì trứng,Bánh mì kẹp trứng và rau,34000,19
+60,Cà phê sữa đá,Cà phê phin pha sữa đặc,44000,1
+60,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",45000,2
+60,Matcha latte,Matcha đánh với sữa tươi,55000,3
+60,Cà phê muối,Cà phê với kem muối béo nhẹ,49000,4
+60,Croissant bơ,Bánh sừng bò nhiều lớp,44000,5
+60,Trà đào cam sả,"Trà đào, cam tươi và sả",44000,6
+60,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,32000,7
+60,Nước ép ổi,Ổi tươi ép theo ly,44000,8
+60,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,28000,9
+60,Bánh tiramisu,Bánh kem mascarpone vị cà phê,68000,10
+60,Hojicha latte,Trà xanh rang pha sữa,55000,11
+60,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,53000,12
+60,Cà phê trứng,Cà phê với lớp kem trứng đánh bông,55000,13
+60,Bánh cheesecake chanh dây,Bánh phô mai phủ sốt chanh dây,54000,14
+60,Bánh chuối nướng,Bánh chuối nướng thơm bơ,41000,15
+60,Cacao nóng,Cacao pha sữa dùng nóng,44000,16
+60,Soda chanh dây,Soda với chanh dây và đá,53000,17
+61,Pad Thái,"Mì xào tôm, trứng, giá và đậu phộng",90000,1
+61,Tom yum hải sản,Canh chua cay kiểu Thái với tôm và mực,139000,2
+61,Trà sữa Thái xanh,Trà Thái xanh pha sữa,39000,3
+61,Gỏi đu đủ Thái,"Đu đủ bào, đậu phộng và sốt chua cay",69000,4
+61,Cơm chiên dứa,"Cơm chiên dứa, tôm và hạt điều",84000,5
+61,Xôi xoài,"Xôi nếp, xoài chín và nước cốt dừa",70000,6
+61,Chả cá Thái,Chả cá trộn gia vị và lá chanh,82000,7
+61,Nước dừa,Dừa tươi dùng lạnh,38000,8
+61,Trà sữa Thái đỏ,Trà Thái đỏ pha sữa,41000,9
+61,Cà ri đỏ bò,Cà ri đỏ với bò và rau củ,119000,10
+61,Gỏi miến hải sản Thái,Miến trộn tôm mực chua cay,100000,11
+61,Bò xào húng quế,Bò xào húng quế và ớt,113000,12
+61,Lẩu Thái hải sản,Nồi lẩu chua cay với tôm mực,229000,13
+61,Cơm gà húng quế Thái,Gà xào húng quế ăn cùng cơm,79000,14
+61,Kem dừa,Kem dừa với đậu phộng,47000,15
+62,Mực nướng sa tế,"Mực ướp sa tế, nướng than",135000,1
+62,Tôm hấp sả,Tôm hấp sả và gừng,145000,2
+62,Hàu nướng mỡ hành,Hàu nướng với hành lá và đậu phộng,85000,3
+62,Cá nướng muối ớt,"Cá nướng nguyên con cỡ nhỏ, rau ăn kèm",149000,4
+62,Cơm chiên hải sản,"Cơm chiên tôm, mực và trứng",65000,5
+62,Nghêu hấp sả,"Nghêu hấp sả, ớt và lá chanh",75000,6
+62,Lẩu hải sản,Nồi lẩu chua cay với tôm mực và rau,259000,7
+62,Nước ngọt lon,Một lon nước ngọt,17000,8
+62,Tôm nướng muối ớt,Tôm nướng muối ớt,172000,9
+62,Rau muống xào tỏi,Rau muống xào tỏi,36000,10
+62,Hàu nướng phô mai,Hàu nướng phủ phô mai,105000,11
+62,Sò huyết rang me,Sò huyết áo sốt me chua ngọt,113000,12
+62,Mực hấp gừng,Mực hấp gừng và hành,150000,13
+62,Bạch tuộc nướng sa tế,Bạch tuộc nướng sa tế,128000,14
+62,Trà tắc,Trà pha tắc tươi,18000,15
+62,Cá hấp cuốn rau,Cá hấp dùng với bánh tráng và rau,181000,16
+62,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,99000,17
+62,Ghẹ hấp sả,Phần ghẹ hấp sả,210000,18
+62,Sò điệp nướng mỡ hành,Sò điệp nướng hành và đậu phộng,105000,19
+62,Lẩu Thái hải sản,Lẩu vị sả riềng chua cay,249000,20
+62,Nước dừa,Dừa tươi dùng lạnh,31000,21
+62,Mì xào hải sản,Mì xào tôm mực với rau cải,85000,22
+62,Ốc hương xào bơ,Ốc hương xào bơ tỏi,145000,23
+63,Bò bít tết sốt tiêu,"Bò áp chảo, sốt tiêu và khoai nghiền",305000,1
+63,Cá hồi áp chảo,Cá hồi với rau củ và sốt chanh bơ,289000,2
+63,Mì Ý sốt kem nấm,"Mì Ý, nấm và sốt kem",159000,3
+63,Súp bí đỏ,"Súp bí đỏ xay mịn, bánh mì nướng",94000,4
+63,Panna cotta,Kem sữa đông mềm với sốt trái cây,79000,5
+63,Cơm chiên hải sản,Cơm chiên tôm mực và rau củ,145000,6
+63,Rau củ nướng,Rau củ nướng dầu ô liu,82000,7
+63,Kem vani,Kem vani dùng cùng bánh giòn,63000,8
+63,Mì Ý hải sản,Mì Ý với tôm mực và sốt cà chua,181000,9
+63,Salad tôm bơ,"Tôm, bơ và rau xanh trộn sốt nhẹ",146000,10
+63,Súp kem nấm,Súp nấm với kem sữa,103000,11
+63,Sườn cừu nướng,Sườn cừu nướng dùng cùng rau củ,389000,12
+63,Tôm nướng bơ tỏi,Tôm nướng bơ và tỏi,311000,13
+63,Gà nướng thảo mộc,Gà nướng với lá thơm và khoai,181000,14
+63,Salad Caesar,"Xà lách, bánh mì giòn và sốt Caesar",114000,15
+63,Soda chanh dây,Soda pha chanh dây,75000,16
+63,Bánh tiramisu,Bánh mascarpone vị cà phê,96000,17
+63,Risotto nấm,Cơm Ý nấu kem với nấm,179000,18
+63,Trà đào cam sả,"Trà đào, cam tươi và sả",57000,19
+63,Salad cá hồi,Cá hồi dùng với rau và dầu giấm,169000,20
+63,Bò bít tết sốt nấm,Bít tết với sốt kem nấm,293000,21
+63,Ức vịt sốt cam,Ức vịt áp chảo dùng với sốt cam,280000,22
+63,Mì Ý sốt bò bằm,Mì Ý với bò bằm và cà chua,155000,23
+63,Khoai tây nghiền,Khoai nghiền cùng bơ và sữa,73000,24
+64,Pad Thái,"Mì xào tôm, trứng, giá và đậu phộng",85000,1
+64,Tom yum hải sản,Canh chua cay kiểu Thái với tôm và mực,129000,2
+64,Trà sữa Thái xanh,Trà Thái xanh pha sữa,39000,3
+64,Xôi xoài,"Xôi nếp, xoài chín và nước cốt dừa",70000,4
+64,Lẩu Thái hải sản,Nồi lẩu chua cay với hải sản,259000,5
+64,Cà ri xanh gà,"Gà nấu cà ri xanh, nước cốt dừa",99000,6
+64,Trứng chiên kiểu Thái,Trứng chiên phồng dùng với cơm,49000,7
+64,Gỏi miến hải sản Thái,Miến trộn tôm mực chua cay,118000,8
+64,Gỏi đu đủ Thái,"Đu đủ xanh trộn chanh, ớt và đậu phộng",63000,9
+64,Bò xào húng quế,Bò xào húng quế và ớt,109000,10
+64,Trà sữa Thái đỏ,Trà Thái đỏ pha sữa,41000,11
+64,Cơm gà húng quế Thái,Gà xào húng quế ăn cùng cơm,73000,12
+64,Kem dừa,Kem dừa với đậu phộng,49000,13
+64,Gà xiên nướng sa tế,Gà xiên nướng kèm sốt đậu phộng,93000,14
+64,Chả cá Thái,Chả cá trộn gia vị và lá chanh,73000,15
+64,Cà ri đỏ bò,Cà ri đỏ với bò và rau củ,119000,16
+65,Cà phê sữa đá,Cà phê phin pha sữa đặc,39000,1
+65,Bạc xỉu,"Sữa tươi, sữa đặc và cà phê",50000,2
+65,Matcha latte,Matcha đánh với sữa tươi,55000,3
+65,Trà đào cam sả,"Trà đào, cam tươi và sả",44000,4
+65,Cold brew cam,Cà phê ủ lạnh và cam,59000,5
+65,Bánh tiramisu,Bánh kem mascarpone hương cà phê,65000,6
+65,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,32000,7
+65,Cà phê muối,Cà phê phủ kem muối béo nhẹ,45000,8
+65,Bánh quy bơ,Phần bánh quy giòn dùng với cà phê,27000,9
+65,Sinh tố xoài,Xoài xay cùng sữa chua,47000,10
+65,Trà chanh mật ong,Chanh tươi pha mật ong,39000,11
+65,Sandwich gà,Bánh mì lát kẹp gà và rau xà lách,59000,12
+65,Cacao nóng,Cacao pha sữa dùng nóng,48000,13
+65,Nước ép ổi,Ổi tươi ép theo ly,45000,14
+65,Hojicha latte,Trà xanh rang pha sữa,53000,15
+65,Bánh brownie,Bánh chocolate nướng mềm ẩm,49000,16
+65,Americano đá,Espresso pha nước lạnh,42000,17
+66,Cà phê sữa đá,Cà phê phin pha sữa đặc,30000,1
+66,Bạc xỉu,Sữa và cà phê phin,44000,2
+66,Matcha latte,Matcha với sữa tươi,54000,3
+66,Americano đá,Espresso pha nước lạnh,27000,4
+66,Bánh mì trứng,Bánh mì kẹp trứng và rau,40000,5
+66,Croissant bơ,Bánh sừng bò thơm bơ,35000,6
+66,Cà phê đen đá,Cà phê phin nguyên chất dùng lạnh,30000,7
+66,Trà đào cam sả,"Trà đen, đào ngâm, cam và sả",45000,8
+66,Cà phê muối,Cà phê phủ kem muối béo nhẹ,41000,9
+66,Cappuccino,Espresso với lớp bọt sữa dày,53000,10
+66,Trà sen đá,"Trà sen ủ lạnh, ngọt nhẹ",44000,11
+66,Bánh tiramisu,Bánh kem mascarpone vị cà phê,65000,12
+66,Cacao nóng,Cacao pha sữa dùng nóng,44000,13
+66,Sinh tố xoài,Xoài xay cùng sữa chua,45000,14
+67,Buffet lẩu tiêu chuẩn,"Vé một người với thịt, rau và viên thả lẩu",189000,1
+67,Buffet lẩu hải sản,"Vé một người thêm tôm, mực và cá",279000,2
+67,Buffet lẩu cao cấp,Vé một người thêm bò và hải sản chọn lọc,369000,3
+67,Ba chỉ bò nhúng lẩu,Phần bò gọi thêm ngoài vé,84000,4
+67,Khay nấm tổng hợp,Khay nấm gọi riêng; gọi thêm ngoài vé.,59000,5
+67,Trà đào cam sả,Đồ uống gọi riêng; gọi thêm ngoài vé.,35000,6
+67,Tôm nhúng lẩu,Khay tôm gọi thêm ngoài vé,96000,7
+67,Chè khúc bạch,Chè tráng miệng gọi riêng ngoài vé,42000,8
+67,Đậu hũ non,Phần đậu hũ gọi thêm ngoài vé,27000,9
+67,Rau lẩu tổng hợp,Khay rau gọi thêm ngoài vé,34000,10
+67,Bạch tuộc nhúng lẩu,Khay bạch tuộc gọi thêm ngoài vé,107000,11
+67,Ba chỉ heo nhúng lẩu,Khay ba chỉ heo gọi thêm ngoài vé,69000,12
+67,Kem vani,Kem tráng miệng gọi riêng ngoài vé,27000,13
+67,Gà chiên nước mắm,Gà chiên gọi thêm ngoài vé,85000,14
+67,Mực nhúng lẩu,Khay mực gọi thêm ngoài vé,85000,15
+67,Bún thêm,Bún gọi thêm ngoài vé,15000,16
+67,Mì tươi,Mì gọi thêm ngoài vé,20000,17
+67,Nước ngọt lon,Nước ngọt gọi riêng ngoài vé,18000,18
+67,Trà tắc,Ly trà tắc gọi riêng ngoài vé,20000,19
+67,Viên thả lẩu,Khay viên thả lẩu gọi thêm ngoài vé,51000,20
+67,Bánh flan,Bánh caramel gọi riêng ngoài vé,26000,21
+68,Gà rán giòn,Hai miếng gà tẩm bột chiên giòn,44000,1
+68,Burger gà,Bánh burger kẹp gà giòn và rau,50000,2
+68,Khoai tây chiên,Khoai chiên ăn kèm sốt,34000,3
+68,Trà chanh,Trà chanh pha đá,25000,4
+68,Combo gà rán,"Gà rán, khoai và nước ngọt",94000,5
+68,Cơm gà sốt cay,"Cơm trắng, gà chiên và sốt cay",64000,6
+68,Gà rán sốt cay,Gà chiên phủ sốt cay ngọt,61000,7
+68,Cánh gà chiên,Cánh gà tẩm bột chiên,53000,8
+68,Salad bắp cải,Bắp cải và cà rốt trộn sốt,27000,9
+68,Kem vani,Kem vani một viên,17000,10
+68,Cơm gà giòn,Cơm với gà chiên và dưa leo,55000,11
+68,Mì Ý sốt bò bằm,Mì Ý với sốt cà chua và bò bằm,69000,12
+68,Burger bò,Bánh burger kẹp thịt bò và rau,70000,13
+69,Buffet nướng tiêu chuẩn,"Vé một người, thịt heo, gà và rau",209000,1
+69,Buffet nướng hải sản,"Vé một người có thêm tôm, mực và hàu",299000,2
+69,Buffet nướng cao cấp,"Vé một người, thêm bò và hải sản chọn lọc",399000,3
+69,Cơm trộn Hàn Quốc,Cơm rau trộn sốt gọi thêm; gọi thêm ngoài vé.,65000,4
+69,Nấm nướng bơ,Nấm nướng bơ gọi riêng; gọi thêm ngoài vé.,54000,5
+69,Trà đào cam sả,Đồ uống gọi thêm ngoài vé,44000,6
+69,Nước ngọt lon,Nước ngọt gọi riêng ngoài vé,19000,7
+69,Ba chỉ heo nướng,Khay ba chỉ heo gọi thêm ngoài vé,82000,8
+69,Tôm nướng muối ớt,Khay tôm gọi thêm ngoài vé,105000,9
+69,Bánh flan,Bánh caramel gọi riêng ngoài vé,23000,10
+69,Kem vani,Kem tráng miệng gọi riêng ngoài vé,30000,11
+69,Salad bắp cải,Salad gọi thêm ngoài vé,28000,12
+69,Kimbap,Cơm cuộn gọi thêm ngoài vé,49000,13
+69,Bạch tuộc nướng sa tế,Khay bạch tuộc gọi thêm ngoài vé,113000,14
+69,Nạc vai bò nướng,Khay nạc vai bò gọi thêm ngoài vé,114000,15
+69,Gà nướng sốt cay,Khay gà ướp sốt gọi thêm ngoài vé,72000,16
+69,Xúc xích nướng,Phần xúc xích gọi thêm ngoài vé,42000,17
+69,Canh kim chi,Canh kim chi gọi thêm ngoài vé,59000,18
+69,Dẻ sườn bò nướng,Khay dẻ sườn bò gọi thêm ngoài vé,129000,19
+69,Sườn heo sốt mật ong,Khay sườn heo gọi thêm ngoài vé,82000,20
+69,Rau củ nướng,Khay rau củ gọi thêm ngoài vé,37000,21
+69,Mực nướng sa tế,Khay mực gọi thêm ngoài vé,91000,22
+69,Hàu nướng mỡ hành,Phần hàu gọi thêm ngoài vé,82000,23
+70,Tokbokki,Bánh gạo sốt cay kiểu Hàn,59000,1
+70,Kimbap,"Cơm cuộn rong biển, trứng và rau",54000,2
+70,Gà rán sốt cay,Gà chiên phủ sốt cay ngọt,89000,3
+70,Tokbokki phô mai,Bánh gạo cay phủ phô mai,84000,4
+70,Canh kim chi,Canh kim chi và đậu hũ,60000,5
+70,Trà tắc,Trà pha tắc lạnh,19000,6
+70,Nước ngọt lon,Một lon nước ngọt,17000,7
+70,Kimbap chiên,Cơm cuộn rong biển tẩm bột chiên,61000,8
+70,Mandu hấp,Há cảo kiểu Hàn hấp nóng,53000,9
+70,Canh rong biển,Canh rong biển nấu bò,43000,10
+70,Gà rán giòn,Gà chiên giòn dùng với sốt,69000,11
+70,Lẩu kim chi,Nồi lẩu kim chi cho hai người,210000,12
+70,Cơm bò bulgogi,Cơm với bò ướp sốt Hàn Quốc,93000,13
+70,Miến trộn Hàn Quốc,Miến xào rau củ và bò,81000,14
+70,Mì tương đen,Mì trộn sốt đậu đen,65000,15
+70,Mì cay hải sản,Mì nước cay với tôm và mực,75000,16
+71,Bánh tráng trộn,"Bánh tráng, xoài xanh, khô bò và trứng cút",30000,1
+71,Cá viên chiên,Cá viên chiên ăn cùng tương ớt,35000,2
+71,Trà tắc,Trà pha tắc và đá,15000,3
+71,Bắp xào,Bắp xào bơ và tép khô,25000,4
+71,Khoai tây chiên,"Khoai tây chiên giòn, sốt chấm",24000,5
+71,Bánh tráng nướng,Bánh tráng nướng trứng và hành,30000,6
+71,Chân gà sả tắc,"Chân gà trộn sả, tắc và ớt",55000,7
+71,Gà viên chiên,Viên gà tẩm bột chiên,39000,8
+71,Bánh flan,Bánh trứng sữa caramel,19000,9
+71,Bò viên chiên,Bò viên chiên vàng ăn với dưa leo,36000,10
+71,Trà đào cam sả,Trà đào với cam và sả,35000,11
+71,Nem chua rán,Nem chiên giòn ăn cùng tương ớt,35000,12
+71,Xúc xích nướng,Xúc xích nướng phết sốt,19000,13
+72,Bánh xèo tôm thịt,"Bánh xèo nhân tôm, thịt và giá",55000,1
+72,Bánh xèo nấm,Bánh xèo nhân nấm và rau,40000,2
+72,Bánh khọt,Bánh khọt nhân tôm,45000,3
+72,Trà tắc,Trà tắc pha đá,15000,4
+72,Bánh xèo bò,Bánh xèo nhân bò và giá,59000,5
+72,Nước dừa,Dừa tươi nguyên trái,20000,6
+72,Bánh xèo hải sản,Bánh xèo nhân tôm và mực,75000,7
+72,Nước mía,Nước mía ép tươi,17000,8
+72,Bì cuốn,"Bánh tráng cuốn bì, bún và rau",32000,9
+72,Rau sống thêm,Rau sống và rau thơm gọi thêm,14000,10
+72,Nem lụi nướng,Nem thịt nướng cuốn rau,51000,11
+73,Cơm tấm sườn,Cơm tấm với sườn nướng và dưa leo,44000,1
+73,Cá kho tộ,"Cá kho tiêu, ăn với cơm trắng",79000,2
+73,Thịt kho trứng,Thịt kho mềm và trứng,65000,3
+73,Gà kho gừng,Gà kho gừng và tiêu,70000,4
+73,Cơm chiên hải sản,Cơm chiên tôm mực và trứng,65000,5
+73,Đậu hũ chiên sả,Đậu hũ chiên sả ớt,44000,6
+73,Canh chua cá,"Canh cá với me, thơm và rau",65000,7
+73,Sườn ram mặn,Sườn heo ram nước mắm,75000,8
+73,Bò xào hành tây,Bò xào hành tây và tiêu,93000,9
+73,Canh rau ngót thịt bằm,Canh rau ngót nấu thịt bằm,49000,10
+73,Rau muống xào tỏi,Rau muống xào tỏi,32000,11
+73,Cá bống kho tiêu,Cá bống kho tiêu và nước mắm,65000,12
+73,Cơm gà kho gừng,Cơm với gà kho gừng và rau,57000,13
+73,Canh khổ qua nhồi thịt,Canh khổ qua nhồi thịt bằm,51000,14
+73,Đậu hũ sốt cà chua,Đậu hũ nấu sốt cà chua,47000,15
+73,Cơm trắng,Chén cơm trắng gọi thêm,11000,16
+73,Nước mía,Nước mía ép tươi,20000,17
+73,Cà tím nướng mỡ hành,Cà tím nướng rưới mỡ hành,37000,18
+74,Cơm chiên nấm,Cơm chiên nấm và rau củ,49000,1
+74,Bún nấm,Bún nước dùng rau củ với nấm,45000,2
+74,Lẩu nấm chua cay,Nồi lẩu rau củ và nấm cho hai người,199000,3
+74,Đậu hũ sốt nấm,Đậu hũ mềm sốt nấm,50000,4
+74,Bánh xèo nấm,Bánh xèo nhân nấm và giá,40000,5
+74,Gỏi cuốn chay,"Cuốn rau, bún và đậu hũ",35000,6
+74,Rau muống xào tỏi,Rau muống xào tỏi với gia vị chay,35000,7
+74,Hủ tiếu chay,Hủ tiếu với nấm và đậu hũ,45000,8
+74,Trà gạo rang,Trà gạo rang thơm nhẹ,24000,9
+74,Khay nấm tổng hợp,Nấm tươi gọi thêm cho lẩu,47000,10
+74,Đậu hũ chiên sả,Đậu hũ chiên với sả,47000,11
+74,Phở chay,Phở nước dùng rau củ và nấm,49000,12
+74,Mì tươi,Mì không trứng dùng với lẩu,21000,13
+75,Trà sữa trân châu,"Trà đen pha sữa, trân châu đen",39000,1
+75,Trà đào cam sả,Trà đào với cam và sả,47000,2
+75,Trà sữa ô long,Trà ô long pha sữa,50000,3
+75,Trà tắc,Trà tắc pha lạnh,19000,4
+75,Sữa tươi đường đen,Sữa tươi và trân châu đường đen,54000,5
+75,Trà vải hoa nhài,Trà nhài và vải,34000,6
+75,Trà sữa Thái xanh,Trà Thái xanh pha sữa,39000,7
+75,Trà sữa matcha,Trà xanh pha sữa và đá,51000,8
+75,Trà sữa khoai môn,Trà sữa vị khoai môn bùi,48000,9
+75,Matcha latte,Matcha và sữa tươi,50000,10
+75,Trà sữa kem cheese,Trà sữa phủ kem phô mai mặn nhẹ,54000,11
+75,Pudding trứng,Phần pudding mềm thêm vào ly,12000,12
+75,Kem cheese,Lớp kem phô mai gọi thêm,13000,13
+75,Trà chanh dây,Trà thanh với chanh dây,41000,14
+75,Soda việt quất,Soda với siro việt quất,39000,15
+75,Thạch dừa,Topping thạch dừa giòn,9000,16
+75,Trân châu đen,Topping trân châu đường nâu,8000,17
+75,Thạch phô mai,Topping thạch có nhân phô mai,9000,18
+75,Trà sữa socola,Trà sữa vị cacao,45000,19
+75,Cacao đá,Cacao pha sữa dùng lạnh,45000,20
+76,Bún cá Châu Đốc,"Bún cá lóc, nghệ, ngải bún và rau",54000,1
+76,Bún cá đặc biệt,Bún cá thêm chả cá và phần cá lớn,60000,2
+76,Bún mắm cá,Bún cá với nước dùng mắm,55000,3
+76,Bún mắm tôm mực,Bún mắm kèm tôm và mực,60000,4
+76,Chả cá chiên,Chả cá chiên vàng,34000,5
+76,Nước mía,Nước mía ép lạnh,19000,6
+76,Bún cá rau đồng,Bún cá với rau đồng theo mùa,47000,7
+76,Bún cá chả cá,Bún cá với chả cá,55000,8
+76,Trà tắc,Trà pha tắc tươi,21000,9
+76,Bún mắm đặc biệt,Bún mắm với tôm cá và mực,78000,10
+77,Buffet lẩu tiêu chuẩn,"Vé một người với thịt, rau và viên thả lẩu",199000,1
+77,Buffet lẩu hải sản,"Vé một người thêm tôm, mực và cá",279000,2
+77,Buffet lẩu cao cấp,Vé một người thêm bò và hải sản chọn lọc,389000,3
+77,Trà đào cam sả,Đồ uống gọi riêng; gọi thêm ngoài vé.,30000,4
+77,Kem vani,Kem tráng miệng gọi thêm; gọi thêm ngoài vé.,29000,5
+77,Mì tươi,Mì ăn lẩu gọi riêng; gọi thêm ngoài vé.,19000,6
+77,Cá phi lê nhúng lẩu,Khay cá gọi thêm ngoài vé,82000,7
+77,Tôm nhúng lẩu,Khay tôm gọi thêm ngoài vé,93000,8
+77,Ba chỉ heo nhúng lẩu,Khay ba chỉ heo gọi thêm ngoài vé,63000,9
+77,Khay nấm tổng hợp,Khay nấm gọi thêm ngoài vé,49000,10
+77,Trà tắc,Ly trà tắc gọi riêng ngoài vé,20000,11
+77,Chè khúc bạch,Chè tráng miệng gọi riêng ngoài vé,39000,12
+77,Gà chiên nước mắm,Gà chiên gọi thêm ngoài vé,93000,13
+77,Ba chỉ bò nhúng lẩu,Khay ba chỉ bò gọi thêm ngoài vé,78000,14
+77,Mực nhúng lẩu,Khay mực gọi thêm ngoài vé,82000,15
+77,Rau lẩu tổng hợp,Khay rau gọi thêm ngoài vé,36000,16
+77,Viên thả lẩu,Khay viên thả lẩu gọi thêm ngoài vé,59000,17
+77,Bạch tuộc nhúng lẩu,Khay bạch tuộc gọi thêm ngoài vé,91000,18
+77,Đậu hũ non,Phần đậu hũ gọi thêm ngoài vé,29000,19
+77,Bún thêm,Bún gọi thêm ngoài vé,14000,20
+77,Cơm chiên hải sản,Cơm chiên gọi thêm ngoài vé,68000,21
+77,Bắp bò nhúng lẩu,Khay bắp bò gọi thêm ngoài vé,103000,22
+77,Nước ngọt lon,Nước ngọt gọi riêng ngoài vé,21000,23
+77,Nạc vai bò nhúng lẩu,Khay nạc vai bò gọi thêm ngoài vé,93000,24
+77,Bánh flan,Bánh caramel gọi riêng ngoài vé,26000,25
+78,Bánh xèo tôm thịt,"Bánh xèo nhân tôm, thịt và giá",55000,1
+78,Bánh xèo nấm,Bánh xèo nhân nấm và rau,45000,2
+78,Bánh khọt,Bánh khọt nhân tôm,45000,3
+78,Nước dừa,Dừa tươi nguyên trái,20000,4
+78,Nem lụi nướng,Nem thịt nướng cuốn rau,44000,5
+78,Gỏi cuốn tôm thịt,"Gỏi cuốn tôm, thịt, bún và rau",35000,6
+78,Bánh xèo hải sản,Bánh xèo nhân tôm và mực,69000,7
+78,Trà tắc,Trà pha tắc tươi,14000,8
+78,Nước mía,Nước mía ép tươi,21000,9
+78,Bì cuốn,"Bánh tráng cuốn bì, bún và rau",35000,10
+78,Bánh xèo bò,Bánh xèo nhân bò và hành,61000,11
+79,Mực nướng sa tế,"Mực ướp sa tế, nướng than",125000,1
+79,Tôm hấp sả,Tôm hấp sả và gừng,145000,2
+79,Hàu nướng mỡ hành,Hàu nướng với hành lá và đậu phộng,85000,3
+79,Nghêu hấp sả,"Nghêu hấp sả, ớt và lá chanh",70000,4
+79,Ốc hương xào bơ,Ốc hương xào bơ tỏi,135000,5
+79,Lẩu hải sản,Nồi lẩu chua cay cho hai đến ba người,239000,6
+79,Cơm chiên hải sản,Cơm chiên tôm mực và trứng,60000,7
+79,Cá nướng muối ớt,Cá nướng ăn với rau và muối ớt,146000,8
+79,Cua rang me,Phần cua rang sốt me,239000,9
+79,Ốc móng tay xào rau muống,Ốc móng tay xào rau muống tỏi,95000,10
+79,Rau muống xào tỏi,Rau muống xào tỏi,39000,11
+79,Tôm nướng muối ớt,Tôm nướng muối ớt,159000,12
+79,Nước dừa,Dừa tươi dùng lạnh,29000,13
+79,Sò huyết rang me,Sò huyết áo sốt me chua ngọt,113000,14
+79,Trà tắc,Trà pha tắc tươi,18000,15
+79,Lẩu Thái hải sản,Lẩu vị sả riềng chua cay,280000,16
+79,Mực hấp gừng,Mực hấp gừng và hành,133000,17
+79,Hàu nướng phô mai,Hàu nướng phủ phô mai,100000,18
+79,Đậu hũ chiên sả,Đậu hũ chiên với sả băm,47000,19
+79,Sò điệp nướng mỡ hành,Sò điệp nướng hành và đậu phộng,105000,20
+79,Bạch tuộc nướng sa tế,Bạch tuộc nướng sa tế,139000,21
+79,Cá hấp cuốn rau,Cá hấp dùng với bánh tráng và rau,174000,22
+80,Mực nướng sa tế,Mực nướng sa tế cay nhẹ,109000,1
+80,Gà nướng muối ớt,Nửa con gà nướng muối ớt,159000,2
+80,Bò lúc lắc,Bò áp chảo với hành tây và ớt chuông,115000,3
+80,Lẩu Thái hải sản,Nồi lẩu chua cay cho nhóm nhỏ,249000,4
+80,Sườn nướng mật ong,Sườn nướng phết mật ong,139000,5
+80,Trà tắc,Trà tắc pha đá,19000,6
+80,Ba chỉ nướng sa tế,Ba chỉ heo ướp sa tế,95000,7
+80,Cơm chiên hải sản,Cơm chiên tôm mực,68000,8
+80,Bò nướng lá lốt,Bò cuốn lá lốt nướng,109000,9
+80,Rau muống xào tỏi,Rau muống xào tỏi,42000,10
+80,Hàu nướng mỡ hành,Hàu nướng hành lá,82000,11
+80,Gà hấp hành,Gà hấp hành và gừng,149000,12
+80,Gỏi xoài tôm,Xoài xanh trộn tôm,96000,13
+80,Nước ngọt lon,Một lon nước ngọt,17000,14
+80,Gà chiên nước mắm,Gà chiên áo nước mắm tỏi,95000,15
+80,Dồi sụn nướng,Dồi sụn nướng than,85000,16
+80,Khoai tây chiên,Khoai tây chiên giòn,37000,17
+80,Mì xào bò,Mì xào bò và rau cải,73000,18
+80,Lẩu bò,Nồi lẩu bò và rau,249000,19
+80,Đậu hũ chiên sả,Đậu hũ chiên với sả,41000,20
+80,Gỏi gà bắp cải,Gà xé trộn bắp cải và rau thơm,96000,21
+80,Ếch xào sả ớt,Ếch xào sả và ớt,103000,22
+80,Lẩu gà lá é,Nồi lẩu gà nấu lá é,211000,23
+80,Tôm nướng muối ớt,Tôm nướng muối ớt,143000,24

@@ -43,7 +43,7 @@ class CreateReviewRequest(BaseModel):
 
 
 def _get_active_model(conn) -> str:
-    row = conn.execute("SELECT value FROM app_state WHERE key = 'active_model'").fetchone()
+    row = conn.execute("SELECT value FROM settings WHERE key = 'active_model'").fetchone()
     if row and row["value"] in ml_service.models:
         return row["value"]
     return next(iter(ml_service.models))
@@ -77,6 +77,8 @@ def _compute_place_summary(place_row, reviews_rows) -> dict:
         "id": place_row["id"],
         "name": place_row["name"],
         "location": place_row["location"],
+        "address": place_row["address"],
+        "description": place_row["description"],
         "rating": avg_stars,
         "reviews": n,
         "positive": positive_pct,
@@ -195,7 +197,7 @@ def switch_model(req: SwitchModelRequest):
                 updates,
             )
         conn.execute(
-            "INSERT INTO app_state (key, value) VALUES ('active_model', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            "INSERT INTO settings (key, value) VALUES ('active_model', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
             (req.model_id,),
         )
         conn.commit()
@@ -311,12 +313,17 @@ def get_place_detail(place_id: int):
         if not place:
             raise HTTPException(status_code=404, detail="Không tìm thấy địa điểm.")
         reviews = conn.execute("SELECT * FROM reviews WHERE place_id = ? ORDER BY id DESC", (place_id,)).fetchall()
+        menu = conn.execute(
+            "SELECT id, name, description, price_vnd, sort_order, image FROM menu_items WHERE place_id = ? ORDER BY sort_order",
+            (place_id,),
+        ).fetchall()
         active_model = _get_active_model(conn)
     finally:
         conn.close()
     return {
         "place": _compute_place_summary(place, reviews),
         "reviews": [_format_review(r) for r in reviews],
+        "menu": [dict(item) for item in menu],
         "active_model": active_model,
     }
 

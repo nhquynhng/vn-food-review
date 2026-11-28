@@ -73,6 +73,19 @@
 .menu-row span {
   min-width: 0;
 }
+.menu-row-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.menu-item-image {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
 .menu-row b {
   display: block;
   font-size: 12px;

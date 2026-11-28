@@ -1,18 +1,19 @@
 import Icon from "../../../components/Icon";
 import Badge from "../../../components/Badge";
-import { places } from "../../../data/places";
-import { images } from "../../../data/places";
+import type { PlaceItem } from "../../../lib/models";
 
 export default function PlaceHero({
   place,
   reviewCount,
 }: {
-  place: (typeof places)[number];
+  place: PlaceItem;
   reviewCount: number;
 }) {
+  const hasCover = Boolean(place.image && place.image !== "/favicon.png");
+  const usesThumbnail = place.image.startsWith("/images/food/");
   return (
-    <section className="detail-hero card">
-      <img src={place.id === 1 ? images.hero : place.image} alt={place.name} />
+    <section className={`detail-hero card${usesThumbnail ? " detail-hero-thumbnail" : ""}`}>
+      {hasCover && <img src={place.image} alt={`Ảnh minh họa ${place.name}`} />}
       <div className="detail-overlay">
         <Badge sentiment={place.sentiment} />
         <h1>{place.name}</h1>

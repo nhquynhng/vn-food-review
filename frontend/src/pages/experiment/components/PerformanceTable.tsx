@@ -4,7 +4,7 @@ const columns = [
   ["accuracy", "Accuracy"], ["f1_macro", "Macro F1"], ["precision_macro", "Precision"],
   ["recall_macro", "Recall"], ["auc_ovr_macro", "AUC"], ["mae", "MAE"], ["mse", "MSE"],
   ["rmse", "RMSE"], ["train_seconds", "Train (s)"], ["cumulative_train_seconds", "Train Σ (s)"],
-  ["predict_seconds", "Predict (s)"], ["evaluation_seconds", "Eval (s)"],
+  ["predict_seconds", "Predict (s)"],
 ];
 
 export default function PerformanceTable({ models, split, selectedId, onSelect }: {
@@ -23,6 +23,6 @@ export default function PerformanceTable({ models, split, selectedId, onSelect }
           ? percent(model[`${split}_metrics`][key]) : decimal(model[`${split}_metrics`][key])}</td>)}
       </tr>)}</tbody>
     </table></div>
-    <p className="model-caption">Bấm tên model để xem chi tiết. Eval đã bao gồm Predict. MAE/MSE/RMSE đo trên nhãn one-hot và xác suất.</p>
+    <p className="model-caption">Bấm tên model để xem chi tiết. MAE/MSE/RMSE đo trên nhãn one-hot và xác suất.</p>
   </section>;
 }

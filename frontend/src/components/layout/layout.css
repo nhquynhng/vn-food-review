@@ -26,32 +26,11 @@
   text-align: left;
 }
 .logo-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: #0ea5e9;
-  color: #fff;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.logo-mark .sun {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #ffc928;
-  position: absolute;
-  right: 6px;
-  top: 6px;
-}
-.logo-mark .wave {
-  position: absolute;
-  font-size: 29px;
-  font-weight: 800;
-  left: 5px;
-  bottom: -3px;
-  transform: rotate(-8deg);
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 50px;
+  object-fit: contain;
 }
 .logo b {
   display: block;
@@ -113,37 +92,6 @@
   align-items: center;
   gap: 12px;
 }
-.quick-search {
-  width: 215px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0 13px;
-  border: 1px solid #dce7ed;
-  border-radius: 12px;
-  color: #8095a3;
-  background: #f8fafb;
-}
-.quick-search input {
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font-size: 14px;
-  color: #183047;
-}
-.avatar {
-  width: 40px;
-  height: 40px;
-  border: 3px solid #dff4fc;
-  background: #0ea5e9;
-  color: white;
-  font-weight: 800;
-  border-radius: 50%;
-  font-size: 14px;
-}
 .menu-button {
   display: none;
   border: 0;
@@ -169,9 +117,6 @@
 }
 
 @media (max-width: 1050px) {
-  .quick-search {
-    display: none;
-  }
   .nav-shell {
     gap: 20px;
   }

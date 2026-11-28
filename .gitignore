@@ -7,3 +7,7 @@ backend/data/*.db
 
 CLAUDE.md
 .pytest_cache/
+
+/frontend/public/images/archive (1)/
+/frontend/public/images/archive (1).zip
+/frontend/public/images/_inbox/
