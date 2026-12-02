@@ -1,3 +1,4 @@
+// Hiển thị mô tả, thông tin liên hệ, tiện ích và thực đơn của quán.
 import { useState } from "react";
 import Badge from "../../../components/Badge";
 import { places } from "../../../data/places";

@@ -1,3 +1,4 @@
+// Hiển thị tiêu đề và bộ lọc theo tỉnh, tên quán và thời gian.
 import Icon from "../../../components/Icon";
 import type { PlaceItem } from "../../../lib/models";
 import { provinces } from "../../../lib/vietnam-address";

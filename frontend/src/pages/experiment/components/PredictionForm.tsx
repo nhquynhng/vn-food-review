@@ -1,11 +1,15 @@
+// Nhập review để thử mô hình đang chọn và xem nhãn, xác suất, thời gian.
 import { useState, type FormEvent } from "react";
 import { api, percent, type ModelSummary, type PredictionResult } from "../../../lib/models";
+
+const sentimentNames = ["Tiêu cực", "Tích cực", "Trung lập"] as const;
 
 export default function PredictionForm({ model }: { model: ModelSummary }) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Gửi văn bản và ID mô hình đến API predictions rồi cập nhật kết quả hoặc lỗi.
   async function submit(event: FormEvent) {
     event.preventDefault(); setLoading(true); setError(""); setResult(null);
     try {
@@ -26,6 +30,11 @@ export default function PredictionForm({ model }: { model: ModelSummary }) {
       <textarea id="model-review" value={text} onChange={(e) => setText(e.target.value)} maxLength={5000} required rows={3} placeholder="Nhập cảm nhận về món ăn hoặc quán ăn…" />
       <button type="submit" className="primary-button" disabled={loading || !text.trim() || !model.inference_available}>{loading ? "Đang dự đoán…" : "Phân loại review"}</button></form>
     {error && <p role="alert">{error}</p>}
-    {result?.predictions.map((prediction, i) => <p key={i} role="status" className="prediction-result">Nhãn {prediction.label} · Điểm xác suất {percent(prediction.confidence)} · {result.prediction_seconds.toFixed(3)} giây</p>)}
+    {result?.predictions.map((prediction, i) => (
+      <p key={i} role="status" className="prediction-result">
+        <strong>{prediction.sentiment ?? sentimentNames[prediction.label] ?? "Không xác định"}</strong>
+        {` · Điểm xác suất ${percent(prediction.confidence)} · ${result.prediction_seconds.toFixed(3)} giây`}
+      </p>
+    ))}
   </section>;
 }

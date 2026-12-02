@@ -1,3 +1,4 @@
+// So sánh điểm sao trung bình giữa các tỉnh/thành.
 import type { DashboardData } from "../../../lib/models";
 
 export default function ProvinceChart({ provinces }: { provinces?: DashboardData["provinces"] }) {
@@ -7,18 +8,20 @@ export default function ProvinceChart({ provinces }: { provinces?: DashboardData
       <div className="card-title">
         <div>
           <span className="section-kicker">KHU VỰC</span>
-          <h2>Điểm trung bình theo tỉnh thành</h2>
+          <h2 id="province-chart-title">Điểm trung bình theo tỉnh thành</h2>
         </div>
       </div>
-      <div className="vertical-chart">
+      <ul className="province-chart" tabIndex={list.length ? 0 : undefined} aria-labelledby="province-chart-title">
         {list.map((prov) => (
-          <div key={prov.name}>
-            <b>{prov.avg_rating.toFixed(1)}</b>
-            <i style={{ height: `${Math.min(100, Math.round((prov.avg_rating / 5) * 100))}%` }} />
+          <li key={prov.name}>
             <span>{prov.name}</span>
-          </div>
+            <span className="province-track" aria-hidden="true">
+              <i style={{ width: `${Math.min(100, Math.max(0, (prov.avg_rating / 5) * 100))}%` }} />
+            </span>
+            <b>{prov.avg_rating.toFixed(1)}</b>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

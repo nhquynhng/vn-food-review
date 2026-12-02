@@ -1,9 +1,11 @@
+// Hiển thị nhóm lựa chọn địa phương, ngân sách, món, mục đích và cách xếp hạng.
 import type { ReactNode } from "react";
 import Icon from "../../../components/Icon";
 import { images } from "../../../data/places";
 import { defaultFilters } from "../../../lib/places";
 import { budgets, foods, priorities, purposes } from "../recommendations";
 
+// Dùng chung khung tiêu đề và nội dung cho từng nhóm lựa chọn.
 function PreferenceSection({
   step,
   title,

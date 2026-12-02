@@ -1,3 +1,4 @@
+// Hiển thị bản đồ MapLibre, điểm quán, cụm điểm và vị trí người dùng.
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -6,6 +7,7 @@ import type { PlaceItem } from "../lib/models";
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
+// Chọn màu theo cảm xúc. Quán thiếu đánh giá dùng màu xám.
 function markerColor(place: PlaceItem): string {
   if (place.popularity_level === "insufficient" || !place.reviews) return "#64748b";
   if (place.sentiment === "Tích cực") return "#22c55e";
@@ -13,6 +15,7 @@ function markerColor(place: PlaceItem): string {
   return "#ef4444";
 }
 
+// Trả tọa độ theo thứ tự kinh độ, vĩ độ mà MapLibre cần.
 function getLngLat(place: PlaceItem): [number, number] {
   return [place.longitude ?? 105.7876, place.latitude ?? 10.0342];
 }
@@ -43,6 +46,7 @@ export default function MapView({
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
   const lastIdsRef = useRef<string>("");
 
+  // Khởi tạo bản đồ, theo dõi mức zoom và giải phóng bản đồ khi component rời trang.
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
@@ -62,6 +66,7 @@ export default function MapView({
     };
   }, []);
 
+  // Vẽ lại điểm quán khi dữ liệu hoặc mức zoom đổi, gom các điểm gần nhau khi nhìn từ xa.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -199,11 +204,13 @@ export default function MapView({
     }
   }, [visiblePlaces, selected, setSelected, mode, onDetail, zoomLevel]);
 
+  // Đưa bản đồ đến quán được yêu cầu từ liên kết.
   useEffect(() => {
     if (focusLng == null || focusLat == null) return;
     mapRef.current?.flyTo({ center: [focusLng, focusLat], zoom: 14 });
   }, [focusPlaceId, focusLng, focusLat]);
 
+  // Điều chỉnh khung nhìn để thấy tất cả quán đang hiển thị.
   function fitAll() {
     const map = mapRef.current;
     if (!map || !visiblePlaces.length) return;
@@ -217,6 +224,7 @@ export default function MapView({
     setSelected(visiblePlaces[0].id);
   }
 
+  // Xin vị trí trình duyệt và lùi về điểm quán nếu không lấy được vị trí.
   function locateMe() {
     const map = mapRef.current;
     if (!map) return;

@@ -1,3 +1,4 @@
+// Chọn biểu tượng SVG theo tên và áp dụng kích thước được truyền vào.
 export default function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, React.ReactNode> = {
     search: (

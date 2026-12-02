@@ -1,3 +1,4 @@
+// Hiển thị ảnh bìa, tên và tóm tắt đánh giá ở đầu trang chi tiết.
 import Icon from "../../../components/Icon";
 import Badge from "../../../components/Badge";
 import type { PlaceItem } from "../../../lib/models";

@@ -1,3 +1,4 @@
+// Hiển thị số mô hình, quy ước nhãn và cách dùng tập validation/test.
 import type { ModelSummary } from "../../../lib/models";
 
 export default function ExperimentConclusion({ models }: { models: ModelSummary[] }) {

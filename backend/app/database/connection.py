@@ -1,3 +1,4 @@
+# Cung cấp kết nối SQLite và bảng nhật ký dự đoán cho bộ module tách riêng.
 from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path

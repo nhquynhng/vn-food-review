@@ -1,3 +1,4 @@
+// Tạo bộ lọc tìm quán và cập nhật khu vực theo tỉnh/thành đã chọn.
 import Icon from "../../../components/Icon";
 import { places as fallbackPlaces } from "../../../data/places";
 import type { PlaceItem } from "../../../lib/models";

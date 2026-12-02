@@ -1,9 +1,11 @@
+# Kiểm thử tích hợp API đang chạy bằng SQLite tạm.
 from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.app import db, main
 
 
+# Kiểm tra danh mục mô hình, dữ liệu quán, gửi review, đổi mô hình và số liệu dashboard.
 def test_full_api_flow(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(db, "DB_PATH", tmp_path / "test.db")
     db.init_db(main.ml_service)
@@ -25,6 +27,26 @@ def test_full_api_flow(tmp_path: Path, monkeypatch):
 
     ann_detail = client.get("/api/v1/models/ann").json()
     assert ann_detail["evaluations"]["test"]["confusion_matrix"] is not None
+
+    knn_detail = client.get("/api/v1/models/knn").json()
+    assert knn_detail["config"]["k"] == 11
+    assert knn_detail["cross_validation"]["folds"] == 10
+    for split, accuracy, sample_count in (
+        ("validation", 0.7636808315499847, 3271),
+        ("test", 0.7484718826405868, 3272),
+    ):
+        evaluation = knn_detail["evaluations"][split]
+        assert evaluation["metrics"]["accuracy"] == accuracy
+        assert sum(map(sum, evaluation["confusion_matrix"])) == sample_count
+        artifact = evaluation["artifacts"]["confusion_matrix.png"]
+        assert artifact == f"/api/v1/artifacts/knn/result_20261203/{split}/confusion_matrix.png"
+        assert client.get(artifact).status_code == 200
+    assert client.get("/api/v1/artifacts/knn/result_20261202/test/metrics.json").status_code == 404
+    knn_prediction = client.post(
+        "/api/v1/predictions", json={"model_ids": ["knn"], "texts": ["Món ăn rất ngon, phục vụ nhiệt tình!"]}
+    ).json()["results"][0]
+    assert knn_prediction["error"] is None
+    assert knn_prediction["predictions"][0]["label"] in knn_detail["labels"]
 
     places = client.get("/api/v1/places").json()
     assert len(places) == 6
@@ -76,3 +98,8 @@ def test_full_api_flow(tmp_path: Path, monkeypatch):
 
     dash_p1 = client.get("/api/v1/analytics/dashboard", params={"place_id": 1}).json()
     assert dash_p1["kpis"]["total_reviews"] == 7
+
+    knn_switch = client.post("/api/v1/models/switch", json={"model_id": "knn"})
+    assert knn_switch.status_code == 200
+    assert knn_switch.json()["active_model"] == "knn"
+    assert knn_switch.json()["updated_reviews"] == 37

@@ -1,3 +1,4 @@
+/* Tạo kiểu nút quay lại và các cột nội dung trên trang chi tiết. */
 .detail-back {
   position: fixed;
   z-index: 35;

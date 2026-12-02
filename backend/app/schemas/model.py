@@ -1,3 +1,4 @@
+# Khai báo kiểu dữ liệu cho danh mục, chỉ số và báo cáo mô hình của router tách riêng.
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict

@@ -1,3 +1,4 @@
+# Nạp pipeline đã huấn luyện, đọc báo cáo và dự đoán cảm xúc cho API đang chạy.
 from __future__ import annotations
 
 import csv
@@ -36,24 +37,28 @@ MODEL_SPECS = {
         "file": "model.joblib",
     },
     "knn": {
-        "name": "KNN (TF-IDF)",
+        "name": "KNN (TF-IDF, k=11)",
         "family": "knn",
+        "directory": "knn/result_20261203",
         "file": "model.joblib",
     },
 }
 
 
+# Chuẩn hóa Unicode NFC, chuyển chữ thường và gộp khoảng trắng trước khi dự đoán.
 def clean_text(text: str) -> str:
     text = unicodedata.normalize("NFC", text).lower()
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Đọc báo cáo JSON, trả dict rỗng nếu file chưa có.
 def _read_json(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Đếm cặp nhãn thật và nhãn dự đoán từ CSV để tạo ma trận nhầm lẫn.
 def _read_confusion_from_predictions(csv_path: Path, labels: list[int]) -> list[list[int]] | None:
     if not csv_path.exists():
         return None
@@ -73,6 +78,7 @@ def _read_confusion_from_predictions(csv_path: Path, labels: list[int]) -> list[
     return matrix if sum(sum(r) for r in matrix) > 0 else None
 
 
+# Đưa các tên chỉ số và tên trường thời gian về định dạng thống nhất.
 def _normalize_metrics(raw: dict[str, Any]) -> dict[str, float | None]:
     if not raw:
         return {}
@@ -92,10 +98,11 @@ def _normalize_metrics(raw: dict[str, Any]) -> dict[str, float | None]:
     }
 
 
+# Gom chỉ số, ma trận nhầm lẫn và đường dẫn báo cáo theo tập validation hoặc test.
 def _load_split_eval(model_id: str, model_dir: Path, split: str, labels: list[int], fallback_metrics: dict[str, Any]) -> dict[str, Any]:
     split_dir = model_dir / split
     metrics = _normalize_metrics(_read_json(split_dir / "metrics.json"))
-    if not metrics and split == "test":
+    if not metrics:
         metrics = _normalize_metrics(fallback_metrics)
 
     report = _read_json(split_dir / "classification_report.json")
@@ -107,16 +114,17 @@ def _load_split_eval(model_id: str, model_dir: Path, split: str, labels: list[in
 
     cm = _read_confusion_from_predictions(split_dir / "predictions.csv", labels)
     artifacts: dict[str, str] = {}
+    artifact_base = f"/api/v1/artifacts/{model_dir.relative_to(MODEL_ROOT).as_posix()}"
     if split_dir.exists():
         for fname in ("confusion_matrix.png", "per_label_scores.png", "metrics.json", "errors.csv"):
             if (split_dir / fname).exists():
-                artifacts[fname] = f"/api/v1/artifacts/{model_id}/{split}/{fname}"
+                artifacts[fname] = f"{artifact_base}/{split}/{fname}"
     elif split == "test":
         spec = MODEL_SPECS[model_id]
         for key in ("cm_image", "metrics_file"):
             fname = spec.get(key)
             if fname and (model_dir / fname).exists():
-                artifacts[fname] = f"/api/v1/artifacts/{model_id}/{fname}"
+                artifacts[fname] = f"{artifact_base}/{fname}"
 
     sample_count = sum(int(v.get("support", 0)) for v in per_label.values()) or None
     return {
@@ -136,9 +144,14 @@ class MLService:
         self.issues: list[str] = []
         self._load_all()
 
+    # Nạp pipeline theo MODEL_SPECS, gom báo cáo và ghi lại lỗi khi không nạp được.
     def _load_all(self) -> None:
         for model_id, spec in MODEL_SPECS.items():
+<<<<<<< HEAD
             model_dir = (MODEL_ROOT / model_id).resolve()
+=======
+            model_dir = MODEL_ROOT / spec.get("directory", model_id)
+>>>>>>> 077b421a (fix UI)
             model_path = model_dir / spec["file"]
             if not model_path.exists():
                 self.issues.append(f"Thiếu file model {model_id}: {model_path.name}")
@@ -155,7 +168,7 @@ class MLService:
             metrics_json = _read_json(model_dir / spec["metrics_file"]) if "metrics_file" in spec else {}
             labels = [int(x) for x in meta.get("labels", [0, 1, 2])]
 
-            val_eval = _load_split_eval(model_id, model_dir, "validation", labels, {})
+            val_eval = _load_split_eval(model_id, model_dir, "validation", labels, meta.get("validation_metrics") or {})
             test_eval = _load_split_eval(model_id, model_dir, "test", labels, meta.get("test_metrics") or metrics_json)
 
             val_metrics = _normalize_metrics(meta.get("validation_metrics", {})) or val_eval["metrics"]
@@ -189,6 +202,7 @@ class MLService:
             self.summaries[model_id] = summary
             self.details[model_id] = {
                 **summary,
+                "cross_validation": meta.get("cross_validation"),
                 "evaluations": {
                     "validation": val_eval,
                     "test": test_eval,
@@ -196,6 +210,7 @@ class MLService:
                 "history": history,
             }
 
+    # Dùng predict_proba, chọn nhãn có xác suất lớn nhất và đổi mã nhãn thành tên cảm xúc.
     def predict(self, model_id: str, texts: list[str]) -> list[dict[str, Any]]:
         if model_id not in self.models:
             raise KeyError(f"Không tìm thấy model '{model_id}'")
@@ -217,6 +232,7 @@ class MLService:
             )
         return results
 
+    # Đo thời gian dự đoán và đóng gói kết quả theo từng mô hình.
     def predict_timed(self, model_id: str, texts: list[str]) -> dict[str, Any]:
         t0 = time.perf_counter()
         preds = self.predict(model_id, texts)

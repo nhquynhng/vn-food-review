@@ -1,3 +1,4 @@
+// Khai báo các lựa chọn và thuật toán lọc, xếp hạng gợi ý quán.
 import type { PlaceItem } from "../../lib/models";
 
 export const budgets = [
@@ -97,6 +98,7 @@ export const priorities = [
   },
 ];
 
+// Tách mức giá thấp nhất và cao nhất từ chuỗi giá, hỗ trợ hậu tố k.
 export function priceRange(price: string): [number, number] | null {
   const amounts = [...price.matchAll(/(\d+(?:[.,]\d{3})*)\s*(k|₫|đ|vnd)?/gi)].map(
     (match) => Number(match[1].replace(/[.,]/g, "")) * (match[2]?.toLowerCase() === "k" ? 1000 : 1),
@@ -104,17 +106,20 @@ export function priceRange(price: string): [number, number] | null {
   return amounts.length ? [Math.min(...amounts), Math.max(...amounts)] : null;
 }
 
+// Tìm nhóm món đã chọn xuất hiện trong tên, mô tả, loại hoặc thẻ của quán.
 export function matchingFoods(place: PlaceItem, selections: number[]) {
   const text = [place.category, place.name, place.description, place.tags].join(" ").toLowerCase();
   return selections.map((index) => foods[index]).filter((food) => food.pattern.test(text));
 }
 
+// Tách khu vực từ tên địa phương hoặc dò trong địa chỉ chi tiết.
 export function placeArea(place: PlaceItem) {
   if (place.location.includes(",")) return place.location.split(",")[0].trim();
   const segment = place.address?.match(/(?:^|,\s*)(?:khu vực|phường|xã|quận|huyện)\s+([^,·]+)/iu);
   return segment?.[1].trim() ?? "";
 }
 
+// Lọc theo khoảng giá giao nhau, nhóm món và mục đích rồi xếp hạng hoặc trộn ngẫu nhiên.
 export function rankRecommendations(
   places: PlaceItem[],
   criteria: { min: number; max: number; foods: number[]; purpose: string; priority: string },
@@ -138,6 +143,7 @@ export function rankRecommendations(
     }
     return candidates;
   }
+  // Chấm theo sao, điểm yêu thích hoặc trung bình hai điểm sau khi đưa về thang 100.
   const score = (place: PlaceItem) => {
     const popularity =
       place.popularity_level === "insufficient" ? 0 : (place.popularity_score ?? place.positive);

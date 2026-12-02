@@ -1,3 +1,4 @@
+// Hiển thị phần giới thiệu của trang thực nghiệm mô hình.
 import Icon from "../../../components/Icon";
 
 export default function ExperimentHero() {

@@ -1,3 +1,4 @@
+/* Tạo kiểu header, logo, điều hướng và footer dùng chung. */
 .header {
   height: 76px;
   background: rgba(255, 255, 255, 0.94);
@@ -86,39 +87,9 @@
 .nav button.active::after {
   transform: scaleX(1);
 }
-.header-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.quick-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 10px;
-  border: 1px solid #dce7ed;
-  border-radius: 12px;
-  background: #f8fafb;
-  color: #526b7b;
-  font-size: 12px;
-  width: clamp(8rem, 15vw, 13.5rem);
-}
-.quick-search input {
-  min-width: 0;
-  width: 100%;
-}
-.quick-search button {
-  display: grid;
-  padding: 4px;
-}
-@media (max-width: 1080px) {
-  .quick-search {
-    display: none;
-  }
-}
 .menu-button {
   display: none;
+  margin-left: auto;
   border: 0;
   background: transparent;
   color: #183047;

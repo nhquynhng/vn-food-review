@@ -1,3 +1,4 @@
+# Liệt kê thư viện để chạy API và nạp các pipeline học máy.
 fastapi>=0.115.0
 uvicorn>=0.30.6
 scikit-learn>=1.6.0

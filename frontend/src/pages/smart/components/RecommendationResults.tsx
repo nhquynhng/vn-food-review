@@ -1,3 +1,4 @@
+// Hiển thị các quán được gợi ý với liên kết xem chi tiết hoặc mở bản đồ.
 import Icon from "../../../components/Icon";
 import type { PlaceItem } from "../../../lib/models";
 import { matchingFoods } from "../recommendations";

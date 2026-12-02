@@ -1,3 +1,4 @@
+// Hiển thị thẻ quán với ảnh, thông tin nổi bật và thao tác mở chi tiết.
 import Icon from "../../../components/Icon";
 import Badge from "../../../components/Badge";
 import { places } from "../../../data/places";

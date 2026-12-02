@@ -1,3 +1,4 @@
+# Chứa test cho bộ dự đoán tách riêng, gồm test gọi create_app từ kiến trúc cũ.
 """Kiểm tra prediction_service, router predict, preprocessing và database connection."""
 import importlib.metadata
 import json
@@ -17,6 +18,7 @@ from app.utils.preprocessing import normalize_text, preprocess_texts
 
 
 class PredictModuleTests(unittest.TestCase):
+    # Tạo checkpoint Naive Bayes nhỏ trong thư mục tạm để kiểm thử.
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -44,6 +46,7 @@ class PredictModuleTests(unittest.TestCase):
         (folder / "metadata.json").write_text(json.dumps(info), encoding="utf-8")
         self.model_id = folder.name
 
+    # Kiểm tra chuẩn hóa tiếng Việt, khoảng trắng và lỗi khi review rỗng.
     def test_preprocessing_normalizes_unicode_and_whitespace(self):
         decomposed = "Mo\u0301n   a\u0306n   ngon\n\tnhie\u0302\u0300u"
         self.assertEqual(normalize_text(decomposed), "Món ăn ngon nhiều")
@@ -51,6 +54,7 @@ class PredictModuleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             preprocess_texts(["   \t\n "])
 
+    # Kiểm tra dự đoán hàng loạt, gộp ID mô hình trùng và tổng xác suất.
     def test_predict_endpoint_handles_normalized_text_and_deduplicates_models(self):
         with TestClient(create_app(self.root)) as client:
             health = client.get("/api/v1/health")
@@ -75,6 +79,7 @@ class PredictModuleTests(unittest.TestCase):
                 self.assertIn(item["label"], [0, 1, 2])
                 self.assertAlmostEqual(sum(item["probabilities"].values()), 1.0, places=5)
 
+    # Kiểm tra tạo bảng nhật ký, ghi và đọc kết quả dự đoán.
     def test_sqlite_connection_and_init_db(self):
         db_file = self.root / "test.db"
         db_url = f"sqlite:///{db_file.as_posix()}"

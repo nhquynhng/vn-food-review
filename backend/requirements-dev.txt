@@ -1,3 +1,4 @@
+# Nạp phụ thuộc chạy ứng dụng và thêm thư viện kiểm thử API.
 -r requirements.txt
 httpx==0.28.1
 pytest==8.4.2

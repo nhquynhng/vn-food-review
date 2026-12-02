@@ -1,3 +1,4 @@
+// Nhóm các bình luận tích cực và tiêu cực theo chủ đề để xem minh chứng.
 import { useEffect, useRef, useState } from "react";
 import Icon from "../../../components/Icon";
 import { api, type PlaceItem } from "../../../lib/models";
@@ -33,6 +34,7 @@ export default function ReviewInsights({
   const place = places.find((item) => item.id === selectedId) ?? places[0];
   const placeId = place?.id;
 
+  // Lấy bình luận của quán đang chọn và hủy request khi chọn quán khác.
   useEffect(() => {
     if (placeId == null) return;
     const controller = new AbortController();
@@ -45,11 +47,13 @@ export default function ReviewInsights({
   }, [placeId]);
 
   const reviews = result?.id === placeId ? result?.reviews : undefined;
+  // Chỉ thống kê bình luận từ ngày bắt đầu đang lọc trên dashboard.
   const inPeriod = dateFrom
     ? reviews?.filter((review) => review.created_at && review.created_at >= dateFrom)
     : reviews;
   const visibleTopics =
     category === "Tất cả" ? topics : topics.filter(({ name }) => name === category);
+  // Mở hộp thoại chứa bình luận minh chứng khi người dùng chọn một chủ đề.
   useEffect(() => {
     if (evidence) dialog.current?.showModal();
   }, [evidence]);
@@ -96,6 +100,7 @@ export default function ReviewInsights({
             <div className={`topic-column ${sentiment.className}`} key={sentiment.name}>
               <h3>{sentiment.title}</h3>
               {visibleTopics.map(({ name, pattern }) => {
+                // Dò từ khóa chủ đề trong bình luận đã được mô hình gắn nhãn cảm xúc.
                 const matches = inPeriod.filter(
                   (review) => review.sentiment === sentiment.name && pattern.test(review.content),
                 );

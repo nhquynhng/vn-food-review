@@ -1,3 +1,4 @@
+// Kết hợp tìm kiếm, bản đồ, bảng quán đang chọn và danh sách quán nổi bật.
 import { useEffect, useMemo, useState } from "react";
 import Icon from "../../components/Icon";
 import MapView from "../../components/MapView";
@@ -30,9 +31,11 @@ export default function ExplorePage({
 }) {
   const [selected, setSelected] = useState(mapPlaceId ?? 1);
   const [sort, setSort] = useState("Điểm cao nhất");
+  // Dùng chung kết quả lọc cho bản đồ và danh sách. Khối nổi bật lấy 4 quán đầu sau khi sắp xếp.
   const matching = useMemo(() => filterPlaces(placesList, filters), [placesList, filters]);
   const place = matching.find((p) => p.id === selected) || matching[0];
   const visible = useMemo(() => sortPlaces(matching, sort).slice(0, 4), [matching, sort]);
+  // Chọn đúng quán và cuộn tới bản đồ khi mở từ trang gợi ý.
   useEffect(() => {
     if (!mapPlaceId) return;
     setSelected(mapPlaceId);

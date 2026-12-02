@@ -1,0 +1,82 @@
+{
+  "model": "knn",
+  "config": {
+    "k": 11
+  },
+  "labels": [
+    0,
+    1,
+    2
+  ],
+  "seed": 42,
+  "python": "3.13.18",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "dataset_rows": {
+    "train": 26170,
+    "validation": 3271,
+    "test": 3272
+  },
+  "cross_validation": {
+    "folds": 10,
+    "strategy": "StratifiedGroupKFold",
+    "rows": 29441,
+    "validation_source": "Out-of-fold predictions for the original validation split"
+  },
+  "final_fit_rows": 29441,
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC; null if a class is missing",
+    "mae": "Mean absolute one-hot target/probability error across all samples/classes",
+    "mse": "Mean squared one-hot target/probability error across all samples/classes",
+    "rmse": "Square root of mse",
+    "train_seconds": "Wall time of the final KNN fit, excluding preprocessing/evaluation/export",
+    "cumulative_train_seconds": "Total KNN fit time across all folds and the final refit for this k",
+    "predict_seconds": "Batch predict_proba wall time on test or summed across folds for validation",
+    "evaluation_seconds": "Recorded prediction time plus report metric computation, excluding file/plot export"
+  },
+  "train_seconds": 0.007743380999954752,
+  "cumulative_train_seconds": 0.10847365699964939,
+  "evaluation_complete": true,
+  "validation_metrics": {
+    "accuracy": 0.7636808315499847,
+    "precision_macro": 0.7540963051887423,
+    "recall_macro": 0.6245290858038764,
+    "f1_macro": 0.6492887286179381,
+    "auc_ovr_macro": 0.8685954545895357,
+    "mae": 0.21229771968206865,
+    "mse": 0.11367121034703968,
+    "rmse": 0.33715161329443416,
+    "train_seconds": 0.007743380999954752,
+    "cumulative_train_seconds": 0.10847365699964939,
+    "predict_seconds": 48.752390130999856,
+    "evaluation_seconds": 48.77331583499995
+  },
+  "test_metrics": {
+    "accuracy": 0.7484718826405868,
+    "precision_macro": 0.730119326579255,
+    "recall_macro": 0.6078921396082043,
+    "f1_macro": 0.6338065101909117,
+    "auc_ovr_macro": 0.8667253985030999,
+    "mae": 0.2136130174872142,
+    "mse": 0.11468751613356225,
+    "rmse": 0.3386554534236268,
+    "train_seconds": 0.007743380999954752,
+    "cumulative_train_seconds": 0.10847365699964939,
+    "predict_seconds": 6.527847492000092,
+    "evaluation_seconds": 6.556371470000158
+  }
+}

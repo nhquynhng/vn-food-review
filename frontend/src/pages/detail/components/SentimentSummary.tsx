@@ -1,3 +1,4 @@
+// Hiển thị tỷ lệ cảm xúc và mức yêu thích tổng hợp của quán.
 import type { PlaceItem } from "../../../lib/models";
 
 export default function SentimentSummary({ place }: { place: PlaceItem }) {

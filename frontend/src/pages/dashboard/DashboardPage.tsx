@@ -1,3 +1,4 @@
+// Gọi API số liệu theo bộ lọc và kết nối các biểu đồ trên dashboard.
 import { useEffect, useState } from "react";
 import { api, type DashboardData, type PlaceItem } from "../../lib/models";
 import DashboardHeader from "./components/DashboardHeader";
@@ -9,6 +10,7 @@ import SummaryCards from "./components/SummaryCards";
 import ReviewInsights from "./components/ReviewInsights";
 import { defaultFilters, filterPlaces } from "../../lib/places";
 
+// Tính ngày bắt đầu theo khoảng thời gian đã chọn để gửi vào API.
 function dateFromMonths(months: number): string {
   if (!months) return "";
   const d = new Date();
@@ -30,12 +32,14 @@ export default function DashboardPage({ onDetail }: { onDetail: (id: number) => 
     query,
   });
 
+  // Tải danh sách quán cho bộ lọc và khối phân tích bình luận.
   useEffect(() => {
     api<PlaceItem[]>("/places")
       .then(setPlaces)
       .catch(() => {});
   }, []);
 
+  // Gửi bộ lọc vào API dashboard, hủy request cũ khi tiêu chí thay đổi.
   useEffect(() => {
     const controller = new AbortController();
     const params = new URLSearchParams();

@@ -1,3 +1,4 @@
+# Điều phối dự đoán cho router tách riêng, xử lý lỗi theo từng mô hình.
 import logging
 from time import perf_counter
 
@@ -18,6 +19,7 @@ class PredictionService:
     def __init__(self, store: ModelRegistry):
         self.store = store
 
+    # Bỏ ID trùng, làm sạch review rồi dự đoán và đo thời gian cho từng mô hình.
     def predict(self, model_ids: list[str], texts: list[str]) -> PredictionResponse:
         unique_model_ids = list(dict.fromkeys(model_ids))
         for model_id in unique_model_ids:

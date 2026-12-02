@@ -1,3 +1,4 @@
+// Vẽ biểu đồ cột để so sánh các chỉ số giữa mô hình.
 import { percent, type ModelSummary, type Split } from "../../../lib/models";
 
 export default function ComparisonChart({ models, split }: { models: ModelSummary[]; split: Split }) {

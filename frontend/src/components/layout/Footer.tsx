@@ -1,3 +1,4 @@
+// Hiển thị chân trang và nút quay về trang khám phá.
 import Logo from "./Logo";
 
 export default function Footer({ onHome }: { onHome: () => void }) {

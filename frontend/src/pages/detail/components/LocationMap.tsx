@@ -1,3 +1,4 @@
+// Hiển thị địa chỉ quán, bản đồ thu nhỏ và nút mở bản đồ lớn.
 import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";

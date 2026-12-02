@@ -1,6 +1,10 @@
+// Hiển thị đánh giá của quán và lọc danh sách theo số sao hoặc cảm xúc.
 import { useState } from "react";
+import Badge from "../../../components/Badge";
 import Icon from "../../../components/Icon";
 import type { Review } from "../lib/reviews";
+
+const reviewSentiments = ["Tích cực", "Trung lập", "Tiêu cực"] as const;
 
 export default function ReviewsSection({
   submittedReviews,
@@ -49,7 +53,7 @@ export default function ReviewsSection({
             {value} <span>★</span>
           </button>
         ))}
-        {["Tích cực", "Trung lập", "Tiêu cực"].map((label) => (
+        {reviewSentiments.map((label) => (
           <button
             key={label}
             className={sentimentFilter === label ? "active" : ""}
@@ -62,22 +66,24 @@ export default function ReviewsSection({
           </button>
         ))}
       </div>
-      {visibleReviews.map((review, index) => (
-        <article className="review" key={`${review.name}-${index}`}>
-          <span className="review-avatar">{review.initials}</span>
-          <div>
-            <header>
-              <b>{review.name}</b>
-              <span>
-                ★ {review.stars}.0
-                {review.sentiment ? ` · ${review.sentiment}` : ""}
-              </span>
-            </header>
-            <small>{review.date}</small>
-            <p>{review.content}</p>
-          </div>
-        </article>
-      ))}
+      {visibleReviews.map((review, index) => {
+        const sentiment = reviewSentiments.find((label) => label === review.sentiment);
+
+        return (
+          <article className="review" key={`${review.name}-${index}`}>
+            <span className="review-avatar">{review.initials}</span>
+            <div>
+              <header>
+                <b>{review.name}</b>
+                <span className="review-stars">★ {review.stars}.0</span>
+                {sentiment && <Badge sentiment={sentiment} />}
+              </header>
+              <small>{review.date}</small>
+              <p>{review.content}</p>
+            </div>
+          </article>
+        );
+      })}
       {!visibleReviews.length && (
         <div className="reviews-empty">Chưa có đánh giá {reviewFilter} sao.</div>
       )}

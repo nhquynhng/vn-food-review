@@ -1,3 +1,4 @@
+// Hiển thị ma trận nhầm lẫn với hàng là nhãn thật và cột là nhãn dự đoán.
 import { Fragment } from "react";
 import { artifactUrl, decimal, type ModelDetail, type ModelSummary, type Split } from "../../../lib/models";
 
@@ -9,6 +10,7 @@ export default function ConfusionMatrix({ detail, models, split, selectedId, onS
   const matrix = evaluation?.confusion_matrix;
   const cmImageKey = Object.keys(evaluation?.artifacts ?? {}).find((k) => k.endsWith("confusion_matrix.png"));
   const cmImageUrl = cmImageKey ? evaluation?.artifacts[cmImageKey] : null;
+  const cvFolds = detail?.cross_validation?.folds;
   const max = Math.max(1, ...(matrix?.flat() ?? []));
   return <section className="card matrix-card">
     <div className="card-title"><div><span className="section-kicker">CONFUSION MATRIX</span><h2>Chi tiết dự đoán theo lớp</h2></div>
@@ -16,7 +18,10 @@ export default function ConfusionMatrix({ detail, models, split, selectedId, onS
         {models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
       </select></div>
     {loading ? <p role="status">Đang tải báo cáo…</p> : error ? <p role="alert">{error}</p> : !detail || (!matrix && !cmImageUrl) ? <p>Checkpoint chưa có dữ liệu confusion matrix.</p> : <>
-      <p className="model-caption">{detail.id} · {evaluation?.sample_count ? `${evaluation.sample_count.toLocaleString("vi-VN")} review · ` : ""}{split}</p>
+      <p className="model-caption">
+        {detail.id} · {evaluation?.sample_count ? `${evaluation.sample_count.toLocaleString("vi-VN")} review · ` : ""}{split}
+        {split === "validation" && cvFolds ? ` · Dự đoán ngoài fold (${cvFolds}-fold)` : ""}
+      </p>
       {cmImageUrl ? <img src={artifactUrl(cmImageUrl)} alt={`Confusion matrix ${detail.name} (${split})`} style={{ width: "100%", maxWidth: 460, borderRadius: 12, margin: "8px auto", display: "block" }} />
         : matrix ? <div className="matrix-layout"><div className="axis-y">Nhãn thực tế</div>
         <div className="matrix" style={{ gridTemplateColumns: `70px repeat(${detail.labels.length}, minmax(0, 1fr))` }}>

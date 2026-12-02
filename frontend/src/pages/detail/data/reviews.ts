@@ -1,3 +1,4 @@
+// Chứa danh sách review mẫu để trang chi tiết có dữ liệu dự phòng.
 export const demoReviews = [
   {
     initials: "MA",

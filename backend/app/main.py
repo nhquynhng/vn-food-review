@@ -1,3 +1,4 @@
+# Điểm vào FastAPI đang chạy, đăng ký API cho quán, đánh giá, mô hình và dashboard.
 from __future__ import annotations
 
 import time
@@ -15,6 +16,7 @@ from .ml_service import MODEL_ROOT, MLService
 
 VN_TZ = timezone(timedelta(hours=7))
 
+# Tạo ứng dụng và bật CORS để frontend có thể gọi API từ origin khác.
 app = FastAPI(title="FoodInsight VN API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
@@ -23,6 +25,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Nạp mô hình trước khi khởi tạo SQLite vì dữ liệu mẫu cần được gắn nhãn.
 ml_service = MLService()
 init_db(ml_service)
 
@@ -36,12 +39,14 @@ class SwitchModelRequest(BaseModel):
     model_id: str
 
 
+# Kiểm tra tên, độ dài nội dung và số sao ngay khi nhận request.
 class CreateReviewRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=80)
     stars: int = Field(..., ge=1, le=5)
     content: str = Field(..., min_length=10, max_length=2000)
 
 
+# Đọc mô hình đang dùng từ SQLite, lấy mô hình đã nạp đầu tiên nếu cấu hình cũ không hợp lệ.
 def _get_active_model(conn) -> str:
     row = conn.execute("SELECT value FROM settings WHERE key = 'active_model'").fetchone()
     if row and row["value"] in ml_service.models:
@@ -49,17 +54,20 @@ def _get_active_model(conn) -> str:
     return next(iter(ml_service.models))
 
 
+# Tính sao trung bình, tỷ lệ từng cảm xúc và mức độ yêu thích của quán.
 def _compute_place_summary(place_row, reviews_rows) -> dict:
     n = len(reviews_rows)
     pos = sum(1 for r in reviews_rows if r["sentiment"] == "Tích cực")
     neu = sum(1 for r in reviews_rows if r["sentiment"] == "Trung lập")
     neg = sum(1 for r in reviews_rows if r["sentiment"] == "Tiêu cực")
     avg_stars = round(sum(r["stars"] for r in reviews_rows) / n, 1) if n else 0.0
+    # Thêm 5 lượt trung lập giả định để điểm của quán ít đánh giá bớt cực đoan.
     score = round(100.0 * (pos + 0.5 * neu + 2.5) / (n + 5.0), 1)
     positive_pct = round(100.0 * pos / n) if n else 0
     neutral_pct = round(100.0 * neu / n) if n else 0
     negative_pct = max(0, 100 - positive_pct - neutral_pct) if n else 0
 
+    # Từ 5 đánh giá mới xếp mức yêu thích theo ngưỡng điểm 40 và 65.
     if n < 5:
         level = "insufficient"
         sentiment_label = "Trung lập"
@@ -101,12 +109,14 @@ def _compute_place_summary(place_row, reviews_rows) -> dict:
     }
 
 
+# Bỏ dấu và chuyển chữ thường để tìm kiếm tiếng Việt dễ hơn.
 def _norm_text(value: str) -> str:
     nfd = unicodedata.normalize("NFD", value)
     stripped = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
     return stripped.replace("đ", "d").replace("Đ", "D").lower().strip()
 
 
+# Bỏ tiền tố tỉnh/thành phố và thống nhất cách viết tên TP.HCM.
 def _norm_city(value: str) -> str:
     n = _norm_text(value)
     for prefix in ("thanh pho ", "tinh ", "tp. ", "tp "):
@@ -115,6 +125,7 @@ def _norm_city(value: str) -> str:
     return "ho chi minh" if n in {"hcm", "tp.hcm"} else n
 
 
+# Đổi ngày sang dạng ngày/tháng/năm và chuẩn hóa dữ liệu review để trả cho frontend.
 def _format_review(r) -> dict:
     parts = r["created_at"].split("-")
     date_vn = f"{parts[2]}/{parts[1]}/{parts[0]}" if len(parts) == 3 else r["created_at"]
@@ -133,6 +144,7 @@ def _format_review(r) -> dict:
     }
 
 
+# Kiểm tra API hoạt động và trả mô hình đang dùng cùng các mô hình đã nạp.
 @app.get("/api/v1/health")
 def health():
     conn = get_conn()
@@ -143,6 +155,7 @@ def health():
     return {"status": "ok", "active_model": active, "loaded_models": list(ml_service.models.keys())}
 
 
+# Trả danh sách mô hình, nhóm thuật toán và lỗi nạp nếu có.
 @app.get("/api/v1/models")
 def list_models():
     conn = get_conn()
@@ -155,6 +168,7 @@ def list_models():
     return {"models": models, "families": families, "issues": ml_service.issues, "active_model": active}
 
 
+# Trả cấu hình và kết quả đánh giá của một mô hình theo ID.
 @app.get("/api/v1/models/{model_id}")
 def get_model_detail(model_id: str):
     if model_id not in ml_service.details:
@@ -162,6 +176,7 @@ def get_model_detail(model_id: str):
     return ml_service.details[model_id]
 
 
+# Dự đoán lại mọi review bằng mô hình mới, rồi lưu nhãn và lựa chọn mô hình trong cùng giao dịch.
 @app.post("/api/v1/models/switch")
 def switch_model(req: SwitchModelRequest):
     if req.model_id not in ml_service.models:
@@ -216,6 +231,7 @@ def switch_model(req: SwitchModelRequest):
     }
 
 
+# Chạy thử các mô hình được chọn trên nội dung nhập vào và trả kết quả theo từng mô hình.
 @app.post("/api/v1/predictions")
 def predict(req: PredictionRequest):
     texts = [t.strip() for t in req.texts if t.strip()]
@@ -230,6 +246,7 @@ def predict(req: PredictionRequest):
     return {"results": results}
 
 
+# Trả file báo cáo hoặc ảnh đánh giá từ thư mục kết quả mô hình.
 @app.get("/api/v1/artifacts/{model_id}/{file_path:path}")
 def get_artifact(model_id: str, file_path: str):
     base = (MODEL_ROOT / model_id).resolve()
@@ -239,6 +256,7 @@ def get_artifact(model_id: str, file_path: str):
     return FileResponse(target)
 
 
+# Gom review theo quán, tính thống kê, rồi lọc và sắp xếp danh sách theo tham số.
 @app.get("/api/v1/places")
 def list_places(
     q: str = Query(default=""),
@@ -277,6 +295,7 @@ def list_places(
     return items
 
 
+# Lọc đánh giá theo số sao hoặc cảm xúc và phân trang bằng limit/offset.
 @app.get("/api/v1/places/{place_id}/reviews")
 def list_place_reviews(
     place_id: int,
@@ -309,6 +328,7 @@ def list_place_reviews(
     return {"total": total, "items": [_format_review(r) for r in rows]}
 
 
+# Lấy thông tin quán, thực đơn, đánh giá và mô hình đang dùng.
 @app.get("/api/v1/places/{place_id}")
 def get_place_detail(place_id: int):
     conn = get_conn()
@@ -332,6 +352,7 @@ def get_place_detail(place_id: int):
     }
 
 
+# Dùng mô hình hiện tại gắn nhãn nội dung, lưu review và tính lại thống kê quán.
 @app.post("/api/v1/places/{place_id}/reviews")
 def create_review(place_id: int, req: CreateReviewRequest):
     name = req.name.strip()
@@ -368,6 +389,7 @@ def create_review(place_id: int, req: CreateReviewRequest):
     }
 
 
+# Lọc theo quán, tỉnh, từ khóa hoặc ngày và tổng hợp số liệu cho dashboard.
 @app.get("/api/v1/analytics/dashboard")
 def get_dashboard(
     place_id: int = Query(default=0, ge=0),

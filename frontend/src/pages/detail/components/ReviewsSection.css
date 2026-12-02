@@ -1,3 +1,4 @@
+/* Tạo kiểu danh sách review, bộ lọc và nội dung từng lời nhận xét. */
 .reviews-card {
   padding: 23px;
 }
@@ -51,17 +52,19 @@
 .review header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 .review header b {
   font-size: 13px;
 }
-.review header > span {
+.review-stars {
   font-size: 12px;
   color: #e8ae00;
+  white-space: nowrap;
 }
-.review header .badge {
-  margin-left: auto;
+.review .badge > span {
+  display: none;
 }
 .review small {
   font-size: 11px;

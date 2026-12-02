@@ -1,3 +1,4 @@
+// Cung cấp bộ lọc quán, sắp xếp và kiểm tra review dùng lại ở nhiều trang.
 import { normalizeCityName } from "./vietnam-address";
 
 export type PlaceSummary = {
@@ -25,6 +26,7 @@ export const defaultFilters: Filters = {
   sentiment: "Tất cả",
 };
 
+// Bỏ dấu và chuyển chữ thường để so khớp chuỗi.
 function normalize(value: string) {
   return value
     .normalize("NFD")
@@ -34,6 +36,7 @@ function normalize(value: string) {
     .trim();
 }
 
+// Lọc theo tên quán, địa phương, số sao và cảm xúc. Từ khóa có dấu được so khớp theo dấu.
 export function filterPlaces<T extends PlaceSummary>(places: T[], filters: Filters): T[] {
   const query = filters.query.normalize("NFC").toLowerCase().trim();
   const queryWithoutDiacritics = normalize(query);
@@ -60,12 +63,14 @@ export function filterPlaces<T extends PlaceSummary>(places: T[], filters: Filte
   });
 }
 
+// Sắp quán giảm dần theo tiêu chí đang chọn trên một bản sao của danh sách.
 export function sortPlaces<T extends PlaceSummary>(places: T[], sort: string): T[] {
   const metric =
     sort === "Nhiều đánh giá nhất" ? "reviews" : sort === "Tỷ lệ tích cực" ? "positive" : "rating";
   return [...places].sort((a, b) => b[metric] - a[metric]);
 }
 
+// Kiểm tra tên, nội dung và sao, trả thông báo nếu có trường không hợp lệ.
 export function validateReview(name: string, content: string, stars: number): string {
   if (!name.trim()) return "Bạn hãy nhập tên hiển thị.";
   if (name.trim().length > 80) return "Tên hiển thị tối đa 80 ký tự.";

@@ -1,3 +1,4 @@
+// Định nghĩa kiểu dữ liệu API và hàm gọi backend dùng chung.
 export type Split = "validation" | "test";
 export type Metrics = Record<string, number | null>;
 export interface ModelSummary {
@@ -20,6 +21,7 @@ export interface Evaluation {
   artifacts: Record<string, string>;
 }
 export interface ModelDetail extends ModelSummary {
+  cross_validation?: { folds: number } | null;
   evaluations: Record<Split, Evaluation>;
   history: { model_id: string; epoch: number; train_loss: number | null; val_loss: number | null; validation_f1: number | null }[];
 }
@@ -68,13 +70,14 @@ export interface DashboardData {
 }
 export interface PredictionResult {
   model_id: string;
-  predictions: { label: number; confidence: number | null; probabilities: Record<string, number> }[];
+  predictions: { label: number; sentiment?: string; confidence: number | null; probabilities: Record<string, number> }[];
   prediction_seconds: number;
   error: string | null;
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/$/, "");
 
+// Gọi fetch với URL gốc, đọc JSON và chuyển lỗi HTTP thành thông báo dễ hiển thị.
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, options);
   if (!response.ok) {
@@ -84,14 +87,17 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+// Ghép địa chỉ API với đường dẫn file báo cáo do backend trả về.
 export function artifactUrl(path: string): string {
   return `${API_BASE.replace(/\/api\/v1$/, "")}${path}`;
 }
 
+// Đổi tỷ lệ dạng 0–1 thành phần trăm theo định dạng Việt Nam.
 export function percent(value: number | null | undefined): string {
   return value == null ? "—" : `${(value * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })}%`;
 }
 
+// Định dạng số thập phân và hiện dấu gạch ngang nếu thiếu dữ liệu.
 export function decimal(value: number | null | undefined, digits = 4): string {
   return value == null ? "—" : value.toLocaleString("vi-VN", { maximumFractionDigits: digits });
 }

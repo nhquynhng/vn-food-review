@@ -1,3 +1,4 @@
+// Lưu lựa chọn của người dùng và điều phối trang gợi ý quán.
 import { useState } from "react";
 import feast from "../../assets/smart-discovery-feast.webp";
 import Icon from "../../components/Icon";
@@ -45,6 +46,7 @@ export default function SmartPage({
   const byId = new Map(places.map((place) => [place.id, place]));
   const results = result?.ids.flatMap((id) => byId.get(id) ?? []);
 
+  // Lọc theo khu vực, xếp hạng theo tiêu chí và giữ tối đa 5 kết quả.
   function findRecommendations() {
     const candidates =
       area === defaultFilters.area

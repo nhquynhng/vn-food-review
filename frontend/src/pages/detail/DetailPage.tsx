@@ -1,3 +1,4 @@
+// Điều phối phần thông tin quán, thực đơn, bản đồ và đánh giá.
 import { useEffect, useState } from "react";
 import { api, type MenuItem, type PlaceItem } from "../../lib/models";
 import { demoReviews } from "./data/reviews";
@@ -29,6 +30,7 @@ export default function DetailPage({
     setPlace(initialPlace);
   }, [initialPlace]);
 
+  // Tải dữ liệu theo ID quán và hủy request nếu trang đổi trước khi tải xong.
   useEffect(() => {
     const controller = new AbortController();
     api<{ place: PlaceItem; reviews: Review[]; menu: MenuItem[] }>(`/places/${initialPlace.id}`, {
@@ -45,6 +47,7 @@ export default function DetailPage({
     return () => controller.abort();
   }, [initialPlace.id]);
 
+  // Gửi review lên API và cập nhật thống kê quán. Khi gọi API lỗi, dùng bản lưu demo ở trình duyệt.
   async function addReview(payload: { name: string; stars: number; content: string; fallback: Review }): Promise<string> {
     try {
       const res = await api<{

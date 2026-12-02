@@ -1,3 +1,4 @@
+// Nhận tên, số sao và nội dung đánh giá từ người dùng.
 import { useEffect, useState } from "react";
 import Icon from "../../../components/Icon";
 import { validateReview } from "../../../lib/places";
@@ -16,6 +17,7 @@ export default function ReviewForm({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Kiểm tra dữ liệu, tạo bản review dự phòng và gọi hàm gửi của trang chi tiết.
   async function submitReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const validation = validateReview(reviewName, reviewContent, stars);

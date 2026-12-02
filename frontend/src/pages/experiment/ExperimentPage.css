@@ -1,3 +1,4 @@
+/* Tạo kiểu trang thực nghiệm, bảng chỉ số, biểu đồ và form dự đoán. */
 .ml-hero h1 em {
   font-style: normal;
   color: #f44336;
@@ -277,6 +278,7 @@ td small {
 .bar-legend span + span i {
   background: #f44336;
 }
+.compare-chart,
 .matrix-card {
   grid-column: 1/-1;
 }
@@ -426,7 +428,6 @@ td small {
 .grouped-bars > div { flex: 0 0 60px; }
 .artifact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; }
 .artifact-links a { color: #0284c7; text-decoration: underline; }
-.training-history svg { width: 100%; margin-top: 12px; font-size: 13px; fill: #617985; }
 .prediction-card { grid-column: 1 / -1; padding: 23px; }
 .prediction-card form { display: grid; gap: 10px; margin-top: 16px; }
 .prediction-card label { font-size: 14px; color: #405e6d; }

@@ -1,3 +1,4 @@
+// Hiển thị thanh điều hướng và nút menu dùng chung.
 import { useState } from "react";
 import type { Page } from "../../data/places";
 import Icon from "../Icon";
@@ -6,14 +7,11 @@ import Logo from "./Logo";
 export default function Header({
   page,
   setPage,
-  onSearch,
 }: {
   page: Page;
   setPage: (p: Page) => void;
-  onSearch: (query: string) => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [query, setQuery] = useState("");
   return (
     <header className="header">
       <div className="nav-shell">
@@ -64,36 +62,15 @@ export default function Header({
             Thực nghiệm ML
           </button>
         </nav>
-        <div className="header-actions">
-          <form
-            className="quick-search"
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onSearch(query.trim());
-            }}
-          >
-            <input
-              aria-label="Tìm nhanh quán ăn"
-              type="search"
-              placeholder="Tìm nhanh quán ăn..."
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <button aria-label="Tìm kiếm">
-              <Icon name="search" size={17} />
-            </button>
-          </form>
-          <button
-            className="menu-button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-expanded={mobileOpen}
-            aria-controls="main-navigation"
-            aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
-          >
-            <Icon name="menu" />
-          </button>
-        </div>
+        <button
+          className="menu-button"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          aria-controls="main-navigation"
+          aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
+        >
+          <Icon name="menu" />
+        </button>
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+// Hiển thị phần giới thiệu trang khám phá và thông tin tổng quan từ danh sách quán.
 import { images } from "../../../data/places";
 import type { PlaceItem } from "../../../lib/models";
 import { normalizeCityName } from "../../../lib/vietnam-address";

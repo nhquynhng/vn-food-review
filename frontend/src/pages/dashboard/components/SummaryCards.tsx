@@ -1,3 +1,4 @@
+// Hiển thị các chỉ số tổng quan và mô hình đang dùng trên dashboard.
 import Icon from "../../../components/Icon";
 import type { DashboardData } from "../../../lib/models";
 

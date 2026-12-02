@@ -1,3 +1,4 @@
+# Quản lý SQLite đang dùng và dữ liệu mẫu khi chưa có quán hoặc đánh giá.
 from __future__ import annotations
 
 import sqlite3
@@ -126,6 +127,7 @@ SEED_REVIEWS = [
 ]
 
 
+# Mở kết nối SQLite, truy cập cột theo tên và bật kiểm tra khóa ngoại.
 def get_conn() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -134,6 +136,7 @@ def get_conn() -> sqlite3.Connection:
     return conn
 
 
+# Tạo bảng, bổ sung cột còn thiếu cho database cũ và nạp dữ liệu mẫu khi cần.
 def init_db(ml_service) -> None:
     conn = get_conn()
     try:
@@ -190,6 +193,7 @@ def init_db(ml_service) -> None:
             """
         )
 
+        # Giữ phần cập nhật schema cũ, cấu hình và dữ liệu mẫu trong một giao dịch ghi.
         conn.execute("BEGIN IMMEDIATE")
         config_tables = {
             row[0] for row in conn.execute(
@@ -232,6 +236,7 @@ def init_db(ml_service) -> None:
                 SEED_PLACES,
             )
 
+        # Gắn nhãn dữ liệu mẫu bằng mô hình đang dùng trước khi lưu lần đầu.
         review_count = conn.execute("SELECT COUNT(*) FROM reviews").fetchone()[0]
         if review_count == 0:
             texts = [r[4] for r in SEED_REVIEWS]

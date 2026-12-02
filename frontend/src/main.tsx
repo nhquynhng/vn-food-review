@@ -1,3 +1,4 @@
+// Gắn ứng dụng React vào thẻ root và nạp CSS toàn cục.
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";

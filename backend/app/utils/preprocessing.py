@@ -1,3 +1,4 @@
+# Chuẩn hóa review cho dịch vụ dự đoán tách riêng.
 import re
 import unicodedata
 

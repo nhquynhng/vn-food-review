@@ -1,3 +1,4 @@
+# Khai báo request, giới hạn đầu vào và kết quả dự đoán cho router tách riêng.
 from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints

@@ -1,3 +1,4 @@
+// Biểu diễn số lượng và tỷ lệ đánh giá theo từng nhãn cảm xúc.
 import type { DashboardData } from "../../../lib/models";
 
 export default function SentimentChart({

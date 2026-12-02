@@ -1,3 +1,4 @@
+# Quét checkpoint, đọc báo cáo và quản lý bộ nhớ đệm mô hình cho router tách riêng.
 import csv
 import importlib.metadata
 import json
@@ -15,17 +16,20 @@ ARTIFACTS = {"confusion_matrix.png", "per_label_scores.png"}
 _RUN_STAMP_RE = re.compile(r"_(\d{8}_\d{6})$")
 
 
+# Tách mã thời gian cuối tên thư mục để ghép các checkpoint cùng lượt huấn luyện.
 def _run_stamp(folder_name: str) -> str | None:
     match = _RUN_STAMP_RE.search(folder_name)
     return match.group(1) if match else None
 
 
+# Đọc JSON UTF-8, chấp nhận cả file có BOM.
 def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 class ModelRegistry:
     """Đọc metadata khi khởi động; chỉ nạp trọng số khi có yêu cầu dự đoán."""
+    # Quét metadata, tạo danh mục checkpoint và bỏ qua ID trùng.
     def __init__(self, root: Path, cache_size: int = 4):
         self.root = root.resolve()
         self.entries: dict[str, tuple[Path, dict, ModelSummary]] = {}
@@ -60,6 +64,7 @@ class ModelRegistry:
                 logger.warning("Cannot read checkpoint %s: %s", path, error)
                 self.issues.append(f"Không đọc được metadata của {path.parent.name}")
 
+    # Kiểm tra adapter, file checkpoint và phiên bản thư viện để biết mô hình có thể chạy hay không.
     @staticmethod
     def _inference_note(folder: Path, info: dict) -> str | None:
         if info.get("format", "sklearn_joblib") not in PREDICTORS:
@@ -78,14 +83,17 @@ class ModelRegistry:
             return "Cần cài đúng requirements.txt của model: " + "; ".join(mismatches)
         return None
 
+    # Tra checkpoint theo ID và báo lỗi nếu không có.
     def get(self, model_id: str):
         if model_id not in self.entries:
             raise KeyError(model_id)
         return self.entries[model_id]
 
+    # Trả thông tin tóm tắt của mọi checkpoint hoặc lọc theo nhóm thuật toán.
     def summaries(self, family: str | None = None) -> list[ModelSummary]:
         return [entry[2] for entry in self.entries.values() if family is None or entry[2].family == family]
 
+    # Gom kết quả validation/test và ghép lịch sử huấn luyện của các checkpoint liên quan.
     def detail(self, model_id: str) -> ModelDetail:
         folder, info, summary = self.get(model_id)
         evaluations = {}
@@ -129,6 +137,7 @@ class ModelRegistry:
         history.sort(key=lambda point: point.epoch)
         return ModelDetail(**summary.model_dump(), evaluations=evaluations, history=history)
 
+    # Lấy đường dẫn ảnh đánh giá theo tên và tập dữ liệu được hỗ trợ.
     def artifact(self, model_id: str, split: str, filename: str) -> Path:
         folder, _, _ = self.get(model_id)
         if split not in {"validation", "test"} or filename not in ARTIFACTS:
@@ -138,6 +147,7 @@ class ModelRegistry:
             raise KeyError(filename)
         return path
 
+    # Nạp mô hình khi cần, giữ model dùng gần đây và loại model ít dùng nhất khi cache đầy.
     def predictor(self, model_id: str):
         folder, info, summary = self.get(model_id)
         if not summary.inference_available:

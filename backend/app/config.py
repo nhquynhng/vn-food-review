@@ -1,3 +1,4 @@
+# Đọc cấu hình môi trường cho các module tách riêng của backend.
 import os
 from pathlib import Path
 

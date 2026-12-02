@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+// Điều phối các trang theo URL hash và giữ danh sách quán dùng chung.
+import { useCallback, useEffect, useState } from "react";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { places as fallbackPlaces, type Page } from "./data/places";
@@ -10,6 +11,7 @@ import DashboardPage from "./pages/dashboard/DashboardPage";
 import ExperimentPage from "./pages/experiment/ExperimentPage";
 import SmartPage from "./pages/smart/SmartPage";
 
+// Đọc hash để xác định trang, quán được mở và yêu cầu cuộn đến form hoặc bản đồ.
 function readRoute(placesList: PlaceItem[]) {
   const hash = window.location.hash;
   const detail = hash.match(/^#\/place\/(\d+)(\?review=1)?$/);
@@ -31,8 +33,8 @@ export default function App() {
   const [placesList, setPlacesList] = useState<PlaceItem[]>(fallbackPlaces);
   const [route, setRoute] = useState(() => readRoute(fallbackPlaces));
   const [filters, setFilters] = useState({ ...defaultFilters });
-  const scrollToSearch = useRef(false);
 
+  // Tải danh sách quán từ API và đọc lại route theo dữ liệu mới.
   const refreshPlaces = useCallback(() => {
     api<PlaceItem[]>("/places")
       .then((data) => {
@@ -59,31 +61,19 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [placesList]);
 
-  useEffect(() => {
-    if (!scrollToSearch.current || route.page !== "discover") return;
-    scrollToSearch.current = false;
-    document.getElementById("explore-filters")?.scrollIntoView();
-  }, [route.page, filters]);
-
+  // Đổi hash để chuyển đến trang tương ứng.
   function navigate(page: Page) {
     window.location.hash = page === "discover" ? "/" : `/${page}`;
   }
 
+  // Mở trang chi tiết và thêm cờ review nếu cần cuộn đến form.
   function openDetail(id: number, review = false) {
     window.location.hash = `/place/${id}${review ? "?review=1" : ""}`;
   }
 
   return (
     <>
-      <Header
-        page={route.page}
-        setPage={navigate}
-        onSearch={(query) => {
-          scrollToSearch.current = true;
-          setFilters({ ...defaultFilters, query });
-          if (route.page !== "discover") navigate("discover");
-        }}
-      />
+      <Header page={route.page} setPage={navigate} />
       {route.page === "discover" && (
         <ExplorePage
           placesList={placesList}

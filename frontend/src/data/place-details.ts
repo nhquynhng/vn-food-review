@@ -1,3 +1,4 @@
+// Chứa mô tả, địa chỉ và thực đơn mẫu, tra theo ID quán.
 type PlaceDetails = { description: string; address: string; menu: string[][] };
 
 export const placeDetails: Record<number, PlaceDetails> = {

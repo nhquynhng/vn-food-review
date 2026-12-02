@@ -1,3 +1,4 @@
+// Khai báo kiểu review và đọc dữ liệu đánh giá lưu ở trình duyệt.
 import { validateReview } from "../../../lib/places";
 
 export type Review = {
@@ -12,6 +13,7 @@ export type Review = {
   model_key?: string;
 };
 
+// Đọc localStorage theo ID quán, chỉ giữ review có trường và giá trị hợp lệ.
 export function readReviews(placeId: number): Review[] {
   try {
     const value: unknown = JSON.parse(

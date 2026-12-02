@@ -1,3 +1,4 @@
+// Khai báo kiểu trang, nhãn cảm xúc, ảnh và danh sách quán mẫu để hiển thị dự phòng.
 import heroImage from "../assets/vietnamese-feast.png";
 
 export type Page = "discover" | "detail" | "smart" | "dashboard" | "ml";

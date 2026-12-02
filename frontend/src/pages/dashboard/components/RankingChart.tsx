@@ -1,3 +1,4 @@
+// Hiển thị danh sách quán xếp theo điểm yêu thích.
 import type { PlaceItem } from "../../../lib/models";
 import Icon from "../../../components/Icon";
 

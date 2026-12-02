@@ -1,3 +1,4 @@
+// Hiển thị số lượng đánh giá theo tháng để xem xu hướng.
 import type { DashboardData } from "../../../lib/models";
 
 export default function ReviewTrendChart({ timeline }: { timeline?: DashboardData["timeline"] }) {

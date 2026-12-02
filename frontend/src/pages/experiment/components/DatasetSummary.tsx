@@ -1,3 +1,4 @@
+// Hiển thị số mẫu theo tập train, validation và test từ báo cáo mô hình.
 import Icon from "../../../components/Icon";
 import type { ModelSummary } from "../../../lib/models";
 

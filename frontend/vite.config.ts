@@ -1,3 +1,4 @@
+// Cấu hình Vite cho React, Tailwind và chuyển tiếp /api tới backend cổng 8000.
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";

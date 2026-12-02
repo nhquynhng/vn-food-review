@@ -1,3 +1,4 @@
+// Điều phối so sánh mô hình, xem báo cáo, dự đoán thử và đổi mô hình đang dùng.
 import { useEffect, useState } from "react";
 import { api, type Catalog, type ModelDetail, type Split } from "../../lib/models";
 import ExperimentHero from "./components/ExperimentHero";
@@ -6,7 +7,6 @@ import PerformanceTable from "./components/PerformanceTable";
 import ComparisonChart from "./components/ComparisonChart";
 import ConfusionMatrix from "./components/ConfusionMatrix";
 import ExperimentConclusion from "./components/ExperimentConclusion";
-import TrainingHistory from "./components/TrainingHistory";
 import PredictionForm from "./components/PredictionForm";
 
 export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: () => void }) {
@@ -34,6 +34,7 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
     return () => clearTimeout(timer);
   }, [switchStatus]);
 
+  // Tải danh mục mô hình và ưu tiên chọn mô hình backend đang dùng.
   useEffect(() => {
     const controller = new AbortController();
     setError("");
@@ -56,6 +57,7 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
     return () => clearTimeout(timer);
   }, [switchStatus]);
 
+  // Lấy báo cáo riêng khi đổi mô hình và hủy request cũ nếu cần.
   useEffect(() => {
     if (!selectedId) return;
     const controller = new AbortController();
@@ -76,12 +78,14 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
   const models = catalog?.models.filter((model) => family === "all" || model.family === family) ?? [];
   const selected = catalog?.models.find((model) => model.id === selectedId);
 
+  // Lọc theo nhóm thuật toán và chọn lại mô hình nếu lựa chọn cũ bị loại.
   function changeFamily(value: string) {
     setFamily(value);
     const next = catalog?.models.filter((model) => value === "all" || model.family === value) ?? [];
     if (!next.some((model) => model.id === selectedId)) setSelectedId(next[0]?.id ?? "");
   }
 
+  // Yêu cầu backend đổi mô hình và phân tích lại review, rồi làm mới dữ liệu dùng chung.
   async function applyModelAndReanalyze() {
     if (!selectedId) return;
     setSwitching(true);
@@ -293,8 +297,8 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
           ))}
           <div className="ml-grid">
             <PerformanceTable models={models} split={split} selectedId={selectedId} onSelect={setSelectedId} />
+            <PredictionForm key={selected.id} model={selected} />
             <ComparisonChart models={models} split={split} />
-            <TrainingHistory detail={detail} />
             <ConfusionMatrix
               detail={detail}
               models={models}
@@ -304,7 +308,6 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
               loading={loadingDetail}
               error={detailError}
             />
-            <PredictionForm key={selected.id} model={selected} />
             <ExperimentConclusion models={models} />
           </div>
         </>

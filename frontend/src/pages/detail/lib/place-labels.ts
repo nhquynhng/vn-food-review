@@ -1,3 +1,4 @@
+// Đổi mã nhóm quán, nhãn và tiện ích thành chữ tiếng Việt để hiển thị.
 // Labels from data/FoodInsight_VN_Data_Dictionary.md.
 
 const categoryLabels: Record<string, string> = {
@@ -117,12 +118,14 @@ const amenityLabels: Record<string, string> = {
   tv_screen: "Màn hình TV",
 };
 
+// Tra tên tiếng Việt và ẩn mã dạng gạch dưới chưa có bản dịch.
 function displayLabel(value: string, labels: Record<string, string>): string {
   const text = value.trim();
   if (Object.prototype.hasOwnProperty.call(labels, text)) return labels[text];
   return /^[a-z0-9]+(?:_[a-z0-9]+)+$/i.test(text) ? "" : text;
 }
 
+// Đọc mảng hoặc chuỗi danh sách, dịch từng mục và bỏ mục lặp.
 function displayList(
   value: string | readonly string[] | null | undefined,
   labels: Record<string, string>,
@@ -147,6 +150,7 @@ function displayList(
   return [...new Set(translated.filter(Boolean))];
 }
 
+// Gom tên loại quán, thẻ và tiện ích để component PlaceInfo dùng.
 export function placeInfoLabels({
   category,
   tags,

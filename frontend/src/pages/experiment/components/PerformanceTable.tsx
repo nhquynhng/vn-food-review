@@ -1,3 +1,4 @@
+// So sánh các chỉ số mô hình theo tập dữ liệu đã chọn.
 import { decimal, percent, type ModelSummary, type Split } from "../../../lib/models";
 
 const columns = [

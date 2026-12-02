@@ -1,3 +1,4 @@
+// Hiển thị quán đang chọn trên bản đồ, có lối mở chi tiết và viết đánh giá.
 import { useEffect, useState } from "react";
 import Icon from "../../../components/Icon";
 import Badge from "../../../components/Badge";
@@ -22,6 +23,7 @@ export default function PlacePanel({
   const [reviews, setReviews] = useState<Pick<Review, "content" | "name" | "id">[] | null>(null);
   const [unavailable, setUnavailable] = useState(false);
 
+  // Tải một số đánh giá để hiển thị nhận xét trong bảng quán đang chọn.
   useEffect(() => {
     const controller = new AbortController();
     api<{ items: Review[] }>(`/places/${place.id}/reviews?limit=2`, { signal: controller.signal })

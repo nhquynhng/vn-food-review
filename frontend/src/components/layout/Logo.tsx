@@ -1,3 +1,4 @@
+// Hiển thị logo và gọi thao tác về trang chính khi người dùng bấm.
 import logoImage from "../../assets/ban-do-am-thuc-logo.webp";
 
 export default function Logo({ onClick }: { onClick: () => void }) {

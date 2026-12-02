@@ -1,3 +1,4 @@
+// Đọc danh mục tỉnh và xã/phường từ thư viện địa chỉ Việt Nam.
 import addressData, { type Province, type Ward } from "vietnam-address-database";
 
 export const provinces: Province[] =
@@ -6,6 +7,7 @@ export const provinces: Province[] =
 export const wards: Ward[] =
   (addressData.find((item) => item.type === "table" && item.name === "wards")?.data as Ward[]) ?? [];
 
+// Bỏ dấu, tiền tố và thống nhất tên TP.HCM để đối chiếu dữ liệu.
 export function normalizeCityName(name: string): string {
   const n = name
     .normalize("NFD")
@@ -18,6 +20,7 @@ export function normalizeCityName(name: string): string {
   return n;
 }
 
+// Tìm mã tỉnh theo tên rồi lấy các xã/phường thuộc mã đó.
 export function getWardsByProvinceName(provinceName: string): Ward[] {
   const norm = normalizeCityName(provinceName);
   const prov = provinces.find((p) => normalizeCityName(p.name) === norm);

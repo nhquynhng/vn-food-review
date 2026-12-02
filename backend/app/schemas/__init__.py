@@ -1,3 +1,4 @@
+# Gom các schema để module khác có thể import từ app.schemas.
 from app.schemas.model import (
     Catalog,
     Evaluation,
