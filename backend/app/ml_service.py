@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 import time
 import unicodedata
 from pathlib import Path
@@ -22,16 +23,12 @@ MODEL_SPECS = {
     "svm": {
         "name": "Linear SVM (TF-IDF + Calibrated)",
         "family": "svm",
-        "file": "sentiment_pipeline.joblib",
-        "metrics_file": "svm_metrics.json",
-        "cm_image": "svm_confusion_matrix.png",
+        "file": "model.joblib",
     },
     "dt": {
         "name": "Decision Tree (TF-IDF)",
         "family": "dt",
-        "file": "dt_pipeline.joblib",
-        "metrics_file": "dt_metrics.json",
-        "cm_image": "dt_confusion_matrix.png",
+        "file": "model.joblib",
     },
     "ann": {
         "name": "ANN / MLPClassifier (TF-IDF)",
@@ -141,12 +138,14 @@ class MLService:
 
     def _load_all(self) -> None:
         for model_id, spec in MODEL_SPECS.items():
-            model_dir = MODEL_ROOT / model_id
+            model_dir = (MODEL_ROOT / model_id).resolve()
             model_path = model_dir / spec["file"]
             if not model_path.exists():
                 self.issues.append(f"Thiếu file model {model_id}: {model_path.name}")
                 continue
             try:
+                if str(model_dir) not in sys.path:
+                    sys.path.insert(0, str(model_dir))
                 pipeline = joblib.load(model_path)
             except Exception as exc:
                 self.issues.append(f"Không nạp được {model_id}: {exc}")

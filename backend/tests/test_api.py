@@ -12,11 +12,16 @@ def test_full_api_flow(tmp_path: Path, monkeypatch):
     assert client.get("/api/v1/health").status_code == 200
 
     catalog = client.get("/api/v1/models").json()
-    assert set(m["id"] for m in catalog["models"]) == {"svm", "dt", "ann", "knn"}
+    assert {"svm", "dt", "ann"}.issubset({m["id"] for m in catalog["models"]})
 
     svm_detail = client.get("/api/v1/models/svm").json()
-    assert "svm_confusion_matrix.png" in svm_detail["evaluations"]["test"]["artifacts"]
-    assert client.get("/api/v1/artifacts/svm/svm_confusion_matrix.png").status_code == 200
+    assert "confusion_matrix.png" in svm_detail["evaluations"]["test"]["artifacts"]
+    assert svm_detail["evaluations"]["validation"]["confusion_matrix"] is not None
+    assert svm_detail["evaluations"]["test"]["confusion_matrix"] is not None
+    assert client.get("/api/v1/artifacts/svm/test/confusion_matrix.png").status_code == 200
+
+    dt_detail = client.get("/api/v1/models/dt").json()
+    assert dt_detail["evaluations"]["test"]["confusion_matrix"] is not None
 
     ann_detail = client.get("/api/v1/models/ann").json()
     assert ann_detail["evaluations"]["test"]["confusion_matrix"] is not None

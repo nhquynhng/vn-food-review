@@ -1,11 +1,26 @@
 {
   "model": "svm",
   "config": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 80000,
+    "feature_mode": "word",
+    "class_weight": "balanced",
+    "char_range": [
+      2,
+      5
+    ],
     "C": 0.5,
-    "max_features": 50000
+    "optimized": true
   },
-  "labels": [0, 1, 2],
-  "model_file": "sentiment_pipeline.joblib",
+  "labels": [
+    0,
+    1,
+    2
+  ],
   "seed": 42,
   "python": "3.13.16",
   "dependencies": {
@@ -16,36 +31,111 @@
     "threadpoolctl": "3.7.0"
   },
   "tfidf": {
-    "ngram_range": [1, 2],
-    "max_features": 50000,
+    "ngram_range": [
+      1,
+      2
+    ],
     "min_df": 2,
-    "sublinear_tf": false
+    "max_features": 80000,
+    "feature_mode": "word",
+    "class_weight": "balanced",
+    "char_range": [
+      2,
+      5
+    ],
+    "C": 0.5,
+    "optimized": true
   },
+  "timing_note": "SVM includes calibration; pipeline fit includes all transforms; not directly equivalent to ANN train-only timing",
   "dataset_rows": {
-    "train": 26170,
-    "validation": 3271,
-    "test": 3272
+    "test": 3272,
+    "validation": 3237,
+    "train": 25457
   },
   "metric_definitions": {
-    "auc_ovr_macro": "Macro one-vs-rest ROC AUC",
-    "mae": "Mean absolute error",
-    "mse": "Mean squared error",
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC; null if a class is missing",
+    "mae": "Mean absolute one-hot target/probability error across all samples/classes",
+    "mse": "Mean squared one-hot target/probability error across all samples/classes",
     "rmse": "Square root of mse",
-    "train_seconds": "Wall time of fit",
-    "predict_seconds": "Batch predict wall time"
+    "train_seconds": "Wall time of pipeline fit, including TF-IDF and classifier",
+    "cumulative_train_seconds": "Same as train_seconds for a single fit",
+    "predict_seconds": "Batch predict_proba and argmax wall time for this split",
+    "evaluation_seconds": "Prediction plus aggregate metric computation, excluding file/plot export"
   },
-  "train_seconds": 5.091,
+  "train_seconds": 24.305844149000222,
+  "cumulative_train_seconds": 24.305844149000222,
   "evaluation_complete": true,
+  "validation_metrics": {
+    "accuracy": 0.8622181031819586,
+    "precision_macro": 0.8368350971838265,
+    "recall_macro": 0.805208010604438,
+    "f1_macro": 0.8172724664892849,
+    "auc_ovr_macro": 0.9520304936862439,
+    "mae": 0.14232464092109137,
+    "mse": 0.06630014444710268,
+    "rmse": 0.2574881442845528,
+    "train_seconds": 24.305844149000222,
+    "cumulative_train_seconds": 24.305844149000222,
+    "predict_seconds": 0.5241233520000605,
+    "evaluation_seconds": 0.5422221710000485
+  },
+  "cv_summary": {
+    "accuracy": {
+      "mean": 0.8525352762606161,
+      "std": 0.006699760125475366
+    },
+    "precision_macro": {
+      "mean": 0.8224617312964387,
+      "std": 0.008417555439439917
+    },
+    "recall_macro": {
+      "mean": 0.7970035366727385,
+      "std": 0.012702147969340672
+    },
+    "f1_macro": {
+      "mean": 0.8071866461281848,
+      "std": 0.010726013201623495
+    },
+    "auc_ovr_macro": {
+      "mean": 0.9446140912789318,
+      "std": 0.0025436947366620807
+    },
+    "mae": {
+      "mean": 0.14899564978982274,
+      "std": 0.002261308533532393
+    },
+    "mse": {
+      "mean": 0.07098510579704673,
+      "std": 0.0015737009187440343
+    },
+    "rmse": {
+      "mean": 0.2664155594303802,
+      "std": 0.0029543734895650566
+    },
+    "train_seconds": {
+      "mean": 21.241195633800043,
+      "std": 0.7132076089628947
+    },
+    "predict_seconds": {
+      "mean": 0.5487147837000066,
+      "std": 0.12793928593526227
+    }
+  },
+  "kind": "optimized",
+  "validation_complete": true,
+  "test_complete": true,
   "test_metrics": {
-    "accuracy": 0.8536,
-    "precision_macro": 0.8245,
-    "recall_macro": 0.7994,
-    "f1_macro": 0.8102,
-    "auc_ovr_macro": 0.9438,
-    "mae": 0.1809,
-    "mse": 0.25,
-    "rmse": 0.5,
-    "train_seconds": 5.091,
-    "predict_seconds": 0.754
+    "accuracy": 0.8508557457212714,
+    "precision_macro": 0.8194855085609962,
+    "recall_macro": 0.7987178200757534,
+    "f1_macro": 0.8076232407184302,
+    "auc_ovr_macro": 0.9403446753241194,
+    "mae": 0.15180385559882845,
+    "mse": 0.07337607577248832,
+    "rmse": 0.27088018711690287,
+    "train_seconds": 24.305844149000222,
+    "cumulative_train_seconds": 24.305844149000222,
+    "predict_seconds": 0.9658902689998285,
+    "evaluation_seconds": 0.9943308949996208
   }
 }

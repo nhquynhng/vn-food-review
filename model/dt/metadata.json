@@ -1,14 +1,29 @@
 {
   "model": "dt",
   "config": {
-    "max_depth": 40,
+    "ngram_range": [
+      1,
+      2
+    ],
     "min_samples_split": 10,
-    "criterion": "gini"
+    "min_samples_leaf": 10,
+    "min_df": 3,
+    "max_features": 30000,
+    "max_depth": null,
+    "k_best": 10,
+    "feature_mode": "word",
+    "criterion": "gini",
+    "class_weight": null,
+    "ccp_alpha": 0.0,
+    "optimized": true
   },
-  "labels": [0, 1, 2],
-  "model_file": "dt_pipeline.joblib",
+  "labels": [
+    0,
+    1,
+    2
+  ],
   "seed": 42,
-  "python": "3.13.16",
+  "python": "3.13.18",
   "dependencies": {
     "numpy": "2.4.6",
     "scipy": "1.16.3",
@@ -17,36 +32,112 @@
     "threadpoolctl": "3.7.0"
   },
   "tfidf": {
-    "ngram_range": [1, 2],
-    "max_features": 50000,
-    "min_df": 2,
-    "sublinear_tf": false
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_samples_split": 10,
+    "min_samples_leaf": 10,
+    "min_df": 3,
+    "max_features": 30000,
+    "max_depth": null,
+    "k_best": 10,
+    "feature_mode": "word",
+    "criterion": "gini",
+    "class_weight": null,
+    "ccp_alpha": 0.0,
+    "optimized": true
   },
+  "timing_note": "SVM includes calibration; pipeline fit includes all transforms; not directly equivalent to ANN train-only timing",
   "dataset_rows": {
-    "train": 26170,
-    "validation": 3271,
-    "test": 3272
+    "test": 3272,
+    "validation": 3237,
+    "train": 25457
   },
   "metric_definitions": {
-    "auc_ovr_macro": "Macro one-vs-rest ROC AUC",
-    "mae": "Mean absolute error",
-    "mse": "Mean squared error",
+    "auc_ovr_macro": "Macro one-vs-rest ROC AUC; null if a class is missing",
+    "mae": "Mean absolute one-hot target/probability error across all samples/classes",
+    "mse": "Mean squared one-hot target/probability error across all samples/classes",
     "rmse": "Square root of mse",
-    "train_seconds": "Wall time of fit",
-    "predict_seconds": "Batch predict wall time"
+    "train_seconds": "Wall time of pipeline fit, including TF-IDF and classifier",
+    "cumulative_train_seconds": "Same as train_seconds for a single fit",
+    "predict_seconds": "Batch predict_proba and argmax wall time for this split",
+    "evaluation_seconds": "Prediction plus aggregate metric computation, excluding file/plot export"
   },
-  "train_seconds": 26.753,
+  "train_seconds": 20.26876836700103,
+  "cumulative_train_seconds": 20.26876836700103,
   "evaluation_complete": true,
+  "validation_metrics": {
+    "accuracy": 0.7278344145814025,
+    "precision_macro": 0.6621418268348093,
+    "recall_macro": 0.6532619858670204,
+    "f1_macro": 0.657150826568732,
+    "auc_ovr_macro": 0.8225691248386715,
+    "mae": 0.20590832048612318,
+    "mse": 0.1361903301755587,
+    "rmse": 0.3690397406453114,
+    "train_seconds": 20.26876836700103,
+    "cumulative_train_seconds": 20.26876836700103,
+    "predict_seconds": 0.6659036140008538,
+    "evaluation_seconds": 0.6866591230009362
+  },
+  "cv_summary": {
+    "accuracy": {
+      "mean": 0.7251443691479527,
+      "std": 0.0023558502382131025
+    },
+    "precision_macro": {
+      "mean": 0.6570766560978791,
+      "std": 0.004223864040716724
+    },
+    "recall_macro": {
+      "mean": 0.6466054975451776,
+      "std": 0.005278655148358905
+    },
+    "f1_macro": {
+      "mean": 0.6507647212471039,
+      "std": 0.00392600759065089
+    },
+    "auc_ovr_macro": {
+      "mean": 0.8211705518034187,
+      "std": 0.005311517123931912
+    },
+    "mae": {
+      "mean": 0.20827863817536446,
+      "std": 0.0021478188154039207
+    },
+    "mse": {
+      "mean": 0.13747544671272882,
+      "std": 0.0025869669770762537
+    },
+    "rmse": {
+      "mean": 0.37076212416674037,
+      "std": 0.003479143588016942
+    },
+    "train_seconds": {
+      "mean": 16.960592218000055,
+      "std": 0.41470689656366605
+    },
+    "predict_seconds": {
+      "mean": 0.5662192907002463,
+      "std": 0.14106320453901827
+    }
+  },
+  "kind": "optimized",
+  "validation_complete": true,
+  "test_complete": true,
   "test_metrics": {
-    "accuracy": 0.7094,
-    "precision_macro": 0.6497,
-    "recall_macro": 0.6738,
-    "f1_macro": 0.6586,
-    "auc_ovr_macro": 0.7511,
-    "mae": 0.3609,
-    "mse": 0.5015,
-    "rmse": 0.7082,
-    "train_seconds": 26.753,
-    "predict_seconds": 0.63
+    "accuracy": 0.7160757946210269,
+    "precision_macro": 0.6512162674899387,
+    "recall_macro": 0.6429763807378325,
+    "f1_macro": 0.646825547935299,
+    "auc_ovr_macro": 0.8122502450096757,
+    "mae": 0.2148919805118056,
+    "mse": 0.14203141650965548,
+    "rmse": 0.37687055670303493,
+    "train_seconds": 20.26876836700103,
+    "cumulative_train_seconds": 20.26876836700103,
+    "predict_seconds": 0.6745223729994905,
+    "evaluation_seconds": 0.6944961230001354
   }
 }
