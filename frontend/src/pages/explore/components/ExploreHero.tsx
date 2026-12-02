@@ -1,6 +1,12 @@
 import { images } from "../../../data/places";
+import type { PlaceItem } from "../../../lib/models";
+import { normalizeCityName } from "../../../lib/vietnam-address";
 
-export default function ExploreHero() {
+export default function ExploreHero({ places }: { places: PlaceItem[] }) {
+  const reviews = places.reduce((total, place) => total + place.reviews, 0);
+  const cities = new Set(
+    places.map((place) => normalizeCityName(place.location.split(",").at(-1) ?? "")),
+  );
   return (
     <section className="hero">
       <div className="hero-copy">
@@ -13,18 +19,18 @@ export default function ExploreHero() {
           <br />
           Việt Nam
         </h1>
-        <p>Tìm những quán ăn được yêu thích qua hàng nghìn đánh giá thực tế.</p>
+        <p>Tìm những quán ăn được yêu thích qua dữ liệu đánh giá của thực khách.</p>
         <div className="hero-proof">
           <span>
-            <b>2.480+</b>
+            <b>{places.length.toLocaleString("vi-VN")}</b>
             <small>Quán ăn</small>
           </span>
           <span>
-            <b>34K+</b>
+            <b>{reviews.toLocaleString("vi-VN")}</b>
             <small>Đánh giá</small>
           </span>
           <span>
-            <b>42</b>
+            <b>{cities.size}</b>
             <small>Tỉnh thành</small>
           </span>
         </div>

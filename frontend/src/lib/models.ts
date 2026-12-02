@@ -30,6 +30,10 @@ export interface PlaceItem {
   location: string;
   address?: string | null;
   description?: string | null;
+  phone?: string | null;
+  category?: string | null;
+  tags?: string | null;
+  amenities?: string | null;
   rating: number;
   reviews: number;
   positive: number;

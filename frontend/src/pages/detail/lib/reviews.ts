@@ -6,6 +6,7 @@ export type Review = {
   name: string;
   stars: number;
   date: string;
+  created_at?: string;
   content: string;
   sentiment?: string;
   model_key?: string;

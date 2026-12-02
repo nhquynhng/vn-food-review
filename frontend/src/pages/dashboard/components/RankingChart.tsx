@@ -1,6 +1,13 @@
 import type { PlaceItem } from "../../../lib/models";
+import Icon from "../../../components/Icon";
 
-export default function RankingChart({ topPlaces }: { topPlaces?: PlaceItem[] }) {
+export default function RankingChart({
+  topPlaces,
+  onDetail,
+}: {
+  topPlaces?: PlaceItem[];
+  onDetail: (id: number) => void;
+}) {
   const list = (topPlaces ?? []).slice(0, 5);
   return (
     <section className="card chart-card ranking-card">
@@ -10,17 +17,22 @@ export default function RankingChart({ topPlaces }: { topPlaces?: PlaceItem[] })
           <h2>Top quán theo điểm yêu thích</h2>
         </div>
       </div>
-      <div className="horizontal-chart">
-        {list.map((place) => {
+      <div className="dashboard-ranking">
+        {list.map((place, index) => {
           const score = Math.round(place.popularity_score ?? place.positive);
           return (
-            <div key={place.id}>
-              <span>{place.name}</span>
-              <div>
-                <i style={{ width: `${Math.min(100, Math.max(0, score))}%` }} />
-                <b>{score}%</b>
-              </div>
-            </div>
+            <button type="button" key={place.id} onClick={() => onDetail(place.id)}>
+              <span>{index + 1}</span>
+              <img src={place.image} alt="" loading="lazy" />
+              <span>
+                <b>{place.name}</b>
+                <small>
+                  {place.location} · {place.reviews.toLocaleString("vi-VN")} đánh giá
+                </small>
+              </span>
+              <strong>{score}/100</strong>
+              <Icon name="arrow" size={16} />
+            </button>
           );
         })}
       </div>

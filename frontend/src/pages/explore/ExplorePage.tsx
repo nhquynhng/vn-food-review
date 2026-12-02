@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Icon from "../../components/Icon";
 import MapView from "../../components/MapView";
 import { places } from "../../data/places";
@@ -19,27 +19,40 @@ export default function ExplorePage({
   onWriteReview,
   filters,
   setFilters,
+  mapPlaceId,
 }: {
   placesList?: PlaceItem[];
   onDetail: (id: number) => void;
   onWriteReview: (id: number) => void;
   filters: PlaceFilters;
   setFilters: (filters: PlaceFilters) => void;
+  mapPlaceId?: number;
 }) {
-  const [selected, setSelected] = useState(1);
+  const [selected, setSelected] = useState(mapPlaceId ?? 1);
   const [sort, setSort] = useState("Điểm cao nhất");
   const matching = useMemo(() => filterPlaces(placesList, filters), [placesList, filters]);
   const place = matching.find((p) => p.id === selected) || matching[0];
   const visible = useMemo(() => sortPlaces(matching, sort).slice(0, 4), [matching, sort]);
+  useEffect(() => {
+    if (!mapPlaceId) return;
+    setSelected(mapPlaceId);
+    document.getElementById("explore-map")?.scrollIntoView({ behavior: "instant" });
+  }, [mapPlaceId]);
   return (
     <main>
-      <ExploreHero />
+      <ExploreHero places={placesList} />
       <div className="page-shell">
-        <SearchFilters placesList={placesList} filters={filters} onChange={setFilters} />
-        <section className="section-heading">
+        <div id="explore-filters" className="explore-anchor">
+          <SearchFilters placesList={placesList} filters={filters} onChange={setFilters} />
+        </div>
+        <section id="explore-map" className="section-heading explore-anchor">
           <div>
             <span className="section-kicker">BẢN ĐỒ ẨM THỰC</span>
-            <h2>Ăn gì ở {filters.city === defaultFilters.city ? "Cần Thơ" : filters.city}?</h2>
+            <h2>
+              {filters.city === defaultFilters.city
+                ? "Khám phá quán ăn trên bản đồ"
+                : `Ăn gì ở ${filters.city}?`}
+            </h2>
             <p>Chọn một điểm trên bản đồ để xem thông tin và cảm nhận từ thực khách.</p>
           </div>
           <div className="live-pill">
@@ -48,7 +61,13 @@ export default function ExplorePage({
           </div>
         </section>
         <section className="map-layout">
-          <MapView selected={place?.id ?? 0} setSelected={setSelected} visiblePlaces={matching} />
+          <MapView
+            selected={place?.id ?? 0}
+            setSelected={setSelected}
+            visiblePlaces={matching}
+            focusPlaceId={mapPlaceId}
+            onDetail={onDetail}
+          />
           {place ? (
             <PlacePanel
               key={place.id}

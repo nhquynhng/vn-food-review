@@ -6,11 +6,14 @@ import Logo from "./Logo";
 export default function Header({
   page,
   setPage,
+  onSearch,
 }: {
   page: Page;
   setPage: (p: Page) => void;
+  onSearch: (query: string) => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [query, setQuery] = useState("");
   return (
     <header className="header">
       <div className="nav-shell">
@@ -29,6 +32,16 @@ export default function Header({
           >
             <Icon name="map" size={18} />
             Khám phá
+          </button>
+          <button
+            className={page === "smart" ? "active" : ""}
+            onClick={() => {
+              setPage("smart");
+              setMobileOpen(false);
+            }}
+          >
+            <Icon name="sparkles" size={18} />
+            Gợi ý thông minh
           </button>
           <button
             className={page === "dashboard" ? "active" : ""}
@@ -52,6 +65,25 @@ export default function Header({
           </button>
         </nav>
         <div className="header-actions">
+          <form
+            className="quick-search"
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              onSearch(query.trim());
+            }}
+          >
+            <input
+              aria-label="Tìm nhanh quán ăn"
+              type="search"
+              placeholder="Tìm nhanh quán ăn..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <button aria-label="Tìm kiếm">
+              <Icon name="search" size={17} />
+            </button>
+          </form>
           <button
             className="menu-button"
             onClick={() => setMobileOpen(!mobileOpen)}

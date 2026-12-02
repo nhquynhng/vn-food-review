@@ -152,6 +152,10 @@ def init_db(ml_service) -> None:
                 longitude REAL NOT NULL DEFAULT 105.7876,
                 address TEXT,
                 description TEXT,
+                phone TEXT,
+                category TEXT,
+                tags TEXT,
+                amenities TEXT,
                 is_demo INTEGER NOT NULL DEFAULT 1
             );
 
@@ -215,6 +219,9 @@ def init_db(ml_service) -> None:
             conn.execute("ALTER TABLE places ADD COLUMN address TEXT")
         if "description" not in cols:
             conn.execute("ALTER TABLE places ADD COLUMN description TEXT")
+        for field in ("phone", "category", "tags", "amenities"):
+            if field not in cols:
+                conn.execute(f"ALTER TABLE places ADD COLUMN {field} TEXT")
         if "image" not in {row[1] for row in conn.execute("PRAGMA table_info(menu_items)")}:
             conn.execute("ALTER TABLE menu_items ADD COLUMN image TEXT")
 

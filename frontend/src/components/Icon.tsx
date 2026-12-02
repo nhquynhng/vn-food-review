@@ -62,6 +62,23 @@ export default function Icon({ name, size = 20 }: { name: string; size?: number 
       </>
     ),
     check: <path d="m5 12 4 4L19 6" />,
+    sparkles: (
+      <path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3L12 2ZM19 15v6m-3-3h6" />
+    ),
+    activity: <path d="M2 12h5l3-7 4 14 3-7h5" />,
+    heart: (
+      <path d="M20.8 5.7a5 5 0 0 0-7.1 0L12 7.4l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.2a5 5 0 0 0 0-7.1Z" />
+    ),
+    user: (
+      <>
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 22v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+      </>
+    ),
+    coffee: (
+      <path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm14 1h2a2 2 0 1 1 0 4h-2M3 22h17M8 2v3m5-3v3" />
+    ),
+    wallet: <path d="M3 6h17v14H3V6Zm0 0 13-3v3m4 5h-6v4h6" />,
     menu: (
       <>
         <path d="M4 7h16M4 12h16M4 17h16" />

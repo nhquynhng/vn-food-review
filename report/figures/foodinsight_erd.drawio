@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="foodinsight-erd" name="FoodInsight VN ERD">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="816" pageHeight="580" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group_places" value="" style="group;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="40" y="32" width="298" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="places" value="places" style="shape=rectangle;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#FFFFFF;fillColor=#153956;strokeColor=#153956;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="0" width="298" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="places_id" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="38" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-id-name" value="id" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=4;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="38" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-id-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="38" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_name" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="62" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-name-name" value="name" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="62" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-name-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="62" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_location" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="86" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-location-name" value="location" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="86" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-location-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="86" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_address" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="110" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-address-name" value="address" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="110" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-address-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="110" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_description" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="134" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-description-name" value="description" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="134" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-description-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="134" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_latitude" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="158" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-latitude-name" value="latitude" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="158" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-latitude-type" value="REAL" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="158" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_longitude" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="182" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-longitude-name" value="longitude" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="182" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-longitude-type" value="REAL" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="182" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_price" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="206" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-price-name" value="price" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="206" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-price-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="206" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_hours" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="230" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-hours-name" value="hours" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="230" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-hours-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="230" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_image" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="254" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-image-name" value="image" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="254" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-image-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="254" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_x" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="278" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-x-name" value="x" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="278" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-x-type" value="REAL" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="278" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_y" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="302" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-y-name" value="y" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="302" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-y-type" value="REAL" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="302" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places_is_demo" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_places" vertex="1">
+          <mxGeometry x="0" y="326" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-is_demo-name" value="is_demo" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="14" y="326" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="places-is_demo-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_places" vertex="1" connectable="0">
+          <mxGeometry x="183" y="326" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="group_reviews" value="" style="group;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="490" y="32" width="298" height="302" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews" value="reviews" style="shape=rectangle;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#FFFFFF;fillColor=#153956;strokeColor=#153956;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="0" width="298" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_id" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="38" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-id-name" value="id" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=4;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="38" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-id-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="38" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_place_id" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="62" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-place_id-name" value="place_id" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=2;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="62" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-place_id-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="62" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_initials" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="86" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-initials-name" value="initials" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="86" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-initials-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="86" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_name" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="110" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-name-name" value="name" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="110" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-name-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="110" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_stars" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="134" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-stars-name" value="stars" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="134" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-stars-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="134" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_content" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="158" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-content-name" value="content" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="158" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-content-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="158" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_raw_label" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="182" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-raw_label-name" value="raw_label" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="182" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-raw_label-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="182" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_sentiment" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="206" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-sentiment-name" value="sentiment" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="206" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-sentiment-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="206" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_model_key" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="230" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-model_key-name" value="model_key" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="230" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-model_key-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="230" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_created_at" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="254" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-created_at-name" value="created_at" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="254" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-created_at-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="254" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews_is_demo" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_reviews" vertex="1">
+          <mxGeometry x="0" y="278" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-is_demo-name" value="is_demo" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="14" y="278" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews-is_demo-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_reviews" vertex="1" connectable="0">
+          <mxGeometry x="183" y="278" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="group_menu_items" value="" style="group;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="490" y="352" width="298" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items" value="menu_items" style="shape=rectangle;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#FFFFFF;fillColor=#153956;strokeColor=#153956;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="0" width="298" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_id" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="38" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-id-name" value="id" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=4;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="38" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-id-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="38" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_place_id" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="62" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-place_id-name" value="place_id" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=2;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="62" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-place_id-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="62" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_name" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="86" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-name-name" value="name" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="86" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-name-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="86" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_description" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="110" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-description-name" value="description" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="110" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-description-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="110" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_price_vnd" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="134" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-price_vnd-name" value="price_vnd" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="134" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-price_vnd-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="134" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_image" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="158" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-image-name" value="image" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="158" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-image-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="158" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items_sort_order" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_menu_items" vertex="1">
+          <mxGeometry x="0" y="182" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-sort_order-name" value="sort_order" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="14" y="182" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="menu_items-sort_order-type" value="INTEGER" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_menu_items" vertex="1" connectable="0">
+          <mxGeometry x="183" y="182" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="group_settings" value="" style="group;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="40" y="396" width="298" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="settings" value="settings" style="shape=rectangle;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#FFFFFF;fillColor=#153956;strokeColor=#153956;" parent="group_settings" vertex="1">
+          <mxGeometry x="0" y="0" width="298" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="settings_key" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#FFFFFF;" parent="group_settings" vertex="1">
+          <mxGeometry x="0" y="38" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settings-key-name" value="key" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=4;" parent="group_settings" vertex="1" connectable="0">
+          <mxGeometry x="14" y="38" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settings-key-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_settings" vertex="1" connectable="0">
+          <mxGeometry x="183" y="38" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settings_value" value="" style="shape=rectangle;html=1;strokeColor=#C9D5E0;fillColor=#F4F7FA;" parent="group_settings" vertex="1">
+          <mxGeometry x="0" y="62" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settings-value-name" value="value" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=left;fontSize=17;fontStyle=0;" parent="group_settings" vertex="1" connectable="0">
+          <mxGeometry x="14" y="62" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settings-value-type" value="TEXT" style="text;html=1;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Consolas;fontColor=#172F46;align=right;fontSize=16;fontColor=#4C6277;" parent="group_settings" vertex="1" connectable="0">
+          <mxGeometry x="183" y="62" width="101" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_reviews" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;entryX=0;entryY=0.5;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#0A6C63;strokeWidth=1.7;exitY=0.25;" parent="1" edge="1" source="places_id" target="reviews_place_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="426" y="76" />
+              <mxPoint x="426" y="106" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_menu_items" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;entryX=0;entryY=0.5;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#0A6C63;strokeWidth=1.7;exitY=0.75;" parent="1" edge="1" source="places_id" target="menu_items_place_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="382" y="88" />
+              <mxPoint x="382" y="426" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

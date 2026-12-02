@@ -28,7 +28,7 @@ export default function SearchFilters({
             id="place-search"
             value={filters.query}
             onChange={(e) => onChange({ ...filters, query: e.target.value })}
-            placeholder="Tên quán hoặc món ăn..."
+            placeholder="Tìm theo tên quán..."
           />
         </div>
       </div>

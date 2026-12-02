@@ -125,3 +125,6 @@
     grid-template-columns: 1fr;
   }
 }
+.explore-anchor {
+  scroll-margin-top: 84px;
+}

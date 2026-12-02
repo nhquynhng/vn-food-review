@@ -137,3 +137,13 @@
     height: 180px;
   }
 }
+.mini-reviews p {
+  color: #526b7b;
+  font-size: 12px;
+}
+.mini-reviews blockquote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}

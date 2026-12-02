@@ -35,7 +35,9 @@ function normalize(value: string) {
 }
 
 export function filterPlaces<T extends PlaceSummary>(places: T[], filters: Filters): T[] {
-  const query = normalize(filters.query);
+  const query = filters.query.normalize("NFC").toLowerCase().trim();
+  const queryWithoutDiacritics = normalize(query);
+  const matchDiacritics = query !== queryWithoutDiacritics;
   const targetCity = normalizeCityName(filters.city);
   const targetArea = normalize(filters.area).replace(/^(phuong|xa|thi tran)\s+/i, "");
   return places.filter((place) => {
@@ -45,8 +47,11 @@ export function filterPlaces<T extends PlaceSummary>(places: T[], filters: Filte
       filters.city === defaultFilters.city || normalizeCityName(cityPart) === targetCity;
     const areaMatch =
       filters.area === defaultFilters.area || normalize(areaPart).includes(targetArea);
+    const searchableName = matchDiacritics
+      ? place.name.normalize("NFC").toLowerCase()
+      : normalize(place.name);
     return (
-      normalize(`${place.name} ${place.location}`).includes(query) &&
+      searchableName.includes(query) &&
       cityMatch &&
       areaMatch &&
       place.rating >= filters.rating &&

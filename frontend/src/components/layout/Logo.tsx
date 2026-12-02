@@ -1,4 +1,4 @@
-import logoImage from "../../assets/foodinsight-logo.png";
+import logoImage from "../../assets/ban-do-am-thuc-logo.webp";
 
 export default function Logo({ onClick }: { onClick: () => void }) {
   return (

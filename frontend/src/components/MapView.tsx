@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import Icon from "./Icon";
@@ -7,7 +7,7 @@ import type { PlaceItem } from "../lib/models";
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 function markerColor(place: PlaceItem): string {
-  if (place.popularity_level === "insufficient") return "#64748b";
+  if (place.popularity_level === "insufficient" || !place.reviews) return "#64748b";
   if (place.sentiment === "Tích cực") return "#22c55e";
   if (place.sentiment === "Trung lập") return "#eab308";
   return "#ef4444";
@@ -21,11 +21,22 @@ export default function MapView({
   selected,
   setSelected,
   visiblePlaces,
+  focusPlaceId,
+  onDetail,
 }: {
   selected: number;
   setSelected: (n: number) => void;
   visiblePlaces: PlaceItem[];
+  focusPlaceId?: number;
+  onDetail?: (id: number) => void;
 }) {
+  const [mode, setMode] = useState<"places" | "sentiment">("places");
+  const [legendOpen, setLegendOpen] = useState(true);
+  const [zoomLevel, setZoomLevel] = useState(5);
+  const activePlace = onDetail ? visiblePlaces.find((place) => place.id === selected) : undefined;
+  const focusedPlace = visiblePlaces.find((place) => place.id === focusPlaceId);
+  const focusLat = focusedPlace?.latitude;
+  const focusLng = focusedPlace?.longitude;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
@@ -42,6 +53,7 @@ export default function MapView({
       attributionControl: false,
     });
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+    map.on("zoomend", () => setZoomLevel(Math.floor(map.getZoom())));
     mapRef.current = map;
 
     return () => {
@@ -59,15 +71,50 @@ export default function MapView({
     if (!visiblePlaces.length) return;
 
     const bounds = new maplibregl.LngLatBounds();
-    for (const p of visiblePlaces) {
+    const groups = new Map<string | number, PlaceItem[]>();
+    for (const place of visiblePlaces) {
+      const position = getLngLat(place);
+      bounds.extend(position);
+      let key: string | number = place.id;
+      if (onDetail && zoomLevel < 11) {
+        const coordinate = maplibregl.MercatorCoordinate.fromLngLat(position);
+        const cells = (512 * 2 ** zoomLevel) / 45;
+        key = `${Math.floor(coordinate.x * cells)}:${Math.floor(coordinate.y * cells)}`;
+      }
+      const group = groups.get(key);
+      if (group) group.push(place);
+      else groups.set(key, [place]);
+    }
+    for (const group of groups.values()) {
+      if (group.length > 1) {
+        const clusterBounds = new maplibregl.LngLatBounds();
+        group.forEach((place) => clusterBounds.extend(getLngLat(place)));
+        const element = document.createElement("button");
+        element.type = "button";
+        element.className = `map-cluster-button map-cluster-${mode}`;
+        element.textContent = String(group.length);
+        element.setAttribute("aria-label", `Phóng to nhóm ${group.length} địa điểm`);
+        element.onclick = () => {
+          const targetZoom = Math.min(13, Math.max(11, zoomLevel + 2));
+          map.fitBounds(clusterBounds, { padding: 60, maxZoom: targetZoom });
+        };
+        markersRef.current.push(
+          new maplibregl.Marker({ element }).setLngLat(clusterBounds.getCenter()).addTo(map),
+        );
+        continue;
+      }
+      const p = group[0];
       const lngLat = getLngLat(p);
-      bounds.extend(lngLat);
-      const color = markerColor(p);
+      const color = mode === "places" && onDetail ? "#087eaa" : markerColor(p);
       const isSelected = selected === p.id;
 
       const el = document.createElement("button");
       el.type = "button";
-      el.setAttribute("aria-label", `${p.name}, ${p.rating} sao`);
+      const hasSentiment = p.reviews > 0 && p.popularity_level !== "insufficient";
+      el.setAttribute(
+        "aria-label",
+        `${p.name}, ${mode === "sentiment" ? (hasSentiment ? p.sentiment : "chưa đủ đánh giá") : `${p.rating} sao`}`,
+      );
       el.style.cssText = [
         "display:inline-flex",
         "align-items:center",
@@ -83,7 +130,16 @@ export default function MapView({
         "cursor:pointer",
         "white-space:nowrap",
       ].join(";");
-      el.textContent = `★ ${p.rating}`;
+      el.textContent =
+        mode === "sentiment"
+          ? hasSentiment
+            ? p.sentiment === "Tích cực"
+              ? "☺"
+              : p.sentiment === "Trung lập"
+                ? "—"
+                : "☹"
+            : "?"
+          : `★ ${p.rating}`;
       el.onclick = () => {
         setSelected(p.id);
         map.flyTo({ center: lngLat, zoom: Math.max(map.getZoom(), 14), duration: 600 });
@@ -113,7 +169,10 @@ export default function MapView({
         .setLngLat(lngLat)
         .setDOMContent(preview);
 
-      const marker = new maplibregl.Marker({ element: el }).setLngLat(lngLat).setPopup(popup).addTo(map);
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat(lngLat)
+        .setPopup(popup)
+        .addTo(map);
       el.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "touch" && !popup.isOpen()) popup.addTo(map);
       });
@@ -138,7 +197,12 @@ export default function MapView({
         map.fitBounds(bounds, { padding: 48, maxZoom: 13 });
       }
     }
-  }, [visiblePlaces, selected, setSelected]);
+  }, [visiblePlaces, selected, setSelected, mode, onDetail, zoomLevel]);
+
+  useEffect(() => {
+    if (focusLng == null || focusLat == null) return;
+    mapRef.current?.flyTo({ center: [focusLng, focusLat], zoom: 14 });
+  }, [focusPlaceId, focusLng, focusLat]);
 
   function fitAll() {
     const map = mapRef.current;
@@ -161,7 +225,9 @@ export default function MapView({
         (pos) => {
           const lngLat: [number, number] = [pos.coords.longitude, pos.coords.latitude];
           userMarkerRef.current?.remove();
-          userMarkerRef.current = new maplibregl.Marker({ color: "#0284c7" }).setLngLat(lngLat).addTo(map);
+          userMarkerRef.current = new maplibregl.Marker({ color: "#0284c7" })
+            .setLngLat(lngLat)
+            .addTo(map);
           map.flyTo({ center: lngLat, zoom: 14, duration: 700 });
         },
         () => {
@@ -189,31 +255,121 @@ export default function MapView({
       </div>
       <div className="map-canvas">
         <div ref={containerRef} style={{ width: "100%", height: "100%", minHeight: 420 }} />
+        {onDetail && (
+          <div className="map-mode-switcher" aria-label="Chế độ hiển thị bản đồ">
+            <button
+              type="button"
+              aria-pressed={mode === "places"}
+              onClick={() => setMode("places")}
+            >
+              <Icon name="pin" size={15} />
+              Địa điểm
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === "sentiment"}
+              onClick={() => setMode("sentiment")}
+            >
+              <Icon name="activity" size={15} />
+              Cảm xúc
+            </button>
+          </div>
+        )}
+        {mode === "sentiment" && activePlace && onDetail && (
+          <div className="map-sentiment-preview">
+            <div className="map-place-preview-header">
+              <img src={activePlace.image} alt="" />
+              <div>
+                <strong>{activePlace.name}</strong>
+                <small>{activePlace.location}</small>
+              </div>
+            </div>
+            <p>
+              ★ {activePlace.rating} · {activePlace.reviews.toLocaleString("vi-VN")} đánh giá
+            </p>
+            {activePlace.price && <p>{activePlace.price}</p>}
+            {activePlace.reviews && activePlace.popularity_level !== "insufficient" ? (
+              <>
+                <p>
+                  <b>{activePlace.popularity_score ?? activePlace.positive}/100</b> điểm yêu thích
+                </p>
+                <div className="map-sentiment-stack" aria-hidden="true">
+                  <i className="green" style={{ width: `${activePlace.positive}%` }} />
+                  <i className="yellow" style={{ width: `${activePlace.neutral ?? 0}%` }} />
+                  <i className="red" style={{ width: `${activePlace.negative ?? 0}%` }} />
+                </div>
+                <p>
+                  {activePlace.positive}% tích cực
+                  {activePlace.neutral != null && ` · ${activePlace.neutral}% trung lập`}
+                  {activePlace.negative != null && ` · ${activePlace.negative}% tiêu cực`}
+                </p>
+              </>
+            ) : (
+              <p>Chưa đủ dữ liệu đánh giá</p>
+            )}
+            <button type="button" className="primary" onClick={() => onDetail(activePlace.id)}>
+              Xem chi tiết quán <Icon name="arrow" size={15} />
+            </button>
+          </div>
+        )}
         <div className="map-zoom" style={{ zIndex: 10 }}>
-          <button type="button" aria-label="Định vị vị trí hiện tại" title="Định vị" onClick={locateMe} style={{ display: "grid", placeItems: "center" }}>
+          <button
+            type="button"
+            aria-label="Định vị vị trí hiện tại"
+            title="Định vị"
+            onClick={locateMe}
+            style={{ display: "grid", placeItems: "center" }}
+          >
             <Icon name="pin" size={15} />
           </button>
-          <button type="button" aria-label="Phóng to bản đồ" onClick={() => mapRef.current?.zoomIn()}>
+          <button
+            type="button"
+            aria-label="Phóng to bản đồ"
+            onClick={() => mapRef.current?.zoomIn()}
+          >
             +
           </button>
-          <button type="button" aria-label="Thu nhỏ bản đồ" onClick={() => mapRef.current?.zoomOut()}>
+          <button
+            type="button"
+            aria-label="Thu nhỏ bản đồ"
+            onClick={() => mapRef.current?.zoomOut()}
+          >
             −
           </button>
         </div>
-        <div className="legend" style={{ zIndex: 10 }}>
-          <span>
-            <i className="green" />
-            Tích cực
-          </span>
-          <span>
-            <i className="yellow" />
-            Trung lập
-          </span>
-          <span>
-            <i className="red" />
-            Tiêu cực
-          </span>
-        </div>
+        {(!onDetail || mode === "sentiment") && (
+          <div className="legend map-legend" style={{ zIndex: 10 }}>
+            {onDetail && (
+              <button
+                type="button"
+                onClick={() => setLegendOpen(!legendOpen)}
+                aria-expanded={legendOpen}
+              >
+                Cảm xúc {legendOpen ? "−" : "+"}
+              </button>
+            )}
+            {(!onDetail || legendOpen) && (
+              <>
+                <span>
+                  <i className="green" />
+                  Tích cực
+                </span>
+                <span>
+                  <i className="yellow" />
+                  Trung lập
+                </span>
+                <span>
+                  <i className="red" />
+                  Tiêu cực
+                </span>
+                <span>
+                  <i style={{ background: "#64748b" }} />
+                  Chưa đủ đánh giá
+                </span>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

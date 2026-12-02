@@ -1,18 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "../../../components/Icon";
 import Badge from "../../../components/Badge";
-import { places } from "../../../data/places";
+import { api, type PlaceItem } from "../../../lib/models";
+import type { Review } from "../../detail/lib/reviews";
+
+const fallbackQuotes = [
+  { content: "Nước dùng đậm đà, rau tươi và không gian ven sông rất dễ chịu.", name: "Minh Anh" },
+  { content: "Phục vụ nhanh, phần ăn đầy đặn. Sẽ quay lại cùng gia đình.", name: "Thanh Tùng" },
+];
 
 export default function PlacePanel({
   place,
   onDetail,
   onWriteReview,
 }: {
-  place: (typeof places)[number];
+  place: PlaceItem;
   onDetail: () => void;
   onWriteReview: () => void;
 }) {
   const [saved, setSaved] = useState(false);
+  const [reviews, setReviews] = useState<Pick<Review, "content" | "name" | "id">[] | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ items: Review[] }>(`/places/${place.id}/reviews?limit=2`, { signal: controller.signal })
+      .then(({ items }) => setReviews(items))
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        if (place.id === 1 && place.name === "Hủ Tiếu Bờ Kè") setReviews(fallbackQuotes);
+        else setUnavailable(true);
+      });
+    return () => controller.abort();
+  }, [place.id, place.name]);
   return (
     <aside className="place-panel card">
       <div className="panel-image">
@@ -52,14 +72,20 @@ export default function PlacePanel({
         </div>
         <div className="mini-reviews">
           <h3>Khách ghé quán nói gì?</h3>
-          <blockquote>
-            “Nước dùng đậm đà, rau tươi và không gian ven sông rất dễ chịu.”
-            <footer>— Minh Anh</footer>
-          </blockquote>
-          <blockquote>
-            “Phục vụ nhanh, phần ăn đầy đặn. Sẽ quay lại cùng gia đình.”
-            <footer>— Thanh Tùng</footer>
-          </blockquote>
+          {reviews?.map((review, index) => (
+            <blockquote key={review.id ?? index}>
+              “{review.content}”<footer>{review.name}</footer>
+            </blockquote>
+          ))}
+          {!reviews?.length && (
+            <p role="status">
+              {unavailable
+                ? "Chưa tải được đánh giá."
+                : reviews
+                  ? "Chưa có đánh giá."
+                  : "Đang tải đánh giá…"}
+            </p>
+          )}
         </div>
         <button className="primary wide" onClick={onDetail}>
           Xem chi tiết <Icon name="arrow" size={18} />

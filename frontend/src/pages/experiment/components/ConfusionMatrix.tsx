@@ -17,14 +17,15 @@ export default function ConfusionMatrix({ detail, models, split, selectedId, onS
       </select></div>
     {loading ? <p role="status">Đang tải báo cáo…</p> : error ? <p role="alert">{error}</p> : !detail || (!matrix && !cmImageUrl) ? <p>Checkpoint chưa có dữ liệu confusion matrix.</p> : <>
       <p className="model-caption">{detail.id} · {evaluation?.sample_count ? `${evaluation.sample_count.toLocaleString("vi-VN")} review · ` : ""}{split}</p>
-      {matrix ? <div className="matrix-layout"><div className="axis-y">Nhãn thực tế</div>
+      {cmImageUrl ? <img src={artifactUrl(cmImageUrl)} alt={`Confusion matrix ${detail.name} (${split})`} style={{ width: "100%", maxWidth: 460, borderRadius: 12, margin: "8px auto", display: "block" }} />
+        : matrix ? <div className="matrix-layout"><div className="axis-y">Nhãn thực tế</div>
         <div className="matrix" style={{ gridTemplateColumns: `70px repeat(${detail.labels.length}, minmax(0, 1fr))` }}>
           <span />{detail.labels.map((label) => <b key={label}>Nhãn {label}</b>)}
           {matrix.map((row, i) => <Fragment key={i}><b>Nhãn {detail.labels[i]}</b>
             {row.map((value, j) => <i key={j} className={i === j ? "diag" : ""} style={{ opacity: 0.3 + 0.7 * value / max }}>{value}</i>)}
           </Fragment>)}
         </div><div className="axis-x">Nhãn dự đoán</div>
-      </div> : cmImageUrl ? <img src={artifactUrl(cmImageUrl)} alt={`Confusion matrix ${detail.id}`} style={{ width: "100%", maxWidth: 460, borderRadius: 12, margin: "8px auto", display: "block" }} /> : null}
+      </div> : null}
       <div className="table-wrap"><table><thead><tr><th>Nhãn</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số mẫu</th></tr></thead>
         <tbody>{Object.entries(evaluation?.per_label ?? {}).map(([label, scores]) => <tr key={label}><td>Nhãn {label}</td><td>{decimal(scores.precision)}</td><td>{decimal(scores.recall)}</td><td>{decimal(scores["f1-score"])}</td><td>{scores.support}</td></tr>)}</tbody>
       </table></div>

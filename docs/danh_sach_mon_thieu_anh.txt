@@ -1,0 +1,736 @@
+﻿DANH SÁCH MÓN THIẾU ẢNH · 02/12/2026
+
+Nguồn: backend/data/foodinsight.db và frontend/public/images/food/.
+Hiện thiếu ảnh ở 3.841/4.332 dòng thực đơn.
+Mô phỏng chạy data/gan_anh.py trên bản sao: gán được thêm 1.048 dòng.
+Sau khi gán ảnh sẵn có, còn 2.793 dòng cần bổ sung hoặc gán riêng, thuộc 578 tên món.
+Tên món được gộp theo cách chuẩn hóa của script. Các dòng xếp theo số lần xuất hiện.
+
+Ảnh món có thể đặt dưới frontend/public/images/food/<tên_thư_mục>/.
+Tên thư mục gợi ý ở bên phải. Riêng các món có thư mục sẵn nhưng chưa ghép được, có thể gán trực tiếp đường dẫn trong menu_items.image.
+Sau khi thêm ảnh, chạy từ thư mục gốc: .\backend\.venv\Scripts\python.exe -X utf8 .\data\gan_anh.py
+
+Trang Gợi ý thông minh: 9/9 nhóm món có tệp ảnh. Buffet nướng đang dùng ảnh cơm tấm; cần ảnh buffet nướng nếu muốn đúng món.
+
+MÓN CẦN BỔ SUNG ẢNH HOẶC GÁN RIÊNG
+Số dòng  Tên món  →  Thư mục ảnh
+   53  Nước sâm  →  nuoc_sam
+   41  Bánh flan  →  banh_flan
+   40  Sữa đậu nành  →  sua_dau_nanh
+   39  Kem vani  →  kem_vani
+   31  Matcha latte  →  matcha_latte
+   30  Cơm trắng  →  com_trang
+   27  Súp bí đỏ  →  sup_bi_do
+   26  Trứng chiên  →  trung_chien
+   22  Cơm chiên hải sản  →  com_chien_hai_san
+   21  Cà phê muối  →  ca_phe_muoi
+   21  Rau luộc  →  rau_luoc
+   20  Mì Ý sốt bò bằm  →  mi_y_sot_bo_bam
+   20  Sandwich gà  →  sandwich_ga
+   19  Nước ép táo  →  nuoc_ep_tao
+   19  Rau muống xào tỏi  →  rau_muong_xao_toi
+   18  Sữa tươi  →  sua_tuoi
+   17  Gà viên chiên  →  ga_vien_chien
+   17  Khoai tây nghiền  →  khoai_tay_nghien
+   17  Sữa chua  →  sua_chua
+   16  Cappuccino  →  cappuccino
+   16  Soda chanh  →  soda_chanh
+   16  Sữa chua trái cây  →  sua_chua_trai_cay
+   15  Bánh brownie  →  banh_brownie
+   15  Bánh croissant  →  banh_croissant
+   15  Bánh pancake chuối  →  banh_pancake_chuoi
+   15  Tokbokki  →  tokbokki
+   15  Trà đá  →  tra_da
+   14  Bánh su kem  →  banh_su_kem
+   14  Bún thêm  →  bun_them
+   14  Cá viên chiên  →  ca_vien_chien
+   14  Cacao nóng  →  cacao_nong
+   14  Chân gà sả tắc  →  chan_ga_sa_tac
+   14  Latte  →  latte
+   14  Nước ngọt lon  →  nuoc_ngot_lon
+   14  Trà hoa cúc  →  tra_hoa_cuc
+   14  Trứng hấp  →  trung_hap
+   13  Bắp xào  →  bap_xao
+   13  Burger gà  →  burger_ga
+   13  Cháo bí đỏ thịt gà  →  chao_bi_do_thit_ga
+   13  Cold brew cam  →  cold_brew_cam
+   13  Kem dừa  →  kem_dua
+   13  Nước ngọt  →  nuoc_ngot
+   12  Đậu hũ sốt cà  →  dau_hu_sot_ca
+   12  Nghêu hấp sả  →  ngheu_hap_sa
+   12  Nui phô mai  →  nui_pho_mai
+   12  Nước ép dưa hấu  →  nuoc_ep_dua_hau
+   12  Nước ép ổi  →  nuoc_ep_oi
+   11  Bò viên chiên  →  bo_vien_chien
+   11  Combo gà rán  →  combo_ga_ran
+   11  Mì Ý hải sản  →  mi_y_hai_san
+   11  Mì Ý sốt kem nấm  →  mi_y_sot_kem_nam
+   11  Nước dừa  →  nuoc_dua
+   11  Pudding trứng  →  pudding_trung
+   11  Rau củ hấp  →  rau_cu_hap
+   11  Salad cá ngừ  →  salad_ca_ngu
+   11  Salad rau củ  →  salad_rau_cu
+   10  Ba chỉ nướng  →  ba_chi_nuong
+   10  Bánh gạo lắc  →  banh_gao_lac
+   10  Gà không xương  →  ga_khong_xuong
+   10  Kem socola  →  kem_socola
+    9  Bánh tart trứng  →  banh_tart_trung
+    9  Cơm lam  →  com_lam
+    9  Cơm trứng cuộn  →  com_trung_cuon
+    9  Cơm viên gà rau củ  →  com_vien_ga_rau_cu
+    9  Gà kho gừng  →  ga_kho_gung
+    9  Gỏi đu đủ Thái  →  goi_du_du_thai
+    9  Kem matcha  →  kem_matcha
+    9  Mì thêm  →  mi_them
+    9  Mì trộn xúc xích  →  mi_tron_xuc_xich
+    9  Mực hấp gừng  →  muc_hap_gung
+    9  Nui gà rau củ  →  nui_ga_rau_cu
+    9  Salad Caesar  →  salad_caesar
+    9  Soda việt quất  →  soda_viet_quat
+    9  Thịt kho trứng  →  thit_kho_trung
+    9  Tom yum hải sản  →  tom_yum_hai_san
+    9  Trà dâu  →  tra_dau
+    9  Trà mãng cầu  →  tra_mang_cau
+    9  Trân châu đen  →  tran_chau_den
+    9  Xôi xoài  →  xoi_xoai
+    9  Xúc xích chiên  →  xuc_xich_chien
+    8  Americano đá  →  americano_da
+    8  Bánh waffle trái cây  →  banh_waffle_trai_cay
+    8  Bắp bò thêm  →  bap_bo_them
+    8  Bún chay  →  bun_chay
+    8  Burger bò  →  burger_bo
+    8  Burger phô mai  →  burger_pho_mai
+    8  Cá nướng muối ớt  →  ca_nuong_muoi_ot
+    8  Cà ri đỏ bò  →  ca_ri_do_bo
+    8  Canh bí đỏ  →  canh_bi_do
+    8  Cơm cá kho  →  com_ca_kho
+    8  Cơm sườn nướng  →  com_suon_nuong
+    8  Cơm thịt kho trứng  →  com_thit_kho_trung
+    8  Cơm trộn Hàn Quốc  →  com_tron_han_quoc
+    8  Gà nướng muối ớt  →  ga_nuong_muoi_ot
+    8  Khoai lang lắc  →  khoai_lang_lac
+    8  Mì xào hải sản  →  mi_xao_hai_san
+    8  Nước mía  →  nuoc_mia
+    8  Phở chay  →  pho_chay
+    8  Rau lẩu  →  rau_lau
+    8  Súp cua  →  sup_cua
+    8  Súp gà bắp  →  sup_ga_bap
+    8  Súp nấm  →  sup_nam
+    8  Trà trái cây nhiệt đới  →  tra_trai_cay_nhiet_doi
+    7  Bạch tuộc nướng sa tế  →  bach_tuoc_nuong_sa_te
+    7  Bánh quy bơ  →  banh_quy_bo
+    7  Bò lúc lắc  →  bo_luc_lac
+    7  Bò nướng lá lốt  →  bo_nuong_la_lot
+    7  Bò xào húng quế  →  bo_xao_hung_que
+    7  Bún thịt nướng  →  bun_thit_nuong
+    7  Cá hồi áp chảo  →  ca_hoi_ap_chao
+    7  Cà phê dừa  →  ca_phe_dua
+    7  Cà ri xanh gà  →  ca_ri_xanh_ga
+    7  Cháo thịt bằm  →  chao_thit_bam
+    7  Cơm cá hồi rau củ  →  com_ca_hoi_rau_cu
+    7  Cơm chiên thơm  →  com_chien_thom
+    7  Croissant bơ  →  croissant_bo
+    7  Ếch xào sả ớt  →  ech_xao_sa_ot
+    7  Hàu gọi thêm  →  hau_goi_them
+    7  Kem dâu  →  kem_dau
+    7  Mì hoành thánh  →  mi_hoanh_thanh
+    7  Mực gọi thêm  →  muc_goi_them
+    7  Mực hấp chanh  →  muc_hap_chanh
+    7  Nước cam  →  nuoc_cam
+    7  Rau củ nướng  →  rau_cu_nuong
+    7  Rau thêm  →  rau_them
+    7  Salad bắp  →  salad_bap
+    7  Sườn ram  →  suon_ram
+    7  Thạch trái cây  →  thach_trai_cay
+    7  Tokbokki phô mai  →  tokbokki_pho_mai
+    7  Trà gừng  →  tra_gung
+    7  Ức vịt sốt cam  →  uc_vit_sot_cam
+    6  Americano  →  americano
+    6  Bánh mousse chanh dây  →  banh_mousse_chanh_day
+    6  Bún mọc  →  bun_moc
+    6  Bún riêu chay  →  bun_rieu_chay
+    6  Bún riêu cua  →  bun_rieu_cua
+    6  Cà ri chay  →  ca_ri_chay
+    6  Cacao sữa  →  cacao_sua
+    6  Cánh gà nướng  →  canh_ga_nuong
+    6  Canh kim chi  →  canh_kim_chi
+    6  Cold brew  →  cold_brew
+    6  Cơm bò xào  →  com_bo_xao
+    6  Cơm chay thập cẩm  →  com_chay_thap_cam
+    6  Cơm gạo lứt cá hồi  →  com_gao_lut_ca_hoi
+    6  Cơm gạo lứt gà nướng  →  com_gao_lut_ga_nuong
+    6  Cơm thịt viên sốt cà  →  com_thit_vien_sot_ca
+    6  Combo gia đình  →  combo_gia_dinh
+    6  Combo nước uống  →  combo_nuoc_uong
+    6  Đậu hũ  →  dau_hu
+    6  Đậu hũ sốt nấm  →  dau_hu_sot_nam
+    6  Gà gọi thêm  →  ga_goi_them
+    6  Gà nướng mật ong  →  ga_nuong_mat_ong
+    6  Gà nướng thảo mộc  →  ga_nuong_thao_moc
+    6  Gỏi miến  →  goi_mien
+    6  Hojicha latte  →  hojicha_latte
+    6  Kem xoài  →  kem_xoai
+    6  Mì cay hải sản  →  mi_cay_hai_san
+    6  Mì xào bò  →  mi_xao_bo
+    6  Miến trộn hải sản  →  mien_tron_hai_san
+    6  Nấm gọi thêm  →  nam_goi_them
+    6  Nem nướng  →  nem_nuong
+    6  Nước ép cần tây táo  →  nuoc_ep_can_tay_tao
+    6  Nước ép thơm  →  nuoc_ep_thom
+    6  Ốc len xào dừa  →  oc_len_xao_dua
+    6  Phở gà  →  pho_ga
+    6  Phở gà đùi  →  pho_ga_dui
+    6  Salad ức gà  →  salad_uc_ga
+    6  Sò điệp nướng  →  so_diep_nuong
+    6  Sò huyết rang me  →  so_huyet_rang_me
+    6  Sữa bắp  →  sua_bap
+    6  Sữa tươi trân châu đường đen  →  sua_tuoi_tran_chau_duong_den
+    6  Sườn bò gọi thêm  →  suon_bo_goi_them
+    6  Sườn cừu nướng  →  suon_cuu_nuong
+    6  Tôm thêm  →  tom_them
+    6  Trà gừng mật ong  →  tra_gung_mat_ong
+    6  Trà hibiscus  →  tra_hibiscus
+    6  Vé buffet nướng cơ bản  →  ve_buffet_nuong_co_ban
+    6  Vé buffet nướng hải sản  →  ve_buffet_nuong_hai_san
+    6  Vé buffet nướng nâng cao  →  ve_buffet_nuong_nang_cao
+    6  Vé buffet nướng trẻ em  →  ve_buffet_nuong_tre_em
+    5  Ba chỉ bò thêm  →  ba_chi_bo_them
+    5  Ba chỉ heo gọi thêm  →  ba_chi_heo_goi_them
+    5  Bánh căn  →  banh_can
+    5  Bánh croissant hạnh nhân  →  banh_croissant_hanh_nhan
+    5  Bò bít tết  →  bo_bit_tet
+    5  Bún gạo lứt trộn  →  bun_gao_lut_tron
+    5  Cá chẽm áp chảo  →  ca_chem_ap_chao
+    5  Cá hấp cuốn rau  →  ca_hap_cuon_rau
+    5  Cà phê trứng  →  ca_phe_trung
+    5  Canh rong biển  →  canh_rong_bien
+    5  Chả mực  →  cha_muc
+    5  Cháo nấm  →  chao_nam
+    5  Cua rang me  →  cua_rang_me
+    5  Gỏi bò bóp thấu  →  goi_bo_bop_thau
+    5  Gỏi gà  →  goi_ga
+    5  Há cảo hấp  →  ha_cao_hap
+    5  Khay nấm tổng hợp  →  khay_nam_tong_hop
+    5  Kim chi gọi thêm  →  kim_chi_goi_them
+    5  Mì lạnh  →  mi_lanh
+    5  Mì tươi  →  mi_tuoi
+    5  Mì tương đen  →  mi_tuong_den
+    5  Miến trộn Hàn Quốc  →  mien_tron_han_quoc
+    5  Nấm kho tiêu  →  nam_kho_tieu
+    5  Nước ép cà rốt  →  nuoc_ep_ca_rot
+    5  Ốc hương rang muối  →  oc_huong_rang_muoi
+    5  Ốc hương xào bơ  →  oc_huong_xao_bo
+    5  Pizza bò bằm  →  pizza_bo_bam
+    5  Pizza gà nấm  →  pizza_ga_nam
+    5  Pizza hải sản  →  pizza_hai_san
+    5  Pizza mini trẻ em  →  pizza_mini_tre_em
+    5  Pizza phô mai  →  pizza_pho_mai
+    5  Pizza xúc xích  →  pizza_xuc_xich
+    5  Rau cuốn gọi thêm  →  rau_cuon_goi_them
+    5  Salad gọi thêm  →  salad_goi_them
+    5  Sandwich trứng  →  sandwich_trung
+    5  Sò điệp nướng mỡ hành  →  so_diep_nuong_mo_hanh
+    5  Sữa gạo  →  sua_gao
+    5  Sườn nướng  →  suon_nuong
+    5  Trà sen đá  →  tra_sen_da
+    5  Trứng chần  →  trung_chan
+    5  Xôi đậu xanh  →  xoi_dau_xanh
+    5  Xúc xích gọi thêm  →  xuc_xich_goi_them
+    5  Xúc xích nướng  →  xuc_xich_nuong
+    5  Yến mạch chuối  →  yen_mach_chuoi
+    4  Ba chỉ bò nhúng lẩu  →  ba_chi_bo_nhung_lau
+    4  Bánh bao kim sa  →  banh_bao_kim_sa
+    4  Bánh bao xá xíu  →  banh_bao_xa_xiu
+    4  Bánh bông lan trứng muối  →  banh_bong_lan_trung_muoi
+    4  Bánh chuối nướng  →  banh_chuoi_nuong
+    4  Bánh donut socola  →  banh_donut_socola
+    4  Bún nem nướng  →  bun_nem_nuong
+    4  Bún nước lèo  →  bun_nuoc_leo
+    4  Cá nướng  →  ca_nuong
+    4  Cacao đá xay  →  cacao_da_xay
+    4  Canh rau ngót  →  canh_rau_ngot
+    4  Chả giò  →  cha_gio
+    4  Chân gà hấp tàu xì  →  chan_ga_hap_tau_xi
+    4  Cháo cá lóc  →  chao_ca_loc
+    4  Cháo gà xé  →  chao_ga_xe
+    4  Cháo tôm rau củ  →  chao_tom_rau_cu
+    4  Cơm cá hồi nướng  →  com_ca_hoi_nuong
+    4  Cơm cà ri Nhật  →  com_ca_ri_nhat
+    4  Cơm xá xíu  →  com_xa_xiu
+    4  Cút lộn xào me  →  cut_lon_xao_me
+    4  Dừa dầm  →  dua_dam
+    4  Dừa tươi  →  dua_tuoi
+    4  Gà chiên nước mắm  →  ga_chien_nuoc_mam
+    4  Gà nướng mắc khén  →  ga_nuong_mac_khen
+    4  Gỏi xoài tôm  →  goi_xoai_tom
+    4  Gyoza  →  gyoza
+    4  Há cảo tôm  →  ha_cao_tom
+    4  Latte nóng  →  latte_nong
+    4  Mì Ý sốt cà chua  →  mi_y_sot_ca_chua
+    4  Mực nhúng lẩu  →  muc_nhung_lau
+    4  Mực thêm  →  muc_them
+    4  Nấm thập cẩm  →  nam_thap_cam
+    4  Ốc bươu nướng tiêu  →  oc_buou_nuong_tieu
+    4  Ốc mỡ xào bơ tỏi  →  oc_mo_xao_bo_toi
+    4  Ramen gà  →  ramen_ga
+    4  Ramen miso  →  ramen_miso
+    4  Rau lẩu tổng hợp  →  rau_lau_tong_hop
+    4  Rau luộc kho quẹt  →  rau_luoc_kho_quet
+    4  Salad bắp cải  →  salad_bap_cai
+    4  Soda chanh dây  →  soda_chanh_day
+    4  Sữa chua mít  →  sua_chua_mit
+    4  Sữa chua nếp cẩm  →  sua_chua_nep_cam
+    4  Sữa tươi đường đen  →  sua_tuoi_duong_den
+    4  Súp miso  →  sup_miso
+    4  Thạch dừa  →  thach_dua
+    4  Tôm gọi thêm  →  tom_goi_them
+    4  Udon bò  →  udon_bo
+    4  Udon rau củ  →  udon_rau_cu
+    4  Viên thả lẩu  →  vien_tha_lau
+    4  Xíu mại  →  xiu_mai
+    4  Xôi mặn  →  xoi_man
+    4  Xôi xá xíu  →  xoi_xa_xiu
+    3  Ba chỉ bò gọi thêm  →  ba_chi_bo_goi_them
+    3  Bánh củ cải  →  banh_cu_cai
+    3  Bánh khoái  →  banh_khoai
+    3  Bánh mochi  →  banh_mochi
+    3  Bì cuốn  →  bi_cuon
+    3  Cá bống kho tiêu  →  ca_bong_kho_tieu
+    3  Canh khổ qua nhồi thịt  →  canh_kho_qua_nhoi_thit
+    3  Canh rau ngót thịt bằm  →  canh_rau_ngot_thit_bam
+    3  Cháo bò cà rốt  →  chao_bo_ca_rot
+    3  Cháo hải sản  →  chao_hai_san
+    3  Cháo sườn  →  chao_suon
+    3  Cơm chiên Dương Châu  →  com_chien_duong_chau
+    3  Cơm chiên tỏi  →  com_chien_toi
+    3  Cơm cuộn trứng  →  com_cuon_trung
+    3  Cơm gạo lứt  →  com_gao_lut
+    3  Cơm trắng gọi thêm  →  com_trang_goi_them
+    3  Đậu hũ gọi thêm  →  dau_hu_goi_them
+    3  Đậu hũ non  →  dau_hu_non
+    3  Đậu hũ sốt cà chua  →  dau_hu_sot_ca_chua
+    3  Gà đồi nướng  →  ga_doi_nuong
+    3  Gà nướng sả  →  ga_nuong_sa
+    3  Gà sốt cay Hàn Quốc  →  ga_sot_cay_han_quoc
+    3  Ghẹ hấp  →  ghe_hap
+    3  Ghẹ hấp sả  →  ghe_hap_sa
+    3  Gỏi sứa  →  goi_sua
+    3  Hoành thánh chiên  →  hoanh_thanh_chien
+    3  Kem bơ  →  kem_bo
+    3  Lẩu mắm  →  lau_mam
+    3  Mì gà  →  mi_ga
+    3  Mì gọi thêm  →  mi_goi_them
+    3  Mì vịt tiềm  →  mi_vit_tiem
+    3  Miến măng gà  →  mien_mang_ga
+    3  Nấm thập cẩm gọi thêm  →  nam_thap_cam_goi_them
+    3  Nem rán  →  nem_ran
+    3  Nui sườn  →  nui_suon
+    3  Nước dùng gọi thêm  →  nuoc_dung_goi_them
+    3  Ốc xào bơ tỏi  →  oc_xao_bo_toi
+    3  Pizza rau củ  →  pizza_rau_cu
+    3  Rau cải xào tỏi  →  rau_cai_xao_toi
+    3  Rau câu dừa  →  rau_cau_dua
+    3  Rau rừng xào  →  rau_rung_xao
+    3  Salad rong biển  →  salad_rong_bien
+    3  Sườn hấp  →  suon_hap
+    3  Sườn ram mặn  →  suon_ram_man
+    3  Sushi cá hồi  →  sushi_ca_hoi
+    3  Sushi tôm chín  →  sushi_tom_chin
+    3  Takoyaki  →  takoyaki
+    3  Tempura tôm  →  tempura_tom
+    3  Thạch phô mai  →  thach_pho_mai
+    3  Tôm nhúng lẩu  →  tom_nhung_lau
+    3  Tôm sốt bơ tỏi  →  tom_sot_bo_toi
+    3  Trà dâu tằm  →  tra_dau_tam
+    3  Trái cây dầm  →  trai_cay_dam
+    3  Trứng hấp kiểu Nhật  →  trung_hap_kieu_nhat
+    3  Vé buffet lẩu cơ bản  →  ve_buffet_lau_co_ban
+    3  Vé buffet lẩu hải sản  →  ve_buffet_lau_hai_san
+    3  Vé buffet lẩu nâng cao  →  ve_buffet_lau_nang_cao
+    3  Vé buffet lẩu trẻ em  →  ve_buffet_lau_tre_em
+    3  Xôi gà  →  xoi_ga
+    3  Xôi ngũ sắc  →  xoi_ngu_sac
+    2  Ba chỉ heo nhúng lẩu  →  ba_chi_heo_nhung_lau
+    2  Ba chỉ heo nướng  →  ba_chi_heo_nuong
+    2  Ba chỉ nướng sa tế  →  ba_chi_nuong_sa_te
+    2  Bạch tuộc nhúng lẩu  →  bach_tuoc_nhung_lau
+    2  Bánh áp chao  →  banh_ap_chao
+    2  Bánh đa cua  →  banh_da_cua
+    2  Bánh gạo lắc phô mai  →  banh_gao_lac_pho_mai
+    2  Bánh nậm  →  banh_nam
+    2  Bánh ram ít  →  banh_ram_it
+    2  Bánh ướt thịt nướng  →  banh_uot_thit_nuong
+    2  Bắp bò gọi thêm  →  bap_bo_goi_them
+    2  Bắp bò nhúng lẩu  →  bap_bo_nhung_lau
+    2  Bò bít tết sốt tiêu  →  bo_bit_tet_sot_tieu
+    2  Bò viên thêm  →  bo_vien_them
+    2  Bò xào hành tây  →  bo_xao_hanh_tay
+    2  Buffet lẩu cao cấp  →  buffet_lau_cao_cap
+    2  Buffet lẩu hải sản  →  buffet_lau_hai_san
+    2  Buffet lẩu tiêu chuẩn  →  buffet_lau_tieu_chuan
+    2  Buffet nướng cao cấp  →  buffet_nuong_cao_cap
+    2  Buffet nướng hải sản  →  buffet_nuong_hai_san
+    2  Buffet nướng tiêu chuẩn  →  buffet_nuong_tieu_chuan
+    2  Bún gọi thêm  →  bun_goi_them
+    2  Bún nấm  →  bun_nam
+    2  Cá hấp xì dầu  →  ca_hap_xi_dau
+    2  Cá hồi gọi thêm  →  ca_hoi_goi_them
+    2  Cá lóc nướng trui  →  ca_loc_nuong_trui
+    2  Cá suối nướng  →  ca_suoi_nuong
+    2  Cà tím nướng mỡ hành  →  ca_tim_nuong_mo_hanh
+    2  Cacao đá  →  cacao_da
+    2  Cánh gà chiên  →  canh_ga_chien
+    2  Cháo canh  →  chao_canh
+    2  Cơm cháy sốt dê  →  com_chay_sot_de
+    2  Cơm chiên nấm  →  com_chien_nam
+    2  Cơm lươn nướng  →  com_luon_nuong
+    2  Dê tái chanh  →  de_tai_chanh
+    2  Dồi sụn nướng  →  doi_sun_nuong
+    2  Gà hấp hành  →  ga_hap_hanh
+    2  Gà nướng cơm lam  →  ga_nuong_com_lam
+    2  Gà nướng sốt cay  →  ga_nuong_sot_cay
+    2  Gỏi gà bắp cải  →  goi_ga_bap_cai
+    2  Gỏi miến hải sản Thái  →  goi_mien_hai_san_thai
+    2  Kem cheese  →  kem_cheese
+    2  Khoai tây lắc phô mai  →  khoai_tay_lac_pho_mai
+    2  Mandu hấp  →  mandu_hap
+    2  Matcha dâu  →  matcha_dau
+    2  Mì xá xíu  →  mi_xa_xiu
+    2  Miến gà  →  mien_ga
+    2  Nạc vai bò nướng  →  nac_vai_bo_nuong
+    2  Nấm nướng bơ  →  nam_nuong_bo
+    2  Nem cua bể nhỏ  →  nem_cua_be_nho
+    2  Panna cotta  →  panna_cotta
+    2  Phở gà xé  →  pho_ga_xe
+    2  Quẩy  →  quay
+    2  Rau lẩu gọi thêm  →  rau_lau_goi_them
+    2  Rau sống thêm  →  rau_song_them
+    2  Salad cá hồi  →  salad_ca_hoi
+    2  Salad tôm bơ  →  salad_tom_bo
+    2  Sườn heo sốt mật ong  →  suon_heo_sot_mat_ong
+    2  Sườn nướng mật ong  →  suon_nuong_mat_ong
+    2  Súp kem nấm  →  sup_kem_nam
+    2  Tàu hũ nước đường  →  tau_hu_nuoc_duong
+    2  Thịt trâu gác bếp  →  thit_trau_gac_bep
+    2  Trà gạo rang  →  tra_gao_rang
+    2  Viên thả lẩu gọi thêm  →  vien_tha_lau_goi_them
+    2  Vịt quay  →  vit_quay
+    1  Ba chỉ bò nướng  →  ba_chi_bo_nuong
+    1  Bánh bò thốt nốt  →  banh_bo_thot_not
+    1  Bánh căn hải sản  →  banh_can_hai_san
+    1  Bánh canh chả cá  →  banh_canh_cha_ca
+    1  Bánh canh hẹ  →  banh_canh_he
+    1  Bánh canh Trảng Bàng  →  banh_canh_trang_bang
+    1  Bánh chưng Bờ Đậu  →  banh_chung_bo_dau
+    1  Bánh cống  →  banh_cong
+    1  Bánh đa cua đặc biệt  →  banh_da_cua_dac_biet
+    1  Bánh đa cua thịt bò  →  banh_da_cua_thit_bo
+    1  Bánh đa tôm  →  banh_da_tom
+    1  Bánh đa trộn  →  banh_da_tron
+    1  Bánh đa xúc hến  →  banh_da_xuc_hen
+    1  Bánh đập  →  banh_dap
+    1  Bánh gai  →  banh_gai
+    1  Bánh hỏi cháo lòng  →  banh_hoi_chao_long
+    1  Bánh khoái tép  →  banh_khoai_tep
+    1  Bánh mì que  →  banh_mi_que
+    1  Bánh mì que cay đôi  →  banh_mi_que_cay_doi
+    1  Bánh mì que pate  →  banh_mi_que_pate
+    1  Bánh mì que pate chà bông  →  banh_mi_que_pate_cha_bong
+    1  Bánh mì que phô mai  →  banh_mi_que_pho_mai
+    1  Bánh mì que ruốc  →  banh_mi_que_ruoc
+    1  Bánh mì que trứng  →  banh_mi_que_trung
+    1  Bánh mướt  →  banh_muot
+    1  Bánh phu thê  →  banh_phu_the
+    1  Bánh tai  →  banh_tai
+    1  Bánh tằm cay  →  banh_tam_cay
+    1  Bánh tẻ  →  banh_te
+    1  Bánh tét lá cẩm  →  banh_tet_la_cam
+    1  Bê chao  →  be_chao
+    1  Bò bảy món  →  bo_bay_mon
+    1  Bò bía  →  bo_bia
+    1  Bò bít tết sốt nấm  →  bo_bit_tet_sot_nam
+    1  Bò tơ hấp  →  bo_to_hap
+    1  Bò tơ nướng  →  bo_to_nuong
+    1  Bột chiên  →  bot_chien
+    1  Bún bề bề  →  bun_be_be
+    1  Bún bò  →  bun_bo (đã có ảnh trong thư mục; cần gán riêng)
+    1  Bún bò chả cua  →  bun_bo_cha_cua
+    1  Bún bò đặc biệt  →  bun_bo_dac_biet
+    1  Bún bò giò heo  →  bun_bo_gio_heo
+    1  Bún bò huyết  →  bun_bo_huyet
+    1  Bún bò tái  →  bun_bo_tai
+    1  Bún bò tái chả  →  bun_bo_tai_cha
+    1  Bún cua  →  bun_cua
+    1  Bún đỏ  →  bun_do
+    1  Bún sứa  →  bun_sua
+    1  Bún thang  →  bun_thang
+    1  Bún thang lươn  →  bun_thang_luon
+    1  Bún và rau thêm  →  bun_va_rau_them
+    1  Burger cá  →  burger_ca
+    1  Cá hồi nướng  →  ca_hoi_nuong
+    1  Cá kèo kho tộ  →  ca_keo_kho_to
+    1  Cá linh chiên giòn  →  ca_linh_chien_gion
+    1  Cá nướng nghệ  →  ca_nuong_nghe
+    1  Cà phê nâu đá  →  ca_phe_nau_da
+    1  Cá phi lê nhúng lẩu  →  ca_phi_le_nhung_lau
+    1  Cá rán thêm  →  ca_ran_them
+    1  Cá tai tượng chiên xù  →  ca_tai_tuong_chien_xu
+    1  Cá tẩm riềng nướng  →  ca_tam_rieng_nuong
+    1  Cá thêm  →  ca_them
+    1  Cá thòi lòi nướng  →  ca_thoi_loi_nuong
+    1  Cải mèo xào tỏi  →  cai_meo_xao_toi
+    1  Canh cá rô  →  canh_ca_ro
+    1  Canh hến thêm  →  canh_hen_them
+    1  Canh rau sắn  →  canh_rau_san
+    1  Cao lầu  →  cao_lau
+    1  Chả cua thêm  →  cha_cua_them
+    1  Chả lá lốt  →  cha_la_lot
+    1  Chả tôm  →  cha_tom
+    1  Cháo hạt sen  →  chao_hat_sen
+    1  Cháo trắng  →  chao_trang
+    1  Cháo vạt giường  →  chao_vat_giuong
+    1  Cơm bò bulgogi  →  com_bo_bulgogi
+    1  Cơm cá bống kho  →  com_ca_bong_kho
+    1  Cơm cháy  →  com_chay
+    1  Cơm chiên dứa  →  com_chien_dua
+    1  Cơm sen  →  com_sen
+    1  Cơm thịt kho sả  →  com_thit_kho_sa
+    1  Cuốn rau đậu hũ  →  cuon_rau_dau_hu
+    1  Đậu hũ sốt cay  →  dau_hu_sot_cay
+    1  Dê hầm thuốc bắc  →  de_ham_thuoc_bac
+    1  Dê hấp sả  →  de_hap_sa
+    1  Dê nướng  →  de_nuong
+    1  Dê nướng sa tế  →  de_nuong_sa_te
+    1  Dê nướng tảng  →  de_nuong_tang
+    1  Dẻ sườn bò nướng  →  de_suon_bo_nuong
+    1  Dê xào lăn  →  de_xao_lan
+    1  Dê xào sả ớt  →  de_xao_sa_ot
+    1  Don  →  don
+    1  Don bánh tráng  →  don_banh_trang
+    1  Don bánh tráng đặc biệt  →  don_banh_trang_dac_biet
+    1  Don đặc biệt  →  don_dac_biet
+    1  Don trứng cút  →  don_trung_cut
+    1  Dừa dầm cacao  →  dua_dam_cacao
+    1  Dừa dầm sầu riêng  →  dua_dam_sau_rieng
+    1  Dừa dầm truyền thống  →  dua_dam_truyen_thong
+    1  Gà đen hấp gừng  →  ga_den_hap_gung
+    1  Gà Đông Tảo hấp  →  ga_dong_tao_hap
+    1  Gà xiên nướng sa tế  →  ga_xien_nuong_sa_te
+    1  Gỏi bưởi  →  goi_buoi
+    1  Gỏi cá  →  goi_ca
+    1  Gỏi cá đục  →  goi_ca_duc
+    1  Gỏi củ hũ dừa  →  goi_cu_hu_dua
+    1  Gỏi ngó sen  →  goi_ngo_sen
+    1  Gỏi ngó sen chay  →  goi_ngo_sen_chay
+    1  Gỏi ngó sen tôm thịt  →  goi_ngo_sen_tom_thit
+    1  Gỏi tỏi  →  goi_toi
+    1  Hến xào xúc bánh tráng  →  hen_xao_xuc_banh_trang
+    1  Hoành thánh súp  →  hoanh_thanh_sup
+    1  Kẹo cu đơ  →  keo_cu_do
+    1  Khâu nhục  →  khau_nhuc
+    1  Lẩu mắm cá kèo  →  lau_mam_ca_keo
+    1  Lẩu mắm đặc biệt  →  lau_mam_dac_biet
+    1  Lẩu mắm hai người  →  lau_mam_hai_nguoi
+    1  Lẩu mắm hải sản  →  lau_mam_hai_san
+    1  Lợn bản hấp  →  lon_ban_hap
+    1  Lợn bản nướng  →  lon_ban_nuong
+    1  Lợn quay  →  lon_quay
+    1  Lòng cá xào hành  →  long_ca_xao_hanh
+    1  Mâm cơm hai người  →  mam_com_hai_nguoi
+    1  Mẹt bánh Huế  →  met_banh_hue
+    1  Mẹt bánh xèo nem lụi  →  met_banh_xeo_nem_lui
+    1  Mì hến  →  mi_hen
+    1  Miến dong gà  →  mien_dong_ga
+    1  Miến hải sản  →  mien_hai_san
+    1  Nạc vai bò nhúng lẩu  →  nac_vai_bo_nhung_lau
+    1  Nem cua bể  →  nem_cua_be
+    1  Ngao hấp sả  →  ngao_hap_sa
+    1  Nhút xào  →  nhut_xao
+    1  Nộm da trâu  →  nom_da_trau
+    1  Nước chanh sả  →  nuoc_chanh_sa
+    1  Nước ép dứa  →  nuoc_ep_dua
+    1  Nước mơ  →  nuoc_mo
+    1  Nước sấu  →  nuoc_sau
+    1  Nước vối  →  nuoc_voi
+    1  Ốc mít luộc  →  oc_mit_luoc
+    1  Ốc núi hấp  →  oc_nui_hap
+    1  Phở khô  →  pho_kho
+    1  Phở khô bò tái  →  pho_kho_bo_tai
+    1  Phở khô bò viên  →  pho_kho_bo_vien
+    1  Phở khô đặc biệt  →  pho_kho_dac_biet
+    1  Phở khô gà  →  pho_kho_ga
+    1  Phở khô Gia Lai  →  pho_kho_gia_lai
+    1  Quẩy giòn  →  quay_gion
+    1  Ram bắp  →  ram_bap
+    1  Ram cuốn cải  →  ram_cuon_cai
+    1  Rau cải mèo xào  →  rau_cai_meo_xao
+    1  Rau đồng tổng hợp  →  rau_dong_tong_hop
+    1  Rau rừng xào tỏi  →  rau_rung_xao_toi
+    1  Rau và bánh tráng thêm  →  rau_va_banh_trang_them
+    1  Rau vườn thêm  →  rau_vuon_them
+    1  Sữa chua Mộc Châu  →  sua_chua_moc_chau
+    1  Sữa ngô  →  sua_ngo
+    1  Sườn nướng thêm  →  suon_nuong_them
+    1  Thạch dừa lá dứa  →  thach_dua_la_dua
+    1  Thắng cố  →  thang_co
+    1  Thắng cố bò  →  thang_co_bo
+    1  Thịt chua  →  thit_chua
+    1  Thịt lợn bản nướng  →  thit_lon_ban_nuong
+    1  Trà cung đình  →  tra_cung_dinh
+    1  Trà sâm  →  tra_sam
+    1  Trà sen  →  tra_sen
+    1  Trà xanh Thái Nguyên  →  tra_xanh_thai_nguyen
+    1  Trái cây tô  →  trai_cay_to
+    1  Trứng chiên kiểu Thái  →  trung_chien_kieu_thai
+    1  Trứng ốp la  →  trung_op_la
+    1  Xôi đỗ đen  →  xoi_do_den
+    1  Xôi gà xé  →  xoi_ga_xe
+    1  Xôi lạc  →  xoi_lac
+    1  Xôi nếp nương  →  xoi_nep_nuong
+    1  Xôi pate chả  →  xoi_pate_cha
+    1  Xôi thịt kho  →  xoi_thit_kho
+    1  Xôi tím  →  xoi_tim
+    1  Xôi trám  →  xoi_tram
+    1  Xôi trứng kho  →  xoi_trung_kho
+
+ẢNH ĐÃ CÓ, CÓ THỂ GÁN BẰNG SCRIPT
+Số dòng  Tên món
+   61  Trà tắc
+   49  Trà đào cam sả
+   30  Nước ép cam
+   28  Khoai tây chiên
+   24  Bánh mì bơ tỏi
+   24  Lẩu Thái hải sản
+   22  Bánh tiramisu
+   20  Cà phê sữa đá
+   16  Sinh tố bơ
+   14  Chè hạt sen
+   14  Gà rán giòn
+   14  Lẩu bò
+   14  Lẩu kim chi
+   13  Bạc xỉu
+   13  Bánh mì phô mai
+   12  Bánh xèo tôm thịt
+   12  Chè Thái / Chè thái
+   12  Hàu nướng mỡ hành
+   11  Bánh cheesecake
+   11  Bánh mì trứng
+   11  Bánh tráng nướng
+   11  Bánh tráng trộn
+   11  Lẩu cá chua cay
+   11  Lẩu gà lá é
+   10  Bánh tráng cuốn
+   10  Chè đậu xanh
+   10  Gà rán sốt cay
+   10  Lẩu nấm
+   10  Lẩu riêu cua bắp bò
+   10  Mực nướng sa tế
+   10  Tôm nướng muối ớt
+   10  Trà sữa khoai môn
+   10  Trà sữa lài
+   10  Trà sữa ô long
+   10  Trà sữa socola
+   10  Trà sữa trân châu
+    9  Cơm tấm sườn bì chả
+    9  Hủ tiếu chay
+    9  Trà sữa pudding
+    8  Bánh mì bò kho
+    8  Bánh mì thịt
+    8  Bánh xèo chay
+    8  Chả cá
+    8  Cơm gà xối mỡ
+    8  Gỏi cuốn
+    8  Phô mai que
+    8  Sinh tố chuối
+    8  Trà chanh dây
+    7  Bánh xèo hải sản
+    7  Bún bò Huế
+    7  Bún cá
+    7  Bún chả
+    7  Hàu nướng phô mai
+    7  Hủ tiếu Nam Vang
+    7  Khoai tây chiên gọi thêm
+    7  Pad Thái
+    7  Phở bò tái
+    7  Trà sữa matcha
+    6  Bánh khọt
+    6  Bánh mì chả
+    6  Bánh mì gà
+    6  Bánh mì pate
+    6  Bánh tráng cuốn thịt heo
+    6  Bánh xèo thịt bò
+    6  Cá kho tộ
+    6  Cà phê đen đá
+    6  Chả cá Thái
+    6  Chả giò chay
+    6  Cơm gà luộc
+    6  Cơm gà nướng
+    6  Cơm gà rán
+    6  Lẩu cá kèo
+    6  Nem chua rán
+    6  Phở bò chín
+    6  Phở bò viên
+    6  Phở đặc biệt
+    6  Sinh tố xoài
+    6  Trà sữa kem cheese
+    6  Trà sữa Thái xanh
+    5  Bánh mì chảo
+    5  Bánh mì nướng muối ớt
+    5  Bánh xèo kim chi
+    5  Canh chua chay
+    5  Chè bưởi
+    5  Chè khúc bạch
+    5  Kimbap
+    5  Kimbap cá ngừ
+    5  Lẩu gà nấm
+    5  Lẩu nấm chay
+    5  Trà sữa Thái đỏ
+    5  Trà vải hoa hồng
+    4  Bánh cuốn
+    4  Bánh cuốn tôm
+    4  Bánh mì xíu mại
+    4  Chả cá xiên
+    4  Cơm gà teriyaki
+    4  Đậu hũ chiên sả
+    4  Gỏi cuốn chay
+    4  Hủ tiếu bò kho
+    4  Hủ tiếu hải sản
+    4  Hủ tiếu thịt bằm
+    4  Hủ tiếu xương
+    4  Ốc móng tay xào rau muống
+    4  Phở áp chảo
+    4  Phở xào bò
+    4  Sinh tố dâu
+    4  Sinh tố mãng cầu
+    4  Tôm hấp sả
+    4  Trà vải
+    3  Canh chua cá
+    3  Cơm gà
+    3  Cơm gà Hải Nam
+    2  Bánh bột lọc
+    2  Bún chả cá
+    2  Chè khoai dẻo
+    2  Chè sương sa hạt lựu
+    2  Miến lươn
+    2  Phở chua
+    2  Phở trẻ em
+    1  Bánh bèo
+    1  Bánh cuốn chả mực
+    1  Bánh cuốn nước xương
+    1  Bánh cuốn trứng
+    1  Bánh tráng phơi sương cuốn thịt
+    1  Bánh xèo tôm nhảy
+    1  Bún cá cay
+    1  Bún cá Châu Đốc
+    1  Bún cá ngừ
+    1  Bún hến
+    1  Bún mắm
+    1  Cháo lươn
+    1  Chè dừa
+    1  Chè long nhãn
+    1  Cơm hến
+    1  Lẩu cá linh bông điên điển
+    1  Lẩu cá tầm
+    1  Mì Quảng
+    1  Nem chua
+    1  Súp lươn

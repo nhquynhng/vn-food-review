@@ -384,3 +384,80 @@
   display: block;
   color: #64748b;
 }
+.map-mode-switcher {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #dce8ed;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 20px #17455c25;
+}
+.map-mode-switcher button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: #526b7b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.map-mode-switcher button[aria-pressed="true"] {
+  background: #fff0e5;
+  color: #a3390d;
+}
+.map-sentiment-preview {
+  position: absolute;
+  top: 62px;
+  left: 12px;
+  z-index: 5;
+  width: min(240px, calc(100% - 68px));
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #dce8ed;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #17455c25;
+  font-size: 12px;
+}
+.map-sentiment-preview button {
+  width: 100%;
+  margin-top: 8px;
+}
+.map-sentiment-preview p {
+  margin-top: 5px;
+}
+.map-sentiment-stack {
+  display: flex;
+  height: 7px;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 7px;
+  background: #edf2f5;
+}
+.map-legend {
+  flex-wrap: wrap;
+  max-width: calc(100% - 28px);
+}
+.map-legend button {
+  font-weight: 700;
+}
+.map-cluster-button {
+  min-width: 38px;
+  height: 38px;
+  padding-inline: 6px;
+  background: #087eaa;
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #17455c50;
+  font-size: 13px;
+  font-weight: 800;
+}
+.map-cluster-sentiment {
+  background: #7c4b10;
+}

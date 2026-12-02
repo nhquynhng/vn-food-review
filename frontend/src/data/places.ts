@@ -1,6 +1,6 @@
 import heroImage from "../assets/vietnamese-feast.png";
 
-export type Page = "discover" | "detail" | "dashboard" | "ml";
+export type Page = "discover" | "detail" | "smart" | "dashboard" | "ml";
 export type Sentiment = "Tích cực" | "Trung lập" | "Tiêu cực";
 
 export const images = {

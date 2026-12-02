@@ -92,6 +92,31 @@
   align-items: center;
   gap: 12px;
 }
+.quick-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #dce7ed;
+  border-radius: 12px;
+  background: #f8fafb;
+  color: #526b7b;
+  font-size: 12px;
+  width: clamp(8rem, 15vw, 13.5rem);
+}
+.quick-search input {
+  min-width: 0;
+  width: 100%;
+}
+.quick-search button {
+  display: grid;
+  padding: 4px;
+}
+@media (max-width: 1080px) {
+  .quick-search {
+    display: none;
+  }
+}
 .menu-button {
   display: none;
   border: 0;
