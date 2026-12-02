@@ -147,11 +147,7 @@ class MLService:
     # Nạp pipeline theo MODEL_SPECS, gom báo cáo và ghi lại lỗi khi không nạp được.
     def _load_all(self) -> None:
         for model_id, spec in MODEL_SPECS.items():
-<<<<<<< HEAD
-            model_dir = (MODEL_ROOT / model_id).resolve()
-=======
             model_dir = MODEL_ROOT / spec.get("directory", model_id)
->>>>>>> 077b421a (fix UI)
             model_path = model_dir / spec["file"]
             if not model_path.exists():
                 self.issues.append(f"Thiếu file model {model_id}: {model_path.name}")
