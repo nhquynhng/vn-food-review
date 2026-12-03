@@ -419,16 +419,19 @@ td small {
 .model-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
 .model-toolbar label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #405e6d; }
 .model-toolbar select { padding: 8px 12px; border: 1px solid #dce7eb; border-radius: 8px; background: white; }
-.primary-button { padding: 9px 16px; background: #0284c7; border: 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-.primary-button:hover:not(:disabled) { background: #0369a1; }
-.primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary-button,
+.card-title .primary-button { padding: 9px 16px; background: #0284c7; border: 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.primary-button:hover:not(:disabled),
+.card-title .primary-button:hover:not(:disabled) { background: #0369a1; }
+.primary-button:disabled,
+.card-title .primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
 .model-state { padding: 24px; margin-top: 20px; border: 1px solid #dce7eb; border-radius: 12px; background: #fff; }
 .model-state button { padding: 8px 14px; border: 1px solid #dce7eb; border-radius: 8px; cursor: pointer; }
 .grouped-bars { justify-content: flex-start; gap: 16px; overflow-x: auto; }
 .grouped-bars > div { flex: 0 0 60px; }
 .artifact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; }
 .artifact-links a { color: #0284c7; text-decoration: underline; }
-.prediction-card { grid-column: 1 / -1; padding: 23px; }
+.prediction-card { padding: 23px; }
 .prediction-card form { display: grid; gap: 10px; margin-top: 16px; }
 .prediction-card label { font-size: 14px; color: #405e6d; }
 .prediction-card textarea { width: 100%; resize: vertical; padding: 12px; font: inherit; border: 1px solid #dce7eb; border-radius: 10px; }

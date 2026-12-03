@@ -23,6 +23,7 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
   const [switchStatus, setSwitchStatus] = useState("");
   const [switchCounts, setSwitchCounts] = useState<Record<string, number> | null>(null);
   const [showSwitchDetails, setShowSwitchDetails] = useState(true);
+  const [showEvalDetails, setShowEvalDetails] = useState(false);
   const [switchItems, setSwitchItems] = useState<
     { id: number; place_name: string; stars: number; content: string; raw_label: number; sentiment: string; confidence: number }[]
   >([]);
@@ -153,32 +154,15 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
               </select>
             </label>
             <label>
-              Tập đánh giá{" "}
+              Tập đánh giá (Dataset){" "}
               <select value={split} onChange={(e) => setSplit(e.target.value as Split)}>
                 <option value="validation">Validation</option>
                 <option value="test">Test</option>
               </select>
             </label>
             <span className="model-caption">
-              Đang dùng cho hệ thống: <b>{(catalog?.active_model || "svm").toUpperCase()}</b>
+              Đang dùng cho website: <b>{(catalog?.active_model || "svm").toUpperCase()}</b>
             </span>
-            <button
-              type="button"
-              className="primary-button"
-              disabled={switching || !selected.inference_available}
-              onClick={applyModelAndReanalyze}
-            >
-              {switching ? "Đang phân tích lại…" : `Áp dụng ${selected.id.toUpperCase()} & chạy lại phân tích`}
-            </button>
-            {switchItems.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowSwitchDetails((v) => !v)}
-                style={{ border: "1px solid #dce7eb", background: "#fff", borderRadius: 9, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
-              >
-                {showSwitchDetails ? "Ẩn chi tiết phân tích" : "Xem chi tiết phân tích"}
-              </button>
-            )}
           </div>
           {switchStatus && (
             <div
@@ -211,103 +195,140 @@ export default function ExperimentPage({ onModelSwitched }: { onModelSwitched?: 
               </button>
             </div>
           )}
-          {showSwitchDetails && switchItems.length > 0 && (() => {
-            const total = switchItems.length;
-            const pos = switchCounts?.["Tích cực"] ?? 0;
-            const neu = switchCounts?.["Trung lập"] ?? 0;
-            const neg = switchCounts?.["Tiêu cực"] ?? 0;
-            const posPct = Math.round((100 * pos) / total);
-            const neuPct = Math.round((100 * neu) / total);
-            const negPct = Math.max(0, 100 - posPct - neuPct);
-            const filtered = switchItems.filter((i) => switchFilter === "Tất cả" || i.sentiment === switchFilter);
-            return (
-              <section className="card" style={{ marginTop: 14, padding: 20 }}>
-                <div className="card-title" style={{ marginBottom: 14 }}>
-                  <div>
-                    <span className="section-kicker">THỐNG KÊ & CHI TIẾT PHÂN TÍCH LẠI</span>
-                    <h2>{total} bình luận ({filtered.length} đang hiển thị)</h2>
-                  </div>
-                  <select
-                    aria-label="Lọc kết quả phân tích lại"
-                    value={switchFilter}
-                    onChange={(e) => setSwitchFilter(e.target.value)}
-                    style={{ padding: "6px 10px", border: "1px solid #dce7eb", borderRadius: 8 }}
-                  >
-                    <option value="Tất cả">Tất cả</option>
-                    <option value="Tích cực">Tích cực</option>
-                    <option value="Trung lập">Trung lập</option>
-                    <option value="Tiêu cực">Tiêu cực</option>
-                  </select>
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24, marginBottom: 16 }}>
-                  <div
-                    style={{
-                      width: 112,
-                      height: 112,
-                      borderRadius: "50%",
-                      background: `conic-gradient(#22c55e 0 ${posPct}%, #ffc928 ${posPct}% ${posPct + neuPct}%, #f44336 0)`,
-                      display: "grid",
-                      placeItems: "center",
-                      flex: "none",
-                    }}
-                  >
-                    <div style={{ width: 68, height: 68, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>
-                      {total}
-                    </div>
-                  </div>
-                  <div style={{ display: "grid", gap: 6, fontSize: 13 }}>
-                    <span><b style={{ color: "#16a34a" }}>● Tích cực:</b> {pos} ({posPct}%)</span>
-                    <span><b style={{ color: "#ca8a04" }}>● Trung lập:</b> {neu} ({neuPct}%)</span>
-                    <span><b style={{ color: "#dc2626" }}>● Tiêu cực:</b> {neg} ({negPct}%)</span>
-                  </div>
-                </div>
-                <div className="table-wrap" style={{ maxHeight: 300, overflowY: "auto" }}>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Quán</th>
-                        <th>Nội dung bình luận</th>
-                        <th>Sao</th>
-                        <th>Nhãn dự đoán</th>
-                        <th>Độ tin cậy</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filtered.map((item) => (
-                        <tr key={item.id}>
-                          <td>{item.place_name}</td>
-                          <td>{item.content}</td>
-                          <td>{item.stars}★</td>
-                          <td>
-                            <b>{item.sentiment}</b> ({item.raw_label})
-                          </td>
-                          <td>{Math.round(item.confidence * 100)}%</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            );
-          })()}
           {catalog?.issues.map((issue) => (
             <p role="status" className="model-caption" key={issue}>
               {issue}
             </p>
           ))}
           <div className="ml-grid">
-            <PerformanceTable models={models} split={split} selectedId={selectedId} onSelect={setSelectedId} />
+            <div style={{ gridColumn: "1 / -1", display: "grid", gap: 16 }}>
+              <PerformanceTable
+                models={models}
+                split={split}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                showDetails={showEvalDetails}
+                onToggleDetails={() => setShowEvalDetails((v) => !v)}
+              />
+              {showEvalDetails && (
+                <div className="ml-grid">
+                  <ComparisonChart models={models} split={split} />
+                  <ConfusionMatrix
+                    detail={detail}
+                    models={models}
+                    split={split}
+                    selectedId={selectedId}
+                    onSelect={setSelectedId}
+                    loading={loadingDetail}
+                    error={detailError}
+                  />
+                </div>
+              )}
+            </div>
             <PredictionForm key={selected.id} model={selected} />
-            <ComparisonChart models={models} split={split} />
-            <ConfusionMatrix
-              detail={detail}
-              models={models}
-              split={split}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-              loading={loadingDetail}
-              error={detailError}
-            />
+            <section className="card" style={{ padding: 23, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+              <div>
+                <span className="section-kicker">DỮ LIỆU HỆ THỐNG (DATABASE SQLITE)</span>
+                <h2 style={{ margin: "6px 0 8px", fontSize: 18 }}>Áp dụng mô hình lên bình luận website</h2>
+                <p className="model-caption">
+                  Đang dùng cho website: <b>{(catalog?.active_model || "svm").toUpperCase()}</b>. Dùng <b>{selected.id.toUpperCase()}</b> để phân tích lại toàn bộ bình luận đang lưu trong database (riêng biệt với Validation / Test).
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                <button
+                  type="button"
+                  className="primary-button"
+                  disabled={switching || !selected.inference_available}
+                  onClick={applyModelAndReanalyze}
+                >
+                  {switching ? "Đang phân tích lại…" : `Áp dụng ${selected.id.toUpperCase()} & chạy lại phân tích`}
+                </button>
+                {switchItems.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowSwitchDetails((v) => !v)}
+                    style={{ border: "1px solid #dce7eb", background: "#fff", borderRadius: 9, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+                  >
+                    {showSwitchDetails ? "Ẩn chi tiết" : "Xem chi tiết"}
+                  </button>
+                )}
+              </div>
+            </section>
+            {showSwitchDetails && switchItems.length > 0 && (() => {
+              const total = switchItems.length;
+              const pos = switchCounts?.["Tích cực"] ?? 0;
+              const neu = switchCounts?.["Trung lập"] ?? 0;
+              const neg = switchCounts?.["Tiêu cực"] ?? 0;
+              const posPct = Math.round((100 * pos) / total);
+              const neuPct = Math.round((100 * neu) / total);
+              const negPct = Math.max(0, 100 - posPct - neuPct);
+              const filtered = switchItems.filter((i) => switchFilter === "Tất cả" || i.sentiment === switchFilter);
+              return (
+                <section className="card" style={{ gridColumn: "1 / -1", padding: 22 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 16 }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24 }}>
+                      <div
+                        style={{
+                          width: 112,
+                          height: 112,
+                          borderRadius: "50%",
+                          background: `conic-gradient(#22c55e 0 ${posPct}%, #ffc928 ${posPct}% ${posPct + neuPct}%, #f44336 0)`,
+                          display: "grid",
+                          placeItems: "center",
+                          flex: "none",
+                        }}
+                      >
+                        <div style={{ width: 68, height: 68, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>
+                          {total}
+                        </div>
+                      </div>
+                      <div style={{ display: "grid", gap: 6, fontSize: 13 }}>
+                        <span><b style={{ color: "#16a34a" }}>● Tích cực:</b> {pos} ({posPct}%)</span>
+                        <span><b style={{ color: "#ca8a04" }}>● Trung lập:</b> {neu} ({neuPct}%)</span>
+                        <span><b style={{ color: "#dc2626" }}>● Tiêu cực:</b> {neg} ({negPct}%)</span>
+                      </div>
+                    </div>
+                    <select
+                      aria-label="Lọc kết quả phân tích lại"
+                      value={switchFilter}
+                      onChange={(e) => setSwitchFilter(e.target.value)}
+                      style={{ padding: "6px 10px", border: "1px solid #dce7eb", borderRadius: 8 }}
+                    >
+                      <option value="Tất cả">Tất cả ({total})</option>
+                      <option value="Tích cực">Tích cực ({pos})</option>
+                      <option value="Trung lập">Trung lập ({neu})</option>
+                      <option value="Tiêu cực">Tiêu cực ({neg})</option>
+                    </select>
+                  </div>
+                  <div className="table-wrap" style={{ maxHeight: 300, overflowY: "auto" }}>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Quán</th>
+                          <th>Nội dung bình luận</th>
+                          <th>Sao</th>
+                          <th>Nhãn dự đoán</th>
+                          <th>Độ tin cậy</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filtered.map((item) => (
+                          <tr key={item.id}>
+                            <td>{item.place_name}</td>
+                            <td>{item.content}</td>
+                            <td>{item.stars}★</td>
+                            <td>
+                              <b>{item.sentiment}</b> ({item.raw_label})
+                            </td>
+                            <td>{Math.round(item.confidence * 100)}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              );
+            })()}
             <ExperimentConclusion models={models} />
           </div>
         </>
